@@ -136,7 +136,7 @@ public class Calc {
 
   /**
    * Duplicates the top operand.
-   *
+   *  Test command
    * @throws IllegalStateException if the operand stack is empty
    */
   public void dup() {
