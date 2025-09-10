@@ -1,5 +1,6 @@
 package core;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Pool {
@@ -8,11 +9,11 @@ public class Pool {
   private List<User> users;
   private List<Expense> expenses;
 
-  public Pool(String id, String name, List<User> users, List<Expense> expenses) {
+  public Pool(String id, String name, List<User> users) {
     this.id = id;
     this.name = name;
-    this.users = users;
-    this.expenses = expenses;
+    this.users = new ArrayList<>(users);
+    this.expenses = new ArrayList<>();
   }
 
     public String getId() {
@@ -24,11 +25,11 @@ public class Pool {
     }
 
     public List<User> getUsers() {
-        return users;
+        return new ArrayList<>(users); //Defensive copies
     }
 
     public List<Expense> getExpenses() {
-        return expenses;
+        return new ArrayList<>(expenses); //Defensive copies
     }
 
     public void setId(String id) {
