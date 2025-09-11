@@ -1,5 +1,6 @@
 package core;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Expense{
@@ -15,7 +16,7 @@ public class Expense{
     this.name = name;
     this.amount = amount;
     this.paidBy = paidBy;
-    this.participants = participants;
+    this.participants = new ArrayList<>(participants);
   }
 
   public String getId() {
@@ -31,7 +32,7 @@ public class Expense{
     return paidBy;
   }
   public List<User> getParticipants() {
-    return participants;
+    return new ArrayList<>(participants);
   }
 
 
@@ -48,7 +49,19 @@ public class Expense{
   }
 
   public void setParticipants(List<User> participants) {
-    this.participants = participants;
+    this.participants = new ArrayList<>(participants);
+  }
+
+  public void addParticipant(User user) {
+    if(!participants.contains(user)) {
+      participants.add(user);
+    }
+  }
+
+  public void removeParticipant(User user) {
+    if(participants.contains(user)) {
+      participants.remove(user);
+    }
   }
 
 }
