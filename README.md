@@ -8,7 +8,7 @@ A JavaFX-based application for sharing expenses between users in groups.
 
 ```
 ├── modules-template/         # Main project (see modules-template/README.md)
-│   ├── core/                 # Core logic module
+│   |── core/                 # Core logic module
 │   │   ├── src/main/java/core/   # Business logic and entities
 │   │   └── src/test/java/        # Unit tests
 │   ├── ui/                   # User interface module  
