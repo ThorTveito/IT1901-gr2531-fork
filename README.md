@@ -20,15 +20,13 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 
 ## 📂 Repository Structure
 
-This repository contains several templates, but **the actual coding project is located in the folder:**
-
-`modules-template/`
-
-Structure of `modules-template`:
-
 ```
-├── modules-template/       # Main project (see modules-template/README.md)
-│   |── core/                   # Core logic module
+├── .github/                # GitHub workflows
+├── .vscode/                # Editor/IDE settings for team consistency
+├── docs/                   # Documentation (release notes, ai-tools.md, etc.)
+│   └── release1/               # First release docs
+├── modules-template/       # Main project source code
+│   ├── core/                   # Core logic module
 │   │   ├── src/main/java/core/     # Business logic and entities
 │   │   └── src/test/java/          # Unit tests
 │   ├── ui/                     # User interface module  
@@ -39,10 +37,19 @@ Structure of `modules-template`:
 │   │   ├── checkstyle/             # Checkstyle configuration
 │   │   └── spotbugs/               # SpotBugs configuration
 │   └── pom.xml                 # Main Maven configuration
-├── javafx-template/        # Single module JavaFX template
-├── packages-template/      # Multi-package JavaFX template
-└── README.md               # This file
+├── javafx-template/            # Single module JavaFX starter template
+│   ├── src/                        # Example JavaFX project structure
+│   └── pom.xml
+├── packages-template/          # Multi-package JavaFX starter template
+│   ├── src/                        # Example JavaFX project structure
+│   └── pom.xml
+├── .gitignore
+├── CONTRIBUTING.md           # Collaboration guidelines
+├── devfile.yaml              # Eclipse Che configuration
+└── README.md                 # Root-level README (project overview, structure, setup)
 ```
+
+This repository contains several templates, but **the actual coding project is located in the folder:** `modules-template/`
 
 
 ## ⚙️ Requirements and Dependencies
