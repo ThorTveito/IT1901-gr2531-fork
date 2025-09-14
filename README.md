@@ -66,6 +66,9 @@ This repository contains several templates, but **the actual coding project is l
 - `org.testfx:testfx-junit5:4.0.18`  
 
 ### Maven Plugins
+The project uses Maven multi-module structure with:
+- **core**: Contains business logic without UI dependencies
+- **ui**: JavaFX user interface that depends
 
 - `org.openjfx:javafx-maven-plugin:0.0.8`  
 - `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  

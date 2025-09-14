@@ -22,7 +22,7 @@ import org.testfx.matcher.control.LabeledMatchers;
  */
 class AppTest extends ApplicationTest {
 
-  private AppController controller;
+  private TemplateAppController controller;
   private Parent root;
 
   @Override
