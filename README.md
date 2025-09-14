@@ -1,4 +1,16 @@
-[open in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-dev/javafx-template?new)
+##  Open in Eclipse Che
+
+You can open and work with this project directly in [Eclipse Che](https://www.eclipse.org/che/), NTNU’s cloud IDE.  
+Click the badge below to launch the workspace:
+
+<a href="https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2531.git">
+  <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="200"/>
+</a>
+
+### Notes
+- The workspace will automatically use the provided `devfile.yaml` to configure the environment.
+- You may need a **GitHub/GitLab personal access token (PAT)** if Che prompts you for authentication when cloning.
+- Remember to **commit and push** your changes back to the repository to avoid losing work.
 
 # Expense Sharing Application
 
