@@ -2,126 +2,130 @@
 
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.ComboBox?>
-
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?> 
+<?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.AppController">
    <children>
-      <AnchorPane id="main_screen" fx:id="main_screen" disable="false" prefHeight="706.0" prefWidth="700.0" visible="true">
+      <AnchorPane id="main_screen" fx:id="main_screen" disable="false" prefHeight="706.0" prefWidth="700.0">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="122.13671875">
+            <!-- (micro)SECTION: The logo (an original by me) -->
+            <ImageView fitHeight="100.0" fitWidth="200.0" layoutX="250.0" layoutY="30.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.jpg" />
+               </image>
+            </ImageView>
+            <!-- SECTION: Buttons on the main screen / pane -->
+            <Button fx:id="new_pool_main" layoutX="122.0" layoutY="220.0" mnemonicParsing="false" onAction="#handleNewPoolButton" prefHeight="140.0" prefWidth="180.0" style="-fx-background-color: #2c3e50; -fx-background-radius: 15; -fx-border-color: #1a252f; -fx-border-radius: 15; -fx-border-width: 2;" text="Create New Pool" textFill="WHITE">
                <font>
-                  <Font size="40.0" />
-               </font>
-            </Text>
-            <Button fx:id="new_pool_main" layoutX="122.0" layoutY="173.0" mnemonicParsing="false" prefHeight="136.0" prefWidth="172.0" style="-fx-background-color: grey; -fx-background-radius: 20; -fx-border-color: black; -fx-border-radius: 20;" text="New pool" textFill="WHITE" onAction="#handleNewPoolButton">
-               <font>
-                  <Font size="19.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-               <effect>
-                  <Glow />
-               </effect>
-            </Button>
-            <Button fx:id="active_pool_main" layoutX="408.0" layoutY="173.0" mnemonicParsing="false" prefHeight="136.0" prefWidth="172.0" style="-fx-background-color: grey; -fx-background-radius: 20; -fx-border-color: black; -fx-border-radius: 20;" text="Active pools" textFill="WHITE">
-               <font>
-                  <Font size="19.0" />
+                  <Font size="16.0" />
                </font>
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <effect>
-                  <Glow />
+               <effect> <!-- We add glow for dramatic effect -->
+                  <Glow level="0.3" />
                </effect>
             </Button>
-            <Button layoutX="408.0" layoutY="391.0" mnemonicParsing="false" prefHeight="136.0" prefWidth="172.0" style="-fx-background-color: grey; -fx-background-radius: 20; -fx-border-color: black; -fx-border-radius: 20;" text="TBA" textFill="WHITE">
+            <Button fx:id="active_pool_main" layoutX="398.0" layoutY="220.0" mnemonicParsing="false" onAction="#handleActivePoolButton" prefHeight="140.0" prefWidth="180.0" style="-fx-background-color: #2c3e50; -fx-background-radius: 15; -fx-border-color: #1a252f; -fx-border-radius: 15; -fx-border-width: 2;" text="View Active Pools" textFill="WHITE">
                <font>
-                  <Font size="19.0" />
-               </font>
-            </Button>
-            <Button fx:id="pool_history_main" layoutX="122.0" layoutY="391.0" mnemonicParsing="false" prefHeight="136.0" prefWidth="172.0" style="-fx-background-color: grey; -fx-background-radius: 20; -fx-border-color: black; -fx-border-radius: 20;" text="Pool history" textFill="WHITE">
-               <font>
-                  <Font size="19.0" />
+                  <Font size="16.0" />
                </font>
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <effect>
-                  <Glow />
+               <effect> 
+                  <Glow level="0.3" />
                </effect>
+            </Button>
+            <Button fx:id="pool_history_main" layoutX="122.0" layoutY="420.0" mnemonicParsing="false" prefHeight="140.0" prefWidth="180.0" style="-fx-background-color: #2c3e50; -fx-background-radius: 15; -fx-border-color: #1a252f; -fx-border-radius: 15; -fx-border-width: 2;" text="Pool History" textFill="WHITE">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>   
+            <Button layoutX="398.0" layoutY="420.0" mnemonicParsing="false" prefHeight="140.0" prefWidth="180.0" style="-fx-background-color: #2c3e50; -fx-background-radius: 15; -fx-border-color: #1a252f; -fx-border-radius: 15; -fx-border-width: 2;" text="Coming Soon" textFill="WHITE">
+               <font>
+                  <Font size="16.0" />
+               </font>
             </Button>
          </children>
       </AnchorPane>
-      <ToolBar layoutX="450.0" layoutY="45.0" prefHeight="34.0" prefWidth="99.0" snapToPixel="false" style="-fx-background-color: transparent;">
+      <ToolBar disable="true" layoutX="450.0" layoutY="45.0" prefHeight="34.0" prefWidth="99.0" snapToPixel="false" style="-fx-background-color: transparent;" visible="false">
         <items>
           <Button id="user_button" mnemonicParsing="false" style="-fx-background-color: grey;" text="U" />
             <Button id="settings_button" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: grey;" text="S" />
         </items>
       </ToolBar>
-      <ImageView fitHeight="136.0" fitWidth="246.0">
-         <image>
-            <Image url="@../../../../../../../../../Downloads/542689395_1951126965430859_413923098931753316_n.jpg" />
-         </image>
-      </ImageView>
-      <AnchorPane id="new_pool_pane" prefHeight="700.0" prefWidth="700.0"
-            fx:id="new_pool_pane" visible="false" disable="true"
-            AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
-            AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <children>
-                    <!-- Back button -->
-                    <Button fx:id="backButton" layoutX="20.0" layoutY="20.0"
-                            mnemonicParsing="false"
-                            prefHeight="30.0" prefWidth="80.0"
-                            style="-fx-background-radius: 10; -fx-background-color: grey;"
-                            text="Back"
-                            onAction="#handleBackButton" />
 
-                    <!-- Pool Name -->
-                    <Label layoutX="81.0" layoutY="205.0" text="Pool name:" />
-                    <TextField fx:id="poolNameField" layoutX="156.0" layoutY="188.0" prefHeight="35.0" prefWidth="172.0" />
+      <!-- SECTION: Create a new pool -->
+      <AnchorPane id="new_pool_pane" fx:id="new_pool_pane" disable="true" prefHeight="700.0" prefWidth="700.0" style="-fx-background-color: #f5f5f5;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label text="Create New Pool" 
+            layoutX="20" layoutY="20" 
+            style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+            <!-- Way to choose the name for the pool -->
+            <Label text="Pool Name:" layoutX="20" layoutY="70" style="-fx-font-size: 14px;" />
+            <TextField fx:id="poolNameField" layoutX="20" layoutY="95" prefWidth="300" />
+            <!-- Choose participants.  -->
+            <Label text="Add Participants:" layoutX="20" layoutY="140" style="-fx-font-size: 14px;" />
+            <HBox layoutX="20" layoutY="165" spacing="10">
+               <TextField fx:id="participantNameField" prefWidth="200" promptText="Enter participant name" />
+               <Button fx:id="addParticipantButton" text="Add" 
+                        onAction="#handleAddParticipant"
+                        style="-fx-background-color: #808080; -fx-text-fill: white;" />
+            </HBox>
+            <!-- See the controller for a nice and dynamic way to see and remove participants. -->
+            <ScrollPane layoutX="20" layoutY="200" prefWidth="300" prefHeight="120">
+               <VBox fx:id="participantsList" spacing="5" />
+            </ScrollPane>
+            <!-- Add expenses. Similar to the participant stuff above, but with a few extra fields. -->
+            <Label text="Add Initial Expenses:" layoutX="20" layoutY="340" style="-fx-font-size: 14px;" />
+            <HBox layoutX="20" layoutY="365" spacing="10">
+               <TextField fx:id="expenseNameField" prefWidth="120" promptText="Expense name" />
+               <TextField fx:id="expenseAmountField" prefWidth="80" promptText="Amount" />
+               <ComboBox fx:id="paidByComboBox" prefWidth="100" promptText="Paid by" />
+               <Button fx:id="addExpenseButton" text="Add" 
+                        onAction="#handleAddExpense"
+                        style="-fx-background-color: #808080; -fx-text-fill: white;" />
+            </HBox>
+            <ScrollPane layoutX="20" layoutY="400" prefWidth="400" prefHeight="120">
+               <VBox fx:id="expensesList" spacing="5" />
+            </ScrollPane>
+            <!-- Two buttons: -->
+            <HBox layoutX="20" layoutY="540" spacing="15">
+               <Button fx:id="createPoolButton" text="Create Pool" 
+                        onAction="#handleCreatePool"
+                        style="-fx-background-color: #808080; -fx-text-fill: white; -fx-font-size: 14px;" />
+               <Button fx:id="backButton" text="Back" 
+                        onAction="#handleBackButton"
+                        style="-fx-background-color: #808080; -fx-text-fill: white;" />
+            </HBox>
+         </children>
+      </AnchorPane>
 
-                    <!-- Participants -->
-                    <Label layoutX="79.0" layoutY="255.0" text="Participants:" />
-                    <TextField fx:id="participantNameField" layoutX="156.0" layoutY="238.0" prefHeight="35.0" prefWidth="172.0" />
-                    <Button fx:id="addParticipantButton" layoutX="337.0" layoutY="245.0"
-                            mnemonicParsing="false" prefHeight="28.0" prefWidth="67.0"
-                            style="-fx-background-radius: 10; -fx-background-color: grey;"
-                            text="Add" onAction="#handleAddParticipant" />
-                    <VBox fx:id="participantsList" layoutX="156.0" layoutY="280.0"
-                            spacing="8.0" prefWidth="250.0" />
-
-                    <!-- Expenses -->
-                    <Label layoutX="79.0" layoutY="360.0" text="Expenses:" />
-                    <Label layoutX="156.0" layoutY="390.0" text="Name:" />
-                    <TextField fx:id="expenseNameField" layoutX="220.0" layoutY="385.0" prefHeight="30.0" prefWidth="150.0" />
-                    <Label layoutX="156.0" layoutY="430.0" text="Amount:" />
-                    <TextField fx:id="expenseAmountField" layoutX="220.0" layoutY="425.0" prefHeight="30.0" prefWidth="150.0" />
-                    <Label layoutX="156.0" layoutY="470.0" text="Paid by:" />
-                    <ComboBox fx:id="paidByComboBox" layoutX="220.0" layoutY="465.0" prefWidth="150.0" />
-                    <Button fx:id="addExpenseButton" layoutX="220.0" layoutY="510.0"
-                            mnemonicParsing="false" prefHeight="28.0" prefWidth="100.0"
-                            style="-fx-background-radius: 10; -fx-background-color: grey;"
-                            text="Add expense" onAction="#handleAddExpense" />
-                    <VBox fx:id="expensesList" layoutX="156.0" layoutY="550.0" spacing="8.0" prefWidth="400.0" />
-
-                    <!-- Create pool -->
-                    <Button fx:id="createPoolButton" layoutX="79.0" layoutY="640.0"
-                            mnemonicParsing="false" prefHeight="35.0" prefWidth="120.0"
-                            style="-fx-background-radius: 10; -fx-background-color: grey;"
-                            text="Create pool" onAction="#handleCreatePool" />
-                </children>
-            </AnchorPane>
+      <!-- SECTION: View active pools -->
+      <AnchorPane fx:id="active_pools_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
+         <children> <!-- For this first prototype there is just enough here to meet the requirements of having persistence and GUI together. We load the stored information, but we can't do anything with it... YET. -->
+            <Button fx:id="activePoolsBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleActivePoolsBackButton" prefHeight="30.0" prefWidth="80.0" style="-fx-background-radius: 10; -fx-background-color: grey;" text="Back" />
+            <Label layoutX="150.0" layoutY="80.0" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Active Pools" />
+            <!-- The pool objects are loaded into poolsContainer VBoxes, that exist within a scrollable pane -->
+            <ScrollPane fx:id="poolsScrollPane" layoutX="180.0" layoutY="120.0" prefHeight="520.0" prefWidth="340.0" style="-fx-background-color: transparent;">
+               <content>
+                  <VBox fx:id="poolsContainer" spacing="15.0" style="-fx-padding: 10;" />
+               </content>
+            </ScrollPane>
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>

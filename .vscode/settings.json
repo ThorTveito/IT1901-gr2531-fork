@@ -47,5 +47,6 @@
   "java.compile.nullAnalysis.mode": "automatic",
   "java.debug.settings.onBuildFailureProceed": true,
   "java.format.settings.url": ".vscode/java-formatter.xml",
-  "java.checkstyle.configuration": "/google_checks.xml"
+  "java.checkstyle.configuration": "/google_checks.xml",
+  "maven.view": "flat"
 }
