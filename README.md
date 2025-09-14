@@ -31,7 +31,7 @@ A JavaFX-based application for sharing expenses between users in groups.
 ### Versions
 - **Java**: 23+
 - **Maven**: 3.9+  
-- **JavaFX**: 21
+- **JavaFX**: 23.0.1
 
 ### Main Dependencies
 - **org.openjfx:javafx-controls**: 21
