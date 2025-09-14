@@ -60,8 +60,8 @@ This repository contains several templates, but **the actual coding project is l
 
 ### Dependencies
 
-- `org.openjfx:javafx-controls:21`  
-- `org.openjfx:javafx-fxml:21`  
+- `org.openjfx:javafx-controls:23.0.1`  
+- `org.openjfx:javafx-fxml:23.0.1`  
 - `org.junit.jupiter:junit-jupiter:5.12.2`  
 - `org.testfx:testfx-junit5:4.0.18`  
 
