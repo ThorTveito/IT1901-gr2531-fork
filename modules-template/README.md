@@ -1,8 +1,11 @@
 # Brukerhistorier
 
-## Anna Pettersen
-Jeg bor i kollektiv med 5 personer. Vi har mange fellesutgifter, og det er ofte det blir litt mye å holde styr på. Foreløpig har jeg og kollektivet hatt fordelingsmøter hvor vi fordeler utgiftene, men en applikasjon som har kontroll på hva vi alle har lagt ut for og fordeler dette jevnt ville ha gjort ting mye enklere for oss. Jeg kjøper vanligvis toalettpapir for kollektivet, og denne appen vil gjøre det mulig for meg å legge inn toalettpapir i oppgjøret vårt og derfra fortelle meg hva de andre nå skylder meg, uten at jeg må stoppe, gjøre matten og sende ut pengekrav.
+## Penny May Price
+I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. For now we have had meetings where we split the expenses after the fact, but we want an application to make it easier to make settlements in real time. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent.
 
-## Noel Nilsen
-Jeg og vennegjengen er stamkunder på byen. Desverre "glemmer" vennene mine alltid bankkortene sine hjemme, så jeg må ofte meg med å spandere. De sier alltid at de skal betale tilbake i morgen, men når morgendagen kommer og bakfylla treffer blir det vanskelig å huske hvem som skyldte hva. For å sikre at de ikke sniker til seg noen flere gratis halvlitere ønsker jeg å bruke denne applikasjonen til å lagre hva vennene mine skylder meg fortløpende utover kvelden, slik at de får seg en overraskelse når de får en forespørsel om tilbakebetaling til lyden av fuglekvitter morgenen etter. 
+-bilde av at hun legger inn toalettpapir, og se på det i active pools
 
+## Chad Buckworth Jr.
+Me and my buddies are regulars downtown. Unfortunately they keep "forgetting" their bank cards at home. Therefore, I often get stuck with the bill. They always say they will pay me back tomorrow, but the next day when the hangover hits it gets tricky remembering who owed what. To make sure they dont get no more free beers from me, I got this app. Next "morning after" they will be in for a rude awakening when I send them these screenshots of what I bought for them!
+
+- skjermbilde av active pools hvor det er flere pools: "Shots! Shots! Shots!" og "Beers all around"
