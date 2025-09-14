@@ -56,20 +56,20 @@ This repository contains several templates, but **the actual coding project is l
 
 - **Java**: 23+  
 - **Maven**: 3.9+  
-- **JavaFX**: 21  
+- **JavaFX**: 23.0.1  
 
 ### Dependencies
 
 - `org.openjfx:javafx-controls:21`  
 - `org.openjfx:javafx-fxml:21`  
-- `org.junit.jupiter:junit-jupiter:5.10.0`  
+- `org.junit.jupiter:junit-jupiter:5.12.2`  
 - `org.testfx:testfx-junit5:4.0.18`  
 
 ### Maven Plugins
 
 - `org.openjfx:javafx-maven-plugin:0.0.8`  
-- `com.github.spotbugs:spotbugs-maven-plugin:4.8.1.0`  
-- `org.apache.maven.plugins:maven-checkstyle-plugin:3.3.1`  
+- `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  
+- `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
 
 
 ## ▶️ Build and Run the Application
