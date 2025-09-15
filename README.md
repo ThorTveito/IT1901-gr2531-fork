@@ -1,34 +1,93 @@
+<img src="modules-template/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
 
-# Javafx template
+A **JavaFX-based application** for registering and sharing expenses in groups.  
+The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU.
 
-[open in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-dev/javafx-template?new)
 
-A repository with three variants of a javafx projects, with maven setup for Java 17+ and JavaFX 21, and JUnit 5 (Jupiter) and TestFX for testing.
+## Open in Eclipse Che
 
-Use this as a starting point for your project to see examples of configuration. It is recommended to use modules-template for your project, but you can start with a simpler template and move on to multi module multi package project later.
+Click the button below to open the project directly in NTNU’s Eclipse Che instance:
 
-To make the project(s) templates more interesting, it is the start of an [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation) calculator. 
-The core logic is implemented (in [Calc.java](javafx-template/src/main/java/app/Calc.java)), the fxml file (in [App.fxml](javafx-template/src/main/resources/app/App.fxml) and the controller class (in [AppController.java](javafx-template/src/main/java/app/AppController.java). And last, but not least, there is a TestFX-based test (in [AppTest.java](javafx-template/src/test/java/app/AppTest.java), see the [README](javafx-template/src/test/java/app/README.md) for details about what it tests).
+<a href="https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2531.git?new">
+  <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="220"/>
+</a>
 
-## javafx-template
+### Notes
+- The project uses `devfile.yaml` to automatically configure the environment.  
 
-Template for  single-module, single-package javafx project.
 
-## packages-template
+## Repository Structure
 
-Template for  single-module, multi-package javafx project.
+```
+├── .github/                # GitHub workflows
+├── .vscode/                # Editor/IDE settings for team consistency
+├── docs/                   # Documentation (release notes, ai-tools.md, etc.)
+│   └── release1/               # First release docs
+├── modules-template/       # Main project source code
+│   ├── core/                   # Core logic module
+│   │   ├── src/main/java/core/     # Business logic and entities
+│   │   └── src/test/java/          # Unit tests
+│   ├── ui/                     # User interface module  
+│   │   ├── src/main/java/ui/       # JavaFX controllers
+│   │   ├── src/main/resources/     # FXML files and resources
+│   │   └── src/test/java/          # UI tests
+│   ├── config/                 # Configuration files
+│   │   ├── checkstyle/             # Checkstyle configuration
+│   │   └── spotbugs/               # SpotBugs configuration
+│   └── pom.xml                 # Main Maven configuration
+├── javafx-template/            # Single module JavaFX starter template
+│   ├── src/                        # Example JavaFX project structure
+│   └── pom.xml
+├── packages-template/          # Multi-package JavaFX starter template
+│   ├── src/                        # Example JavaFX project structure
+│   └── pom.xml
+├── .gitignore
+├── CONTRIBUTING.md           # Collaboration guidelines
+├── devfile.yaml              # Eclipse Che configuration
+└── README.md                 # Root-level README (project overview, structure, setup)
+```
 
-## modules-template
+This repository contains several templates, but **the actual coding project is located in the folder:** `modules-template/`
 
-Template for  multi-module, multi-package javafx project.
 
-## Trying it out
+## Requirements and Dependencies
 
-All projects can be tried out by cd-ing into the corresponding folder and using `mvn`:
+- **Java**: 23+  
+- **Maven**: 3.9+  
+- **JavaFX**: 23.0.1  
 
-- change directory to the desired sample, such as `cd javafx-template`
-- if using the multi-module template run `mvn clean install` to allow local dependencies to be available
-- compile with `mvn compile`
-- test with `mvn test`
-- run quality checks with `mvn verify`
-- run with `mvn javafx:run`
+### Dependencies
+
+- `org.openjfx:javafx-controls:23.0.1`  
+- `org.openjfx:javafx-fxml:23.0.1`  
+- `org.junit.jupiter:junit-jupiter:5.12.2`  
+- `org.testfx:testfx-junit5:4.0.18`  
+
+### Maven Plugins
+The project uses Maven multi-module structure with:
+- **core**: Contains business logic without UI dependencies
+- **ui**: JavaFX user interface that depends
+
+- `org.openjfx:javafx-maven-plugin:0.0.8`  
+- `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  
+- `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
+
+
+## Build and Run the Application
+
+Install dependencies and build the project:
+```bash
+mvn clean install
+```
+Run the application:
+```bash
+mvn javafx:run
+```
+Run tests:
+```bash
+mvn test
+```
+Generate reports for test coverage, Checkstyle, and SpotBugs:
+```bash
+mvn verify
+```

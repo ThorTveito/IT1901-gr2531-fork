@@ -14,8 +14,9 @@ public class App extends Application {
 
   @Override
   public void start(Stage stage) throws IOException {
-    FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("App.fxml"));
+    FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("Payback.fxml"));
     Parent parent = fxmlLoader.load();
+    stage.setTitle("Payback");
     stage.setScene(new Scene(parent));
     stage.show();
   }
