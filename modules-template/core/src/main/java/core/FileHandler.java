@@ -1,17 +1,30 @@
 package core;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FileHandler {
-    private static final String FILE_NAME = "Active_pools.json"; // not strictly necessary, but standard practice, in case we wanna change the name
+    private static final Path FILE_PATH = Path.of("Active_pools.json"); // not strictly necessary, but standard practice, in case we wanna change the name
 
     // Save the newest pool to the list of pools in the file
     public static void savePool(Pool pool) throws IOException {
         List<Pool> pools = loadPools(); // First we want to load existing pools. Function below
         pools.add(pool);
         // Then we write back every pool in the pools list using buffered writer
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                FILE_PATH,
+                StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING)) {
             writer.write("[\n");
             for (int i = 0; i < pools.size(); i++) {
                 Pool p = pools.get(i);
@@ -24,21 +37,23 @@ public class FileHandler {
 
     // Here we make the info in the JSON file into a string that goes further into the next function (parsePoolsFromJson)
     public static List<Pool> loadPools() throws IOException {
-        File file = new File(FILE_NAME);
-        if (!file.exists()) return new ArrayList<>(); // Check if the file exists (if not we just return an empty list)
+        if (!Files.exists(FILE_PATH)) {
+            return new ArrayList<>();
+        }
 
-        StringBuilder sb = new StringBuilder(); // we use sb to add every line of the JSON file to a string
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = Files.newBufferedReader(FILE_PATH, StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 sb.append(line);
             }
         }
-        String content = sb.toString().trim(); // we trim it to remove cheeky whitespace
-        if (content.isEmpty() || content.equals("[]")) { // if the sb was just whitespace, the file was empty. 
+
+        String content = sb.toString().trim();
+        if (content.isEmpty() || content.equals("[]")) {
             return new ArrayList<>();
         }
-        return parsePoolsFromJson(content); 
+        return parsePoolsFromJson(content);
     }
     // This is where our string from sb above goes to become a true list of pools
     private static List<Pool> parsePoolsFromJson(String jsonContent) {
