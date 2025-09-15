@@ -1,24 +1,23 @@
-# 💸 Expense Sharing Application
+<img src="modules-template/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
+
 
 A **JavaFX-based application** for registering and sharing expenses in groups.  
 The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU.
 
 
-## 🚀 Open in Eclipse Che
+## Open in Eclipse Che
 
 Click the button below to open the project directly in NTNU’s Eclipse Che instance:
 
-<a href="https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2531.git">
+<a href="https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2531.git?new">
   <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="220"/>
 </a>
 
 ### Notes
 - The project uses `devfile.yaml` to automatically configure the environment.  
-- You may be asked to use a **GitHub/GitLab personal access token (PAT)** when cloning.  
-- Remember to **commit and push** changes back to the repository.  
 
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
 ├── .github/                # GitHub workflows
@@ -75,7 +74,7 @@ The project uses Maven multi-module structure with:
 - `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
 
 
-## ▶️ Build and Run the Application
+## Build and Run the Application
 
 Install dependencies and build the project:
 ```bash
