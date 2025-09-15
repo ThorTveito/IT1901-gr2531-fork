@@ -1,4 +1,12 @@
-# Brukerhistorier
+# App description
+
+The purpose of this app is to split expenses among a group. When using PayBack, you can create a settlement, add users, and enter expenses. After that, you can calculate how much each person owes the others in the group and carry out the payment.
+
+![Screenshot app] (./app.jpeg)
+
+
+
+# User Stories
 
 ## Penny May Price
 I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. For now we have had meetings where we split the expenses after the fact, but we want an application to make it easier to make settlements in real time. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent.
