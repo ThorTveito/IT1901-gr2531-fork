@@ -88,7 +88,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
-                        --add-opens calc.ui/ui=ALL-UNNAMED
+                        --add-opens payback.ui/ui=ALL-UNNAMED
                         --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                         --add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
@@ -100,7 +100,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>calc.ui.App</mainClass>
+                    <mainClass>payback.ui.App</mainClass>
                 </configuration>
             </plugin>
 

@@ -1,12 +1,12 @@
 package ui;
 
 import java.util.*;
-
+import core.*;
 import java.io.IOException;
-import core.Expense;
-import core.Pool;
-import core.User;
-import core.FileHandler;
+// import core.Expense;
+// import core.Pool;
+// import core.User;
+// import core.FileHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
