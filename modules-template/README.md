@@ -1,8 +1,9 @@
 # App description
 
-The purpose of this app is to split expenses among a group. When using PayBack, you can create a settlement, add users, and enter expenses. After that, you can calculate how much each person owes the others in the group and carry out the payment.
+# Payback - the settlement app
+The purpose of this app is to split expenses among a group. When using Payback, you can create a settlement (also called a pool), add users, and enter expenses. Later on, you will be able to calculate how much each person owes the others in the group and carry out the payment.
 
-![Screenshot app] (./app.jpeg)
+![image](https://git.ntnu.no/IT1901-2025-groups/gr2531/assets/684/34cf7454-4f0f-4693-a244-263aa86a3301)
 
 
 
