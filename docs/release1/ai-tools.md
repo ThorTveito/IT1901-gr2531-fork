@@ -8,3 +8,4 @@ In recent years, AI tools have greatly improved to aid developers. As a group, w
 - Gives prototype suggestions to make the planning process easier. (/how to implement ideas)
 
 - Helpful to figure out with datatype we want for persistency (text or JSON)
+

@@ -1,6 +1,5 @@
 <img src="modules-template/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
 
-
 A **JavaFX-based application** for registering and sharing expenses in groups.  
 The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU.
 
@@ -51,7 +50,7 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 This repository contains several templates, but **the actual coding project is located in the folder:** `modules-template/`
 
 
-## ⚙️ Requirements and Dependencies
+## Requirements and Dependencies
 
 - **Java**: 23+  
 - **Maven**: 3.9+  
