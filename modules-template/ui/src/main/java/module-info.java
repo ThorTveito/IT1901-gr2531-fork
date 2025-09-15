@@ -1,5 +1,5 @@
-module calc.ui {
-  requires calc.core;
+module payback.ui {
+  requires payback.core;
   requires javafx.controls;
   requires javafx.fxml;
 
