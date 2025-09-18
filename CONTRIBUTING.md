@@ -19,14 +19,14 @@
 ---
 
 ## Types
-- **feat:** new feature  
-- **fix:** bug fix  
-- **docs:** documentation  
-- **style:** formatting, whitespace, etc.  
-- **refactor:** code changes that don’t affect behavior  
-- **test:** adding or fixing tests  
-- **chore:** build or maintenance tasks  
-
+- **Feat:** new feature  
+- **Fix:** bug fix  
+- **Docs:** documentation  
+- **Style:** formatting, whitespace, etc.  
+- **Refactor:** code changes that don’t affect behavior  
+- **Test:** adding or fixing tests  
+- **Chore:** build or maintenance tasks  
+- **Wip:** work in progress
 ---
 
 ## Examples
@@ -34,7 +34,7 @@
 **Adding a User class**
 
 ```
-feat: add User.java class to represent a participant
+Feat: add User.java class to represent a participant
 
 This class holds the user's id, name, and optional email. It will be
 used by the Pool and Settlement logic to track participants in shared
