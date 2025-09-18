@@ -30,7 +30,7 @@ jobs:
         uses: actions/setup-java@v3
         with: 
           java-version: '23'
-          distribution: 'openjdk'
+          distribution: 'Oracle'
           cache: maven
 
       - name: Build, install and run tests
