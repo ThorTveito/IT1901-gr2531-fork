@@ -1,8 +1,6 @@
 package core;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -25,8 +23,6 @@ public class Settler {
   // Handles the logic of who should pay who
   public ArrayList<Transaction> settle(){
     calculate();
-    // TODO: Implement the logic of who should pay who. 
-
     // Go through the list while there are still debtors or creditors left.
     while (!creditors.isEmpty() && !debtors.isEmpty()) {
       
@@ -34,10 +30,28 @@ public class Settler {
       User mostDebt = Collections.max(debtors.entrySet(), Map.Entry.comparingByValue()).getKey();
       User mostCredit = Collections.min(creditors.entrySet(), Map.Entry.comparingByValue()).getKey();
 
+      double debtAmount = debtors.get(mostDebt);
+      double creditAmount = creditors.get(mostCredit);
+
       //settle between them as much as possible
+      // two cases: debtor can pay only what they own or creditor can only receive what they are owed.
+      double amount = Math.min(debtAmount, -creditAmount);
+      transactions.add(new Transaction(mostDebt, mostCredit, amount));
+
       
       //update their balances
+    
+      debtors.put(mostDebt, debtAmount - amount);
+      creditors.put(mostCredit, creditAmount + amount);
+
       //find out which balance turned 0 and remove user from the lists.
+      if (debtors.get(mostDebt) == 0){
+        debtors.remove(mostDebt);
+      }
+
+      if (creditors.get(mostCredit) == 0) {
+        creditors.remove(mostCredit);
+      }
 
     }
     return new ArrayList<>(transactions);
@@ -50,7 +64,6 @@ public class Settler {
     // Goes through each expense to calculate the userOwns hashmap.
     for (Expense expense : poolToSettle.getExpenses()) {
 
-      
       List<User> participants = expense.getParticipants();
       User paidBy = expense.getPaidBy();
       Double amount = expense.getAmount();
