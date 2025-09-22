@@ -79,7 +79,6 @@ Install dependencies and build the project:
 ```bash
 mvn clean install
 ```
-
 Run the application:
 ```bash
 cd ui
@@ -88,7 +87,6 @@ mvn javafx:run
 # OR from root:
 mvn -pl ui javafx:run
 ```
-
 Run tests:
 ```bash
 mvn test
