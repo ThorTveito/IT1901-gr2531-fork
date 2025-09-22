@@ -2,8 +2,6 @@ package core;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,10 +11,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FileHandler {
-    private static final Path FILE_PATH = Path.of("Active_pools.json"); // not strictly necessary, but standard practice, in case we wanna change the name
+    private static final Path FILE_PATH = Path.of("data", "Active_pools.json");
 
     // Save the newest pool to the list of pools in the file
     public static void savePool(Pool pool) throws IOException {
+        // Ensure the directory exists
+        Files.createDirectories(FILE_PATH.getParent());
+        
         List<Pool> pools = loadPools(); // First we want to load existing pools. Function below
         pools.add(pool);
         // Then we write back every pool in the pools list using buffered writer
