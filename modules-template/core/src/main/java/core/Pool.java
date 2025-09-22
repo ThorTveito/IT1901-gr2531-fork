@@ -8,12 +8,14 @@ public class Pool {
   private String name;
   private List<User> users;
   private List<Expense> expenses;
+  private boolean isActive;
 
   public Pool(String id, String name, List<User> users) {
     this.id = id;
     this.name = name;
     this.users = new ArrayList<>(users);
     this.expenses = new ArrayList<>();
+    this.isActive = true; //new pool is true
   }
 
     public String getId() {
@@ -48,6 +50,12 @@ public class Pool {
       this.expenses.add(expense);
     }
 
+    public boolean isIsActive() {
+        return isActive;
+    }
 
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
 
 }
