@@ -30,20 +30,41 @@ jobs:
         uses: actions/setup-java@v3
         with: 
           distribution: 'temurin'
-          java-version: '17'
-          cache: maven
+          java-version: '23'
+          cache: 'maven'
+
+      - name: Install maven
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y maven
+          mvn -v # To verify Maven is installed
 
       - name: Build, install and run tests
         run: mvn -B clean install | tee build.log
+        working-directory: modules-template
 
       - name: Upload Maven build log
         uses: actions/upload-artifact@v3
         with:
           name: build-log
-          path: build.log
+          path: modules-template/build.log
+
+      - name: Verify with Maven
+        run: mvn verify | tee verify.log
+        working-directory: modules-template
+
+      - name: Upload Maven build log
+        uses: actions/upload-artifact@v3
+        with:
+          name: verify.log
+          path: modules-template/verify.log
 
       - name: Upload test results
         uses: actions/upload-artifact@v3
         with:
           name: test-results
-          path: target/surefire-reports/*.xml
+          path: |
+            modules-template/core/target/surefire-reports/
+            modules-template/ui/target/surefire-reports/
+            modules-template/core/target/site/
+            modules-template/ui/target/site/
