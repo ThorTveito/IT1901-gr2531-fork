@@ -1,21 +1,38 @@
 package core;
 
+/**
+ * Represents a single User in a Pool.
+ */
 public class User {
 
   String name;
   String id;
 
-    public User(String id, String name) {
-      this.id = id;
-      this.name = name;
+  /**
+   * Constructor for creating a new User.
+   * 
+   * @param id the id of the user
+   * @param name the name of the user
+   * 
+   */
+  public User(String id, String name) {
+    if (id == null || id.isBlank()) {
+      throw new IllegalArgumentException("Id cannot be null or blank");
     }
 
-    public String getName() {
-        return name;
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Name cannot be null or blank");
     }
 
+    this.id = id;
+    this.name = name;
+  }
 
-    public String getId() {
-        return id;
-    } 
+  public String getName() {
+    return name;
+  }
+
+  public String getId() {
+    return id;
+  }
 }
