@@ -20,9 +20,19 @@ public class Pool {
    * @param id unique identifier for the pool
    * @param name name of the pool
    * @param users list of users participating in the pool
-   * 
+   * @throws IllegalArgumentException if id or name is null/blank, or if users list is null
    */
   public Pool(String id, String name, List<User> users) {
+    if (id == null || id.isBlank()) {
+      throw new IllegalArgumentException("Pool ID cannot be null or blank");
+    }
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Pool name cannot be null or blank");
+    }
+    if (users == null) {
+      throw new IllegalArgumentException("Users list cannot be null");
+    }
+    
     this.id = id;
     this.name = name;
     this.users = new ArrayList<>(users);
@@ -47,10 +57,16 @@ public class Pool {
   }
 
   public void setId(String id) {
+    if (id == null || id.isBlank()) {
+      throw new IllegalArgumentException("Pool ID cannot be null or blank");
+    }
     this.id = id;
   }
 
   public void setName(String name) {
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Pool name cannot be null or blank");
+    }
     this.name = name;
   }
 
@@ -58,8 +74,12 @@ public class Pool {
    * Adds a user to this pool.
    *
    * @param user the user to add to this pool
+   * @throws IllegalArgumentException if user is null
    */
   public void addUser(User user) {
+    if (user == null) {
+      throw new IllegalArgumentException("User cannot be null");
+    }
     this.users.add(user);
   }
 
@@ -67,8 +87,12 @@ public class Pool {
    * Adds an expense to this pool.
    *
    * @param expense the expense to add to this pool
+   * @throws IllegalArgumentException if expense is null
    */
   public void addExpense(Expense expense) {
+    if (expense == null) {
+      throw new IllegalArgumentException("Expense cannot be null");
+    }
     this.expenses.add(expense);
   }
 
