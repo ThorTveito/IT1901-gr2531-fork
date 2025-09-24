@@ -56,6 +56,12 @@ public class Pool {
     return new ArrayList<>(expenses); // Defensive copies
   }
 
+  /**
+   * Sets the unique identifier for this pool.
+   * 
+   * @param id the new pool ID
+   * @throws IllegalArgumentException if id is null or blank
+   */
   public void setId(String id) {
     if (id == null || id.isBlank()) {
       throw new IllegalArgumentException("Pool ID cannot be null or blank");
@@ -63,6 +69,12 @@ public class Pool {
     this.id = id;
   }
 
+  /**
+   * Sets the name of this pool.
+   * 
+   * @param name the new pool name
+   * @throws IllegalArgumentException if name is null or blank
+   */
   public void setName(String name) {
     if (name == null || name.isBlank()) {
       throw new IllegalArgumentException("Pool name cannot be null or blank");
