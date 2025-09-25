@@ -1,3 +1,7 @@
+/**
+ * AI: Claude Sonnet 3.5 used for test generation. 
+ * Quality control: Code reviewed and all tests verified to pass.
+ */
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

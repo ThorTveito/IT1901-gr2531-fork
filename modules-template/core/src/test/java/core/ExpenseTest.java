@@ -1,3 +1,8 @@
+
+/**
+ * AI: Claude Sonnet 3.5 used for comprehensive test generation.
+ * Quality control: Code reviewed and all tests verified to pass.
+ */
 package core;
 
 import java.util.ArrayList;

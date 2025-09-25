@@ -1,3 +1,7 @@
+/**
+ * AI: Claude Sonnet 3.5 used for complex settlement calculation tests.
+ * Quality control: Code reviewed and tests verified to pass.
+ */
 package core;
 
 import java.util.Arrays;
