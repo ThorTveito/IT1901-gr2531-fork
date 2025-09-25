@@ -10,11 +10,26 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles file operations for reading and writing pool data to/from JSON files.
+ * Manages persistence of pool information in the file system.
+ */
 public class FileHandler {
     private static final Path FILE_PATH = Path.of("data", "Active_pools.json");
 
-    // Save the newest pool to the list of pools in the file
+    /**
+     * Saves a new pool to the list of pools in the JSON file.
+     * Creates the data directory if it doesn't exist.
+     * 
+     * @param pool the pool to save
+     * @throws IOException if an I/O error occurs during file operations
+     * @throws IllegalArgumentException if pool is null
+     */
     public static void savePool(Pool pool) throws IOException {
+        if (pool == null) {
+            throw new IllegalArgumentException("Pool cannot be null");
+        }
+        
         // Ensure the directory exists
         Files.createDirectories(FILE_PATH.getParent());
         
@@ -36,7 +51,13 @@ public class FileHandler {
         }
     }
 
-    // Here we make the info in the JSON file into a string that goes further into the next function (parsePoolsFromJson)
+    /**
+     * Loads all pools from the JSON file and returns them as a list.
+     * If the file doesn't exist, returns an empty list.
+     * 
+     * @return a list of all pools stored in the file
+     * @throws IOException if an I/O error occurs during file operations
+     */
     public static List<Pool> loadPools() throws IOException {
         if (!Files.exists(FILE_PATH)) {
             return new ArrayList<>();
