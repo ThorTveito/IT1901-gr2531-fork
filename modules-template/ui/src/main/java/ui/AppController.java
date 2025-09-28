@@ -229,8 +229,12 @@ public class AppController {
     // This should always be called when we enter the active_pools_pane. It loads in all saved pools
     private void loadAndDisplayActivePools() {
         try {
-            List<Pool> pools = FileHandler.loadPools();
-            displayPools(pools); // Calls in another method to display the pools nicely 
+            List<Pool> allPools = FileHandler.loadPools();
+            // Filter to show only active pools
+            List<Pool> activePools = allPools.stream()
+                .filter(Pool::isIsActive)
+                .toList();
+            displayPools(activePools); // Calls in another method to display the pools nicely 
         } catch (IOException e) {
             System.err.println("Error loading pools: " + e.getMessage());
         }

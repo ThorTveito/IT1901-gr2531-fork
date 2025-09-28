@@ -40,6 +40,15 @@ public class Pool {
     this.isActive = true; // new pool is true
   }
 
+  /**
+   * Default constructor for Jackson deserialization.
+   */
+  public Pool() {
+    this.users = new ArrayList<>();
+    this.expenses = new ArrayList<>();
+    this.isActive = true;
+  }
+
   public String getId() {
     return id;
   }

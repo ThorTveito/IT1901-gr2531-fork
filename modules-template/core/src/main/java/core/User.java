@@ -28,6 +28,12 @@ public class User {
     this.name = name;
   }
 
+  /**
+   * Default constructor for Jackson deserialization.
+   */
+  public User() {
+  }
+
   public String getName() {
     return name;
   }

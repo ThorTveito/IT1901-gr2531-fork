@@ -52,6 +52,13 @@ public class Expense{
     this.participants = new ArrayList<>(participants);
   }
 
+  /**
+   * Default constructor for Jackson deserialization.
+   */
+  public Expense() {
+    this.participants = new ArrayList<>();
+  }
+
   public String getId() {
     return id;
   }
