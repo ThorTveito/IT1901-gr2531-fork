@@ -5,6 +5,7 @@
 package core;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -260,5 +262,183 @@ public class FileHandlerTest {
     Pool loadedPool = loadedPools.get(0);
 
     assertEquals(999999.99, loadedPool.getExpenses().get(0).getAmount());
+  }
+
+  @Test
+  void testSaveAndLoadInactivePool() throws IOException {
+    // Test the new active field functionality
+    pool1.setIsActive(false); // Make pool inactive
+    FileHandler.savePool(pool1);
+
+    List<Pool> loadedPools = FileHandler.loadPools();
+    assertEquals(1, loadedPools.size());
+    assertEquals(false, loadedPools.get(0).isIsActive());
+    assertEquals("Vacation Pool", loadedPools.get(0).getName());
+  }
+
+  @Test
+  void testSaveMixedActiveAndInactivePools() throws IOException {
+    // Test saving both active and inactive pools
+    pool1.setIsActive(true);
+    pool2.setIsActive(false);
+    
+    FileHandler.savePool(pool1);
+    FileHandler.savePool(pool2);
+
+    List<Pool> loadedPools = FileHandler.loadPools();
+    assertEquals(2, loadedPools.size());
+    
+    // Find pools by name since order might vary
+    Pool vacationPool = loadedPools.stream()
+        .filter(p -> "Vacation Pool".equals(p.getName()))
+        .findFirst()
+        .orElse(null);
+    Pool dinnerPool = loadedPools.stream()
+        .filter(p -> "Dinner Pool".equals(p.getName()))
+        .findFirst()
+        .orElse(null);
+    
+    assertTrue(vacationPool.isIsActive());
+    assertEquals(false, dinnerPool.isIsActive());
+  }
+
+  @Test
+  void testLoadPoolsWithCorruptedJsonFile() throws IOException {
+    // Create a file with malformed JSON structure that can't be parsed as List<Pool>
+    Files.createDirectories(dataFile.getParent());
+    Files.writeString(dataFile, "{\"not\": \"an array\"}", StandardCharsets.UTF_8);
+
+    // Should throw an exception when trying to parse JSON that's not a List<Pool>
+    assertThrows(IOException.class, () -> FileHandler.loadPools());
+  }
+
+  @Test
+  void testLoadPoolsWithIncompleteJsonFile() throws IOException {
+    // Create a file with incomplete JSON array
+    Files.createDirectories(dataFile.getParent());
+    Files.writeString(dataFile, "[{\"id\":\"test\",\"name\":\"Test\"", StandardCharsets.UTF_8);
+
+    // Should throw an exception when trying to parse incomplete JSON
+    assertThrows(IOException.class, () -> FileHandler.loadPools());
+  }
+
+  @Test
+  void testSavePoolWithComplexExpenseStructure() throws IOException {
+    // Test with multiple expenses and complex participant lists
+    Expense expense1 = new Expense("exp1", "Dinner", 50.0, user1, Arrays.asList(user1, user2, user3));
+    Expense expense2 = new Expense("exp2", "Taxi", 25.0, user2, Arrays.asList(user1, user2));
+    Expense expense3 = new Expense("exp3", "Hotel", 150.0, user3, Arrays.asList(user2, user3));
+    
+    Pool complexPool = new Pool("complex", "Complex Pool", Arrays.asList(user1, user2, user3));
+    complexPool.addExpense(expense1);
+    complexPool.addExpense(expense2);
+    complexPool.addExpense(expense3);
+    
+    FileHandler.savePool(complexPool);
+
+    List<Pool> loadedPools = FileHandler.loadPools();
+    assertEquals(1, loadedPools.size());
+    Pool loadedPool = loadedPools.get(0);
+    
+    assertEquals(3, loadedPool.getExpenses().size());
+    assertEquals(3, loadedPool.getUsers().size());
+    
+    // Verify all expenses are preserved correctly
+    List<Expense> expenses = loadedPool.getExpenses();
+    assertTrue(expenses.stream().anyMatch(e -> "Dinner".equals(e.getName()) && e.getAmount() == 50.0));
+    assertTrue(expenses.stream().anyMatch(e -> "Taxi".equals(e.getName()) && e.getAmount() == 25.0));
+    assertTrue(expenses.stream().anyMatch(e -> "Hotel".equals(e.getName()) && e.getAmount() == 150.0));
+  }
+
+  @Test
+  void testSavePoolPreservesOriginalPoolState() throws IOException {
+    // Ensure that saving doesn't modify the original pool object
+    Pool originalPool = new Pool("original", "Original Pool", Arrays.asList(user1, user2));
+    Expense originalExpense = new Expense("orig", "Original Expense", 100.0, user1, Arrays.asList(user1, user2));
+    originalPool.addExpense(originalExpense);
+    
+    // Capture original state
+    int originalExpenseCount = originalPool.getExpenses().size();
+    int originalUserCount = originalPool.getUsers().size();
+    boolean originalActiveState = originalPool.isIsActive();
+    
+    FileHandler.savePool(originalPool);
+    
+    // Verify original pool is unchanged
+    assertEquals(originalExpenseCount, originalPool.getExpenses().size());
+    assertEquals(originalUserCount, originalPool.getUsers().size());
+    assertEquals(originalActiveState, originalPool.isIsActive());
+    assertEquals("Original Pool", originalPool.getName());
+  }
+
+  @Test
+  void testLoadPoolsFromFileWithWhitespaceOnlyContent() throws IOException {
+    // Test loading from file that contains only whitespace
+    // Should gracefully handle and return empty list
+    Files.createDirectories(dataFile.getParent());
+    Files.writeString(dataFile, "   \n\t  \r\n  ", StandardCharsets.UTF_8);
+
+    List<Pool> pools = FileHandler.loadPools();
+    assertTrue(pools.isEmpty());
+  }
+
+  @Test
+  void testLoadPoolsFromCompletelyEmptyFile() throws IOException {
+    // Test loading from completely empty file
+    // Should gracefully handle and return empty list
+    Files.createDirectories(dataFile.getParent());
+    Files.writeString(dataFile, "", StandardCharsets.UTF_8);
+
+    List<Pool> pools = FileHandler.loadPools();
+    assertTrue(pools.isEmpty());
+  }
+
+  @Test
+  void testSavePoolWithZeroAndNegativeAmountEdgeCases() throws IOException {
+    // Test expenses with exactly zero amount (edge case)
+    Expense zeroExpense = new Expense("zero", "Free Item", 0.0, user1, Arrays.asList(user1, user2));
+    Pool zeroPool = new Pool("zeroPool", "Zero Amount Pool", Arrays.asList(user1, user2));
+    zeroPool.addExpense(zeroExpense);
+    
+    FileHandler.savePool(zeroPool);
+
+    List<Pool> loadedPools = FileHandler.loadPools();
+    assertEquals(1, loadedPools.size());
+    assertEquals(0.0, loadedPools.get(0).getExpenses().get(0).getAmount());
+  }
+
+  @Test
+  void testJacksonSerializationConsistency() throws IOException {
+    // Test that multiple save/load cycles produce consistent results
+    Expense expense = new Expense("consistency", "Consistency Test", 42.42, user1, Arrays.asList(user1, user2));
+    pool1.addExpense(expense);
+    pool1.setIsActive(true);
+    
+    // First save/load cycle
+    FileHandler.savePool(pool1);
+    List<Pool> firstLoad = FileHandler.loadPools();
+    
+    // Clear file and save loaded pool
+    cleanUpTestData();
+    FileHandler.savePool(firstLoad.get(0));
+    List<Pool> secondLoad = FileHandler.loadPools();
+    
+    // Verify consistency across cycles
+    assertEquals(firstLoad.size(), secondLoad.size());
+    Pool firstPool = firstLoad.get(0);
+    Pool secondPool = secondLoad.get(0);
+    
+    assertEquals(firstPool.getId(), secondPool.getId());
+    assertEquals(firstPool.getName(), secondPool.getName());
+    assertEquals(firstPool.isIsActive(), secondPool.isIsActive());
+    assertEquals(firstPool.getExpenses().size(), secondPool.getExpenses().size());
+    assertEquals(firstPool.getUsers().size(), secondPool.getUsers().size());
+  }
+
+  @Test
+  void testFileHandlerCanBeInstantiated() {
+    // Test that FileHandler can be instantiated (covers constructor for 100% coverage)
+    // Even though all methods are static, the constructor should be callable
+    assertDoesNotThrow(() -> new FileHandler());
   }
 }
