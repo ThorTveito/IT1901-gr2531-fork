@@ -106,10 +106,10 @@
             <HBox layoutX="20" layoutY="540" spacing="15">
                <Button fx:id="createPoolButton" text="Create Pool" 
                         onAction="#handleCreatePool"
-                        style="-fx-background-color: #808080; -fx-text-fill: white; -fx-font-size: 14px;" />
+                        styleClass="create-pool-button" />
                <Button fx:id="backButton" text="Back" 
                         onAction="#handleBackButton"
-                        style="-fx-background-color: #808080; -fx-text-fill: white;" />
+                        styleClass="action-button" />
             </HBox>
          </children>
       </AnchorPane>
@@ -117,12 +117,12 @@
       <!-- SECTION: View active pools -->
       <AnchorPane fx:id="active_pools_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
          <children> <!-- For this first prototype there is just enough here to meet the requirements of having persistence and GUI together. We load the stored information, but we can't do anything with it... YET. -->
-            <Button fx:id="activePoolsBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleActivePoolsBackButton" prefHeight="30.0" prefWidth="80.0" style="-fx-background-radius: 10; -fx-background-color: grey; -fx-cursor: hand;" text="Back"/>
-            <Label layoutX="150.0" layoutY="80.0" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Active Pools" />
+            <Button fx:id="activePoolsBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleActivePoolsBackButton" prefHeight="30.0" prefWidth="80.0" styleClass="back-button" text="Back"/>
+            <Label layoutX="150.0" layoutY="80.0" styleClass="page-title" text="Active Pools" />
             <!-- The pool objects are loaded into poolsContainer VBoxes, that exist within a scrollable pane -->
-            <ScrollPane fx:id="poolsScrollPane" layoutX="180.0" layoutY="120.0" prefHeight="520.0" prefWidth="340.0" style="-fx-background-color: transparent;">
+            <ScrollPane fx:id="poolsScrollPane" layoutX="180.0" layoutY="120.0" prefHeight="520.0" prefWidth="340.0" styleClass="transparent-scroll-pane">
                <content>
-                  <VBox fx:id="poolsContainer" spacing="15.0" style="-fx-padding: 10;" />
+                  <VBox fx:id="poolsContainer" spacing="15.0" styleClass="padded-container" />
                </content>
             </ScrollPane>
          </children>

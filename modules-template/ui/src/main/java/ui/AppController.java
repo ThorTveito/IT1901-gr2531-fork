@@ -1,20 +1,26 @@
 package ui;
 
-import java.util.*;
-import core.*;
 import java.io.IOException;
-// import core.Expense;
-// import core.Pool;
-// import core.User;
-// import core.FileHandler;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import core.Expense;
+import core.FileHandler;
+import core.Pool;
+import core.User;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.text.Text;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 
 
@@ -72,7 +78,7 @@ public class AppController {
         Label nameLabel = new Label(name);
         Button removeBtn = new Button("-");
         // We have a remove button so that you can easily remove the participants if you did something wrong.
-        removeBtn.setStyle("-fx-background-radius: 50; -fx-background-color: grey; -fx-text-fill: white;");
+        removeBtn.setStyle("-fx-background-radius: 50; -fx-background-color: grey; -fx-text-fill: white; -fx-cursor: hand");
         removeBtn.setOnAction(e -> { // Removes the participants from the interface as well as the participants list.
             participants.remove(newUser);
             participantsList.getChildren().remove(row);
