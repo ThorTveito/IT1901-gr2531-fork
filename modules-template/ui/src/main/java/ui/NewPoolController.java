@@ -42,9 +42,7 @@ public class NewPoolController {
     /**
      * Initializes the controller with UI elements and navigation callback.
      */
-    public void initialize(TextField poolNameField, TextField participantNameField, VBox participantsList,
-                          TextField expenseNameField, TextField expenseAmountField, 
-                          ComboBox<String> paidByComboBox, VBox expensesList, Runnable onNavigateToMain) {
+    public void initialize(TextField poolNameField, TextField participantNameField, VBox participantsList, TextField expenseNameField, TextField expenseAmountField, ComboBox<String> paidByComboBox, VBox expensesList, Runnable onNavigateToMain) {
         this.poolNameField = poolNameField;
         this.participantNameField = participantNameField;
         this.participantsList = participantsList;

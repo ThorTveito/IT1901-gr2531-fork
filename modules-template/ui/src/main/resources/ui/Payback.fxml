@@ -54,10 +54,16 @@
                   <Font size="16.0" />
                </font>
             </Button>   
-            <Button layoutX="398.0" layoutY="420.0" mnemonicParsing="false" prefHeight="140.0" prefWidth="180.0" styleClass="main-button" text="Coming Soon">
+            <Button fx:id="app_info_main" layoutX="398.0" layoutY="420.0" mnemonicParsing="false" onAction="#handleAppInfoButton" prefHeight="140.0" prefWidth="180.0" styleClass="main-button" text="App Info">
                <font>
                   <Font size="16.0" />
                </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <effect>
+                  <Glow level="0.3" />
+               </effect>
             </Button>
          </children>
       </AnchorPane>
@@ -123,6 +129,74 @@
             <ScrollPane fx:id="poolsScrollPane" layoutX="180.0" layoutY="120.0" prefHeight="520.0" prefWidth="340.0" styleClass="transparent-scroll-pane">
                <content>
                   <VBox fx:id="poolsContainer" spacing="15.0" styleClass="padded-container" />
+               </content>
+            </ScrollPane>
+         </children>
+      </AnchorPane>
+
+      <!-- SECTION: App Info -->
+      <AnchorPane fx:id="app_info_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
+         <children>
+            <Button fx:id="appInfoBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleAppInfoBackButton" prefHeight="30.0" prefWidth="80.0" styleClass="back-button" text="Back"/>
+            
+            <Label layoutX="280.0" layoutY="30.0" styleClass="page-title" text="App Info" />
+            
+            <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="580.0" prefWidth="600.0" styleClass="transparent-scroll-pane">
+               <content>
+                  <VBox spacing="20.0" styleClass="padded-container">
+                     <children>
+                        <!-- App Description -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="About Payback" />
+                           <Text styleClass="info-text" text="Payback is a simple and intuitive expense sharing application designed to help you manage shared expenses with friends, family, or colleagues. Whether you're splitting dinner bills, organizing group trips, or managing household expenses, Payback makes it easy to track who owes what." wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- How to Use -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="How to Use Payback" />
+                           
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="1. Create a New Pool" />
+                              <Text styleClass="info-text" text="• Click 'Create New Pool' on the main screen&#10;• Give your pool a descriptive name (e.g., 'Weekend Trip', 'Dinner Out')&#10;• Add participants by entering their names and clicking 'Add'&#10;• Click 'Create Pool' to save your new expense pool&#10;• Note: You only set up the pool and participants here - expenses are added later!" wrappingWidth="520.0" />
+                           </VBox>
+                           
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="2. View Active Pools" />
+                              <Text styleClass="info-text" text="• Click 'View Active Pools' to see all your existing pools&#10;• Click on any pool to open it and start managing expenses&#10;• Browse through your pools to check balances and expenses&#10;• Pools are automatically saved and persist between app sessions" wrappingWidth="520.0" />
+                           </VBox>
+                           
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="3. Adding Expenses" />
+                              <Text styleClass="info-text" text="• From 'View Active Pools', click on a specific pool to open it&#10;• Add expenses by entering a clear description&#10;• Specify the exact amount spent&#10;• Select who paid for the expense from the dropdown&#10;• All participants in the pool will automatically share the cost equally&#10;• Review and manage all expenses within the pool view" wrappingWidth="520.0" />
+                           </VBox>
+                           
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="4. Understanding Calculations" />
+                              <Text styleClass="info-text" text="• Payback automatically calculates who owes what to whom&#10;• Each expense is split equally among all pool participants&#10;• The app tracks running balances for each person&#10;• Positive balances mean someone is owed money&#10;• Negative balances mean someone owes money" wrappingWidth="520.0" />
+                           </VBox>
+                        </VBox>
+                        
+                        <!-- Tips -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Tips for Best Results" />
+                           <Text styleClass="info-text" text="• Use descriptive names for pools and expenses&#10;• Create your pool with all participants first, then add expenses later&#10;• Access expense management by clicking on pools in 'View Active Pools'&#10;• Add expenses as they happen to avoid forgetting&#10;• Double-check amounts before adding expenses&#10;• Use the app regularly to keep track of shared spending" wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- Credits -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Credits" />
+                           <Text styleClass="info-text" text="Payback was created by:" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="Are Nikolai Pedersen, Vilde Erdal Kørner, Philip Ørnlund Godager, Joel Tom Erlandsson, Thor Tveito, and Asgeir Jacobsen" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="&#10;This application was developed with assistance from AI technology, specifically using GitHub Copilot and Claude AI for code suggestions, debugging support, and documentation enhancement." wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- Version Info -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Technical Information" />
+                           <Text styleClass="info-text" text="Built with: JavaFX and Maven&#10;Data Storage: Local JSON files&#10;Java Version: 23" wrappingWidth="550.0" />
+                        </VBox>
+                     </children>
+                  </VBox>
                </content>
             </ScrollPane>
          </children>
