@@ -1,0 +1,6 @@
+# Reflection on the group work
+Regarding the first submission, we have reflected on how the group work went. Since we encountered some problems on the same day as the deadline, we decided to set an internal deadline one day before the actual submission.
+
+Good communication within the group is also important, so that we know what has been completed and what still needs to be done. Especially when several members are assigned to the same issue, it is important to divide the work or collaborate on it. We realize that merge conflicts are bound to happen, and that this is something we need to learn how to handle. We see this as an important learning outcome from working on the project, particularly since so many of us are involved.
+
+To keep the project structured and make it easier to track changes, we decided to create a template for commit messages. Everyone in the group has agreed to follow this template. The group will also continue to hold meetings after new tasks are released, where we will create issues for everything that needs to be done. Internally, we can improve our communication regarding workload, as some issues may be more demanding than others. We also meet whenever necessary to help each other and solve problems together.
