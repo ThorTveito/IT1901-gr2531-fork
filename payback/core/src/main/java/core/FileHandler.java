@@ -76,5 +76,40 @@ public class FileHandler {
             throw new IOException("Failed to parse JSON from file: " + e.getMessage(), e);
         }
     }
+
+    /**
+     * Updates an existing pool in the JSON file.
+     * Finds the pool by ID and replaces it with the updated version.
+     * If the pool doesn't exist, it will be added as a new pool.
+     * 
+     * @param updatedPool the pool with updated information
+     * @throws IOException if an I/O error occurs during file operations
+     * @throws IllegalArgumentException if pool is null
+     */
+    public static void updatePool(Pool updatedPool) throws IOException {
+        if (updatedPool == null) {
+            throw new IllegalArgumentException("Pool cannot be null");
+        }
+    
+        Files.createDirectories(FILE_PATH.getParent());
+        
+        List<Pool> pools = loadPools();
+        boolean found = false;
+        
+        for (int i = 0; i < pools.size(); i++) {
+            if (pools.get(i).getId().equals(updatedPool.getId())) {
+                pools.set(i, updatedPool);
+                found = true;
+                break;
+            }
+        }
+        
+        if (!found) {
+            pools.add(updatedPool);
+        }
+        
+        objectMapper.writeValue(Files.newBufferedWriter(FILE_PATH, StandardCharsets.UTF_8,  
+        StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING), pools);
+    }
     
 }
