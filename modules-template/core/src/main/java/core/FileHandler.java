@@ -95,11 +95,9 @@ public class FileHandler {
         
         List<Pool> pools = loadPools();
         
-        boolean poolFound = false;
         for (int i = 0; i < pools.size(); i++) {
             if (pools.get(i).getId().equals(updatedPool.getId())) {
                 pools.set(i, updatedPool);
-                poolFound = true;
                 break;
             }
         }
