@@ -4,4 +4,30 @@
         <Bug pattern="EI_EXPOSE_REP" />
         <Class name="ui.AppController" />
     </Match>
+
+    <!-- Ignore "expose internal representation" on ActivePoolsController -->
+    <Match>
+        <Class name="ui.ActivePoolsController"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Ignore "expose internal representation" on NewPoolController -->
+    <Match>
+        <Class name="ui.NewPoolController"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Suppress warning about storing UI nodes (Label, VBox) in PoolDetailsController -->
+    <Match>
+        <Class name="ui.PoolDetailsController"/>
+        <Method name="initialize"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Suppress warning about storing Pool reference in setCurrentPool -->
+    <Match>
+        <Class name="ui.PoolDetailsController"/>
+        <Method name="setCurrentPool"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
 </FindBugsFilter>
