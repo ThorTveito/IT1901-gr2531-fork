@@ -94,12 +94,18 @@ public class FileHandler {
         Files.createDirectories(FILE_PATH.getParent());
         
         List<Pool> pools = loadPools();
+        boolean found = false;
         
         for (int i = 0; i < pools.size(); i++) {
             if (pools.get(i).getId().equals(updatedPool.getId())) {
                 pools.set(i, updatedPool);
+                found = true;
                 break;
             }
+        }
+        
+        if (!found) {
+            pools.add(updatedPool);
         }
         
         objectMapper.writeValue(Files.newBufferedWriter(FILE_PATH, StandardCharsets.UTF_8,  
