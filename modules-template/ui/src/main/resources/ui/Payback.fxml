@@ -201,5 +201,22 @@
             </ScrollPane>
          </children>
       </AnchorPane>
+     
+      <!-- SECTION: Pool Details -->
+      <AnchorPane fx:id="pool_details_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
+         <children>
+            <Button fx:id="poolDetailsBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handlePoolDetailsBackButton" prefHeight="30.0" prefWidth="80.0" styleClass="back-button" text="Back"/>
+            <Label fx:id="poolDetailsTitle" layoutX="150.0" layoutY="25.0" styleClass="page-title" text="Pool Details" />
+            
+            <!-- Pool Information Section -->
+            <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="570.0" prefWidth="600.0" styleClass="transparent-scroll-pane">
+               <content>
+                  <VBox fx:id="poolDetailsContainer" spacing="20.0" styleClass="padded-container">
+                     <!-- Content will be populated dynamically -->
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>

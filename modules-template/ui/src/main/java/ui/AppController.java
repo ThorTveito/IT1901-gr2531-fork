@@ -1,7 +1,11 @@
 package ui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 
@@ -39,10 +43,17 @@ public class AppController {
     @FXML private VBox poolsContainer;
     @FXML private Button activePoolsBackButton;
 
+    // Elements for: pool_details_pane
+    @FXML private AnchorPane pool_details_pane;
+    @FXML private Label poolDetailsTitle;
+    @FXML private VBox poolDetailsContainer;
+    @FXML private Button poolDetailsBackButton;
+
     // Specialized controllers
     private NewPoolController newPoolController;
     private ActivePoolsController activePoolsController;
     private AppInfoController appInfoController;
+    private PoolDetailsController poolDetailsController;
 
     /**
      * Initializes the controller after FXML loading.
@@ -69,7 +80,16 @@ public class AppController {
         activePoolsController = new ActivePoolsController();
         activePoolsController.initialize(
             poolsContainer,
-            this::switchToMainScreen
+            this::switchToMainScreen,
+            this::showPoolDetails
+        );
+        
+        // Create and initialize PoolDetailsController
+        poolDetailsController = new PoolDetailsController();
+        poolDetailsController.initialize(
+            poolDetailsTitle,
+            poolDetailsContainer,
+            this::switchToActivePoolsFromDetails
         );
 
         // Create and initialize AppInfoController
@@ -114,6 +134,21 @@ public class AppController {
     }
 
     /**
+     * Shows pool details for the selected pool.
+     */
+    private void showPoolDetails(core.Pool pool) {
+        poolDetailsController.setCurrentPool(pool);
+        switchToPane(pool_details_pane);
+    }
+
+    /**
+     * Switches back to active pools view from pool details.
+     */
+    private void switchToActivePoolsFromDetails() {
+        switchToActivePoolsView();
+    }
+
+    /**
      * Generic method to switch between panes.
      */
     private void switchToPane(AnchorPane targetPane) {
@@ -126,6 +161,8 @@ public class AppController {
         active_pools_pane.setDisable(true);
         app_info_pane.setVisible(false);
         app_info_pane.setDisable(true);
+        pool_details_pane.setVisible(false);
+        pool_details_pane.setDisable(true);
         
         // Show target pane
         targetPane.setVisible(true);
@@ -184,6 +221,11 @@ public class AppController {
     @FXML
     private void handleAppInfoBackButton() {
         appInfoController.handleBackButton();
+    }
+    // Pool details handlers
+    @FXML
+    private void handlePoolDetailsBackButton() {
+        poolDetailsController.handleBackButton();
     }
 }
 

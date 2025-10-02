@@ -1,4 +1,7 @@
-// ui/src/test/java/ui/AppControllerFxTest.java
+/**
+ * AI: Claude Sonnet 3.5 used for test generation.
+ * Quality control: Code reviewed and tests verified to pass.
+ */
 package ui;
 
 import javafx.scene.Node;
@@ -19,7 +22,7 @@ public class AppControllerFxTest extends ApplicationTest {
 
     @Override
     public void start(Stage stage) throws Exception {
-        // Launch your JavaFX Application class
+        // Launch JavaFX Application class
         new App().start(stage);
     }
 
@@ -32,7 +35,7 @@ public class AppControllerFxTest extends ApplicationTest {
 
     @Test
     void testNavigationToNewPoolPane() {
-        // Click the "New Pool" entry point
+        // Click "New Pool" entry point
         clickOn("#new_pool_main");
         WaitForAsyncUtils.waitForFxEvents();
 
@@ -51,12 +54,12 @@ public class AppControllerFxTest extends ApplicationTest {
     void testAddParticipantUpdatesUI() {
         clickOn("#new_pool_main");
 
-        // Add a single participant "Alice"
+        // Add single participant "Alice"
         clickOn("#participantNameField").write("Alice");
         clickOn("#addParticipantButton");
         WaitForAsyncUtils.waitForFxEvents();
 
-        // Check participantsList has a label "Alice"
+        // Check participantsList has label "Alice"
         VBox participantsList = lookup("#participantsList").queryAs(VBox.class);
         boolean found = participantsList.getChildren().stream()
                 .flatMap(n -> {
@@ -85,7 +88,7 @@ public class AppControllerFxTest extends ApplicationTest {
         clickOn("#participantNameField").write("Alice");
         clickOn("#addParticipantButton");
 
-        // Add one expense paid by Alice
+        // Add expense paid by Alice
         clickOn("#expenseNameField").write("Food");
         clickOn("#expenseAmountField").write("100");
         ComboBox<String> paidBy = lookup("#paidByComboBox").queryComboBox();

@@ -1,4 +1,8 @@
-// ui/src/test/java/ui/ActivePoolsControllerTests.java
+/**
+ * AI: Claude Sonnet 3.5 used for test generation.
+ * Quality control: Code reviewed and tests verified to pass.
+ */
+
 package ui;
 
 import core.Expense;

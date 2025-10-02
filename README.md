@@ -15,6 +15,28 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 ### Notes
 - The project uses `devfile.yaml` to automatically configure the environment.  
 
+## Build and Run the Application
+
+Install dependencies and build the project:
+```bash
+mvn clean install
+```
+Run the application:
+```bash
+cd ui
+mvn javafx:run
+
+# OR from root:
+mvn -pl ui javafx:run
+```
+Run tests:
+```bash
+mvn test
+```
+Generate reports for test coverage, Checkstyle, and SpotBugs:
+```bash
+mvn verify
+```
 
 ## Repository Structure
 
@@ -71,27 +93,3 @@ The project uses Maven multi-module structure with:
 - `org.openjfx:javafx-maven-plugin:0.0.8`  
 - `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  
 - `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
-
-
-## Build and Run the Application
-
-Install dependencies and build the project:
-```bash
-mvn clean install
-```
-Run the application:
-```bash
-cd ui
-mvn javafx:run
-
-# OR from root:
-mvn -pl ui javafx:run
-```
-Run tests:
-```bash
-mvn test
-```
-Generate reports for test coverage, Checkstyle, and SpotBugs:
-```bash
-mvn verify
-```
