@@ -9,7 +9,7 @@
       "vmArgs": []
     },
     {
-      "name": "modules-template testing",
+      "name": "payback testing",
       "vmArgs": [
         "--add-opens",
         "payback.ui/ui=ALL-UNNAMED",
