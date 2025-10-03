@@ -1,4 +1,8 @@
-// ui/src/test/java/ui/ActivePoolsControllerTests.java
+/**
+ * AI: Claude Sonnet 3.5 used for test generation.
+ * Quality control: Code reviewed and tests verified to pass.
+ */
+
 package ui;
 
 import core.Expense;
@@ -42,7 +46,11 @@ public class ActivePoolsControllerTests {
     controller = new ActivePoolsController();
     container = new VBox();
     navigatedBack = false;
-    controller.initialize(container, () -> navigatedBack = true);
+    controller.initialize(
+      container,
+      () -> navigatedBack = true,
+      pool -> { /* no-op for tests */ }
+    );
   }
 
   private void runOnFxThread(Runnable r) throws Exception {

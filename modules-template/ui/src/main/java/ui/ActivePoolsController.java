@@ -21,15 +21,18 @@ public class ActivePoolsController {
     // UI elements
     private VBox poolsContainer;
     
-    // Navigation callback
+    // Navigation callbacks
     private Runnable onNavigateToMain;
+    private java.util.function.Consumer<Pool> onPoolSelected;
     
     /**
-     * Initializes the controller with UI elements and navigation callback.
+     * Initializes the controller with UI elements and navigation callbacks.
      */
-    public void initialize(VBox poolsContainer, Runnable onNavigateToMain) {
+    public void initialize(VBox poolsContainer, Runnable onNavigateToMain, 
+                          java.util.function.Consumer<Pool> onPoolSelected) {
         this.poolsContainer = poolsContainer;
         this.onNavigateToMain = onNavigateToMain;
+        this.onPoolSelected = onPoolSelected;
     }
 
     /**
@@ -120,6 +123,16 @@ public class ActivePoolsController {
         // NICE EXTRA: Hover effect to elevate this thing
         card.setOnMouseEntered(e -> card.setStyle(card.getStyle() + "; -fx-background-color: #e8e8e8;"));
         card.setOnMouseExited(e -> card.setStyle(card.getStyle().replace("; -fx-background-color: #e8e8e8;", "")));
+        
+        // CLICK FUNCTIONALITY: Make the card clickable to show pool details
+        card.setOnMouseClicked(e -> {
+            if (onPoolSelected != null) {
+                onPoolSelected.accept(pool);
+            }
+        });
+        
+        // Add cursor pointer to indicate clickability
+        card.setStyle(card.getStyle() + "; -fx-cursor: hand;");
         
         return card;
     }
