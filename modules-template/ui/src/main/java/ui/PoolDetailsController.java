@@ -1,7 +1,6 @@
 package ui;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.UUID;
 
 import core.Expense;
@@ -166,8 +165,7 @@ public class PoolDetailsController {
 
             currentPool.addUser(newUser);
 
-            // Save the updated pool using a workaround implementation
-            updatePoolInFile(currentPool);
+            FileHandler.updatePool(currentPool);
         
             participantNameField.clear();
         
@@ -179,47 +177,6 @@ public class PoolDetailsController {
             showFeedback("Failed to save participant: " + e.getMessage(), true);
         } catch (Exception e) {
             showFeedback("Error adding participant: " + e.getMessage(), true);
-        }
-    }
-    
-    /**
-     * Updates a pool in the file by rewriting the entire pools list.
-     * This is a workaround for FileHandler.updatePool method issues.
-     * 
-     * @param updatedPool the pool to update
-     * @throws IOException if an I/O error occurs during file operations
-     */
-    private void updatePoolInFile(Pool updatedPool) throws IOException {
-        List<Pool> allPools = FileHandler.loadPools();
-        
-        // Find and replace the pool with the same ID
-        boolean found = false;
-        for (int i = 0; i < allPools.size(); i++) {
-            if (allPools.get(i).getId().equals(updatedPool.getId())) {
-                allPools.set(i, updatedPool);
-                found = true;
-                break;
-            }
-        }
-        
-        // If pool wasn't found, add it as new (shouldn't happen in this use case)
-        if (!found) {
-            allPools.add(updatedPool);
-        }
-        
-        // Clear the file and rewrite with all pools
-        java.nio.file.Path filePath = java.nio.file.Path.of("data", "Active_pools.json");
-        java.nio.file.Files.createDirectories(filePath.getParent());
-        
-        // Write empty array first to clear the file
-        java.nio.file.Files.writeString(filePath, "[]", 
-            java.nio.charset.StandardCharsets.UTF_8,
-            java.nio.file.StandardOpenOption.CREATE, 
-            java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);
-        
-        // Now add all pools one by one
-        for (Pool pool : allPools) {
-            FileHandler.savePool(pool);
         }
     }
     
