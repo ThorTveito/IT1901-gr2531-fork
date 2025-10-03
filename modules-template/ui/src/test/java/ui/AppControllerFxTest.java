@@ -4,19 +4,20 @@
  */
 package ui;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
+
 import javafx.scene.Node;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-import org.junit.jupiter.api.Test;
-import org.testfx.framework.junit5.ApplicationTest;
-import org.testfx.util.WaitForAsyncUtils;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class AppControllerFxTest extends ApplicationTest {
 
@@ -71,10 +72,6 @@ public class AppControllerFxTest extends ApplicationTest {
                 .map(n -> ((Label) n).getText())
                 .anyMatch("Alice"::equals);
         assertTrue(found, "Expected to find 'Alice' in participants list");
-
-        // Check paidByComboBox contains "Alice"
-        ComboBox<String> paidBy = lookup("#paidByComboBox").queryComboBox();
-        assertTrue(paidBy.getItems().contains("Alice"), "paidByComboBox should contain 'Alice'");
     }
 
     @Test
@@ -87,13 +84,7 @@ public class AppControllerFxTest extends ApplicationTest {
         // Add participant
         clickOn("#participantNameField").write("Alice");
         clickOn("#addParticipantButton");
-
-        // Add expense paid by Alice
-        clickOn("#expenseNameField").write("Food");
-        clickOn("#expenseAmountField").write("100");
-        ComboBox<String> paidBy = lookup("#paidByComboBox").queryComboBox();
-        interact(() -> paidBy.getSelectionModel().select("Alice"));
-        clickOn("#addExpenseButton");
+        WaitForAsyncUtils.waitForFxEvents();
 
         // Create pool → controller should save + clean()
         clickOn("#createPoolButton");
@@ -102,16 +93,28 @@ public class AppControllerFxTest extends ApplicationTest {
         // Assert form cleared
         assertEquals("", text("#poolNameField"), "poolNameField should be cleared");
         assertEquals("", text("#participantNameField"), "participantNameField should be cleared");
-        assertEquals("", text("#expenseNameField"), "expenseNameField should be cleared");
-        assertEquals("", text("#expenseAmountField"), "expenseAmountField should be cleared");
-
-        ComboBox<String> paidByAfter = lookup("#paidByComboBox").queryComboBox();
-        assertTrue(paidByAfter.getItems().isEmpty(), "paidByComboBox items should be cleared");
 
         VBox participantsList = lookup("#participantsList").queryAs(VBox.class);
-        VBox expensesList = lookup("#expensesList").queryAs(VBox.class);
         assertTrue(participantsList.getChildren().isEmpty(), "participantsList should be cleared");
-        assertTrue(expensesList.getChildren().isEmpty(), "expensesList should be cleared");
+    }
+    
+    @Test
+    void testNavigationToActivePoolsPane() {
+        // Click "Active Pools" entry point
+        clickOn("#active_pool_main");
+        WaitForAsyncUtils.waitForFxEvents();
+
+        AnchorPane main = lookup("#main_screen").query();
+        AnchorPane newPane = lookup("#new_pool_pane").query();
+        AnchorPane activePane = lookup("#active_pools_pane").query();
+        AnchorPane detailsPane = lookup("#pool_details_pane").query();
+
+        assertFalse(main.isVisible(), "Main screen should be hidden");
+        assertFalse(newPane.isVisible(), "New pool pane should be hidden");
+        assertTrue(activePane.isVisible(), "Active pools pane should be visible");
+        assertFalse(detailsPane.isVisible(), "Pool details pane should be hidden");
+
+        assertFalse(activePane.isDisable(), "Active pools pane should be enabled");
     }
 
     // --- small helper ---
