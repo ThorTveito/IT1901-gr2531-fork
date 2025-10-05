@@ -1,13 +1,31 @@
 # Code Quality Documentation
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Testing Strategy](#testing-strategy)
+  - [Testing Framework](#testing-framework)
+  - [Testing Approach](#testing-approach)
+  - [Current Test Coverage](#current-test-coverage)
+- [Coverage Targets and Standards](#coverage-targets-and-standards)
+- [Quality Tools](#quality-tools)
+- [Continuous Integration (CI/CD)](#continuous-integration-cicd)
+- [Development Workflow](#development-workflow)
+- [Quality Metrics and Monitoring](#quality-metrics-and-monitoring)
+- [Tool Configuration](#tool-configuration)
+- [Best Practices](#best-practices)
+- [Recommended Coverage Enforcement](#recommended-coverage-enforcement)
+
 ## Overview
 
-This document outlines the code quality practices, testing strategies, and quality assurance tools used in the Payback application. Our comprehensive approach ensures maintainable, reliable, and bug-free code through automated testing, static analysis, and continuous integration.
+This document outlines the code quality practices, testing strategies, and quality assurance tools used in the PayBack application. Our comprehensive approach ensures maintainable, reliable, and bug-free code through automated testing, static analysis, and continuous integration.
 
 ## Testing Strategy
 
 ### Testing Framework
+
 The project uses **JUnit 5** (Jupiter) as the primary testing framework, providing:
+
 - Modern annotations and assertions
 - Parameterized testing capabilities
 - Dynamic test generation
@@ -16,10 +34,12 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 ### Testing Approach
 
 #### Unit Testing
+
 **Scope:** Individual classes and methods in isolation
 **Location:** Core business logic components
 
 **Core Module Tests:**
+
 - `ExpenseTest.java` - Tests expense creation, validation, and calculations (10 test cases)
 - `FileHandlerTest.java` - Tests JSON persistence and file operations (25 test cases)
 - `PoolTest.java` - Tests pool management and participant operations (16 test cases)
@@ -30,16 +50,19 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 **Total Core Tests:** 86 test cases covering critical business logic
 
 #### Integration Testing
+
 **Scope:** Component interactions and UI workflows
 **Location:** UI module with JavaFX integration
 
 **UI Module Tests:**
+
 - `ActivePoolsControllerTests.java` - Tests pool listing and management UI (3 test cases)
 - `AppControllerFxTest.java` - Tests main application workflow with TestFX (5 test cases)
 
 **Total UI Tests:** 8 test cases covering user interface interactions
 
 **TestFX Integration:**
+
 - Uses TestFX 4.0.18 for JavaFX UI testing
 - Simulates user interactions (clicks, text input, navigation)
 - Validates UI state and component behavior
@@ -48,19 +71,23 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 ### Current Test Coverage
 
 #### Core Module (Business Logic)
+
 - **Line Coverage:** 90.2% (Target: 90%+)
 - **Branch Coverage:** 76.1% (Target: 90%+)
 - **Instruction Coverage:** 88.6%
 
 #### UI Module (User Interface)
+
 - **Line Coverage:** 43.2% (Target: 90%+)
 - **Branch Coverage:** 17.1% (Target: 90%+)
 - **Instruction Coverage:** 42.9% (Target: 90%+)
 
 #### Overall Project Status
-The core business logic has excellent test coverage, meeting most quality targets. The UI module requires significant improvement to meet our 90%+ coverage standards.
+
+The core business logic has excellent test coverage, meeting most quality targets. The UI module requires significant improvement to meet our 90%+ coverage standards. For example, during development of the PayBack expense sharing features, we achieved comprehensive coverage of the Pool and Expense calculation logic, but need to expand testing of JavaFX controllers for user interactions like creating new pools and adding expenses.
 
 **Priority Areas for Improvement:**
+
 1. UI controller branch coverage (currently 17.1%)
 2. UI component integration testing
 3. Error handling and edge case scenarios
@@ -69,16 +96,19 @@ The core business logic has excellent test coverage, meeting most quality target
 ## Coverage Targets and Standards
 
 ### Minimum Coverage Requirements
+
 - **Line Coverage:** 90% minimum for all modules
 - **Branch Coverage:** 90% minimum for all modules
 - **Instruction Coverage:** 85% minimum for all modules
 
 ### Quality Gates
+
 - All new code must maintain 95%+ coverage
 - Pull requests failing coverage checks are blocked
 - Critical components (data persistence, calculations) require 100% coverage
 
 ### Coverage Exclusions
+
 - Generated code and boilerplate
 - Main application entry points
 - External library integrations
@@ -87,25 +117,30 @@ The core business logic has excellent test coverage, meeting most quality target
 ## Quality Tools
 
 ### 1. JaCoCo Code Coverage
+
 **Purpose:** Measures test coverage and generates detailed reports
 **Configuration:** Maven plugin with HTML and CSV output
 
 **Features:**
+
 - Line, branch, and instruction coverage metrics
 - Integration with CI/CD pipeline
 - HTML reports for detailed analysis
 - Threshold enforcement (planned)
 
 **Reports Location:**
+
 - Core: `core/target/site/jacoco/index.html`
 - UI: `ui/target/site/jacoco/index.html`
 
 ### 2. Checkstyle
+
 **Purpose:** Enforces coding standards and style consistency
 **Standard:** Google Java Style Guide
 **Configuration:** `google_checks.xml` with custom rules
 
 **Enforced Rules:**
+
 - Code formatting and indentation
 - Naming conventions (classes, methods, variables)
 - Import organization and unused imports
@@ -113,15 +148,18 @@ The core business logic has excellent test coverage, meeting most quality target
 - Javadoc requirements for public APIs
 
 **Integration:**
+
 - Maven plugin execution during `verify` phase
 - Fails build on style violations
 - IDE integration for real-time feedback
 
 ### 3. SpotBugs
+
 **Purpose:** Static analysis for bug detection and security issues
 **Configuration:** Custom exclusion rules in `config/spotbugs/exclude.xml`
 
 **Detected Issues:**
+
 - Null pointer dereferences
 - Resource leaks (files, connections)
 - Security vulnerabilities
@@ -129,10 +167,12 @@ The core business logic has excellent test coverage, meeting most quality target
 - Threading and concurrency issues
 
 **Severity Levels:**
+
 - **High:** Build-failing issues (core module)
 - **Medium/Low:** Warnings only (configurable)
 
 **Custom Exclusions:**
+
 - False positives in test code
 - Known safe patterns
 - External library issues
@@ -140,34 +180,40 @@ The core business logic has excellent test coverage, meeting most quality target
 ## Continuous Integration (CI/CD)
 
 ### GitHub Actions Workflow
+
 **File:** `.github/workflows/mvnCICD.yaml`
 **Triggers:** Push/PR to main/dev branches for Java/Maven changes
 
 ### Build Pipeline Stages
 
 #### 1. Environment Setup
+
 - JDK 23 (Temurin distribution)
 - Maven 3.x installation
 - Dependency caching
 
 #### 2. Build and Test Execution
+
 ```bash
 mvn clean install  # Compile, test, package
 mvn verify         # Run quality checks
 ```
 
 #### 3. Quality Gate Enforcement
+
 - **Test Execution:** All tests must pass
 - **Checkstyle:** No style violations allowed
 - **SpotBugs:** No high-severity issues allowed
 - **Coverage:** Reports generated (enforcement pending)
 
 #### 4. Artifact Generation
+
 - Test result reports (Surefire)
 - Coverage reports (JaCoCo HTML/CSV)
 - Build logs and verification reports
 
 ### Quality Gate Rules
+
 1. **Zero test failures** - Build fails if any test fails
 2. **Checkstyle compliance** - Build fails on style violations  
 3. **SpotBugs compliance** - Build fails on high-severity bugs
@@ -176,12 +222,15 @@ mvn verify         # Run quality checks
 ## Development Workflow
 
 ### Pre-commit Quality Checks
+
 **Recommended IDE Setup:**
+
 - Checkstyle plugin with project configuration
 - SpotBugs plugin for real-time analysis
 - Code coverage display in editor
 
 ### Pull Request Requirements
+
 1. All tests pass locally and in CI
 2. Coverage maintained or improved
 3. No new Checkstyle violations
@@ -189,6 +238,7 @@ mvn verify         # Run quality checks
 5. Code review approval
 
 ### Local Development Commands
+
 ```bash
 # Run all tests with coverage
 mvn clean test
@@ -209,12 +259,14 @@ mvn spotbugs:check
 ## Quality Metrics and Monitoring
 
 ### Current Quality Status
+
 - **Core Module:** High quality (90%+ line coverage)
 - **UI Module:** Needs improvement (43% line coverage)
 - **Style Compliance:** 100%
 - **Bug Detection:** Clean
 
 ### Improvement Plan
+
 1. **Immediate (Sprint 1):**
    - Add JaCoCo coverage enforcement rules
    - Increase UI module test coverage to 60%
@@ -233,6 +285,7 @@ mvn spotbugs:check
 ## Tool Configuration
 
 ### Maven Dependencies
+
 ```xml
 <!-- Testing Framework -->
 <dependency>
@@ -252,6 +305,7 @@ mvn spotbugs:check
 ```
 
 ### Plugin Configuration
+
 ```xml
 <!-- JaCoCo Coverage -->
 <plugin>
@@ -278,6 +332,7 @@ mvn spotbugs:check
 ## Best Practices
 
 ### Test Writing Guidelines
+
 1. **Meaningful Test Names:** Describe what is being tested and expected outcome
 2. **Arrange-Act-Assert:** Clear test structure with setup, execution, verification
 3. **Test Independence:** Each test should be able to run in isolation
@@ -285,12 +340,14 @@ mvn spotbugs:check
 5. **Mock External Dependencies:** Use mocking for external services and APIs
 
 ### Coverage Guidelines
+
 1. **Focus on Critical Paths:** Prioritize business logic and data handling
 2. **Branch Coverage Priority:** Ensure all conditional logic is tested
 3. **Exception Testing:** Verify error handling and edge cases
 4. **Integration Points:** Test component interactions thoroughly
 
 ### Code Quality Standards
+
 1. **Single Responsibility:** Each class/method has one clear purpose
 2. **Documentation:** Public APIs must have Javadoc
 3. **Error Handling:** Graceful failure handling with appropriate logging
