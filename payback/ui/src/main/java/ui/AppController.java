@@ -2,7 +2,6 @@ package ui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -20,24 +19,21 @@ public class AppController {
     @FXML private Button active_pool_main;
     @FXML private Button pool_history_main;
     @FXML private Button new_pool_main;
+    @FXML private Button app_info_main;
 
     // Elements for: new_pool_pane
     @FXML private AnchorPane new_pool_pane;
     @FXML private TextField poolNameField;
     @FXML private TextField participantNameField;
     @FXML private VBox participantsList;
-    @FXML private TextField expenseNameField;
-    @FXML private TextField expenseAmountField;
-    @FXML private ComboBox<String> paidByComboBox;
-    @FXML private VBox expensesList;
     @FXML private Button addParticipantButton;
-    @FXML private Button addExpenseButton;
     @FXML private Button createPoolButton;
     @FXML private Button backButton;
 
     // Elements for: active_pools_pane
     @FXML private AnchorPane active_pools_pane;
     @FXML private ScrollPane poolsScrollPane;
+    @FXML private AnchorPane app_info_pane;
     @FXML private VBox poolsContainer;
     @FXML private Button activePoolsBackButton;
 
@@ -50,6 +46,7 @@ public class AppController {
     // Specialized controllers
     private NewPoolController newPoolController;
     private ActivePoolsController activePoolsController;
+    private AppInfoController appInfoController;
     private PoolDetailsController poolDetailsController;
 
     /**
@@ -69,7 +66,6 @@ public class AppController {
         newPoolController = new NewPoolController();
         newPoolController.initialize(
             poolNameField, participantNameField, participantsList,
-            expenseNameField, expenseAmountField, paidByComboBox, expensesList,
             this::switchToMainScreen
         );
 
@@ -88,6 +84,10 @@ public class AppController {
             poolDetailsContainer,
             this::switchToActivePoolsFromDetails
         );
+
+        // Create and initialize AppInfoController
+        appInfoController = new AppInfoController();
+        appInfoController.initialize(this::switchToMainScreen);
     }
 
     /* #####################################
@@ -120,6 +120,13 @@ public class AppController {
     }
 
     /**
+     * Switches to the app info view.
+     */
+    private void switchToAppInfoView() {
+        switchToPane(app_info_pane);
+    }
+
+    /**
      * Shows pool details for the selected pool.
      */
     private void showPoolDetails(core.Pool pool) {
@@ -145,6 +152,8 @@ public class AppController {
         new_pool_pane.setDisable(true);
         active_pools_pane.setVisible(false);
         active_pools_pane.setDisable(true);
+        app_info_pane.setVisible(false);
+        app_info_pane.setDisable(true);
         pool_details_pane.setVisible(false);
         pool_details_pane.setDisable(true);
         
@@ -170,15 +179,15 @@ public class AppController {
         switchToActivePoolsView();
     }
 
+    @FXML
+    private void handleAppInfoButton() {
+        switchToAppInfoView();
+    }
+
     // New pool handlers - delegate to NewPoolController
     @FXML
     private void handleAddParticipant() {
         newPoolController.handleAddParticipant();
-    }
-
-    @FXML
-    private void handleAddExpense() {
-        newPoolController.handleAddExpense();
     }
 
     @FXML
@@ -197,6 +206,10 @@ public class AppController {
         activePoolsController.handleBackButton();
     }
 
+    @FXML
+    private void handleAppInfoBackButton() {
+        appInfoController.handleBackButton();
+    }
     // Pool details handlers
     @FXML
     private void handlePoolDetailsBackButton() {

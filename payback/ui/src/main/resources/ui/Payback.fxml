@@ -54,10 +54,16 @@
                   <Font size="16.0" />
                </font>
             </Button>   
-            <Button layoutX="398.0" layoutY="420.0" mnemonicParsing="false" prefHeight="140.0" prefWidth="180.0" styleClass="main-button" text="Coming Soon">
+            <Button fx:id="app_info_main" layoutX="398.0" layoutY="420.0" mnemonicParsing="false" onAction="#handleAppInfoButton" prefHeight="140.0" prefWidth="180.0" styleClass="main-button" text="App Info">
                <font>
                   <Font size="16.0" />
                </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <effect>
+                  <Glow level="0.3" />
+               </effect>
             </Button>
          </children>
       </AnchorPane>
@@ -89,21 +95,8 @@
             <ScrollPane layoutX="20" layoutY="200" prefWidth="300" prefHeight="120">
                <VBox fx:id="participantsList" spacing="5" />
             </ScrollPane>
-            <!-- Add expenses. Similar to the participant stuff above, but with a few extra fields. -->
-            <Label text="Add Initial Expenses:" layoutX="20" layoutY="340" styleClass="section-label" />
-            <HBox layoutX="20" layoutY="365" spacing="10">
-               <TextField fx:id="expenseNameField" prefWidth="120" promptText="Expense name" />
-               <TextField fx:id="expenseAmountField" prefWidth="80" promptText="Amount" />
-               <ComboBox fx:id="paidByComboBox" prefWidth="100" promptText="Paid by" />
-               <Button fx:id="addExpenseButton" text="Add" 
-                        onAction="#handleAddExpense"
-                        styleClass="action-button" />
-            </HBox>
-            <ScrollPane layoutX="20" layoutY="400" prefWidth="400" prefHeight="120">
-               <VBox fx:id="expensesList" spacing="5" />
-            </ScrollPane>
             <!-- Two buttons: -->
-            <HBox layoutX="20" layoutY="540" spacing="15">
+            <HBox layoutX="20" layoutY="340" spacing="15">
                <Button fx:id="createPoolButton" text="Create Pool" 
                         onAction="#handleCreatePool"
                         styleClass="create-pool-button" />
@@ -128,6 +121,66 @@
          </children>
       </AnchorPane>
 
+      <!-- SECTION: App Info -->
+      <AnchorPane fx:id="app_info_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
+         <children>
+            <Button fx:id="appInfoBackButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleAppInfoBackButton" prefHeight="30.0" prefWidth="80.0" styleClass="back-button" text="Back"/>
+            
+            <Label layoutX="280.0" layoutY="30.0" styleClass="page-title" text="App Info" />
+            
+            <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="580.0" prefWidth="600.0" styleClass="transparent-scroll-pane">
+               <content>
+                  <VBox spacing="20.0" styleClass="padded-container">
+                     <children>
+                        <!-- App Description -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="About Payback" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
+                           <Text styleClass="info-text" text="Payback is a simple and intuitive expense sharing application designed to help you manage shared expenses with friends, family, or colleagues. Whether you're splitting dinner bills, organizing group trips, or managing household expenses, Payback makes it easy to track who owes what." wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- How to Use -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="How to Use Payback" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="1 Create a New Pool" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
+                              <Text styleClass="info-text" text="• Click 'Create New Pool' on the main screen&#10;• Give your pool a descriptive name (e.g., 'Weekend Trip', 'Dinner Out')&#10;• Add participants by entering their names and clicking 'Add'&#10;• Click 'Create Pool' to save your new expense pool" wrappingWidth="520.0" />
+                           </VBox>
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="2 View Active Pools" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
+                              <Text styleClass="info-text" text="• Click 'View Active Pools' to see all your currently active pools&#10;• Click on any pool to open it and start managing expenses&#10;• Pools are automatically saved and persist between app sessions" wrappingWidth="520.0" />
+                           </VBox>
+                           <VBox spacing="8.0">
+                              <Label styleClass="subsection-title" text="3 Adding Expenses" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
+                              <Text styleClass="info-text" text="• From 'View Active Pools', click on a specific pool to open it&#10;• Add expenses by entering a clear description&#10;• Specify the exact amount spent&#10;• Select who paid for the expense from the dropdown&#10;• Also select who should pay for the expense&#10;• Review and manage all expenses within the pool view" wrappingWidth="520.0" />
+                           </VBox>
+                        </VBox>
+                        
+                        <!-- Tips -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Tips for Best Results" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
+                           <Text styleClass="info-text" text="• Use descriptive names for pools and expenses&#10;• Add expenses as they happen to avoid forgetting&#10;• Double-check amounts before adding expenses&#10;• Use the app regularly to keep track of shared spending" wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- Credits -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Credits" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
+                           <Text styleClass="info-text" text="Payback was created by:" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="Are Nikolai Pedersen, Vilde Erdal Kørner, Philip Ørnlund Godager, Joel Tom Erlandsson, Thor Tveito, and Asgeir Jacobsen" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="&#10;This application was developed with assistance from AI technology, specifically using GitHub Copilot and Claude AI for code suggestions, debugging support, and documentation enhancement." wrappingWidth="550.0" />
+                        </VBox>
+                        
+                        <!-- Version Info -->
+                        <VBox spacing="10.0">
+                           <Label styleClass="section-title" text="Technical Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
+                           <Text styleClass="info-text" text="Built with: JavaFX and Maven&#10;Data Storage: JSON &#10;Java Version: 23" wrappingWidth="550.0" />
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </AnchorPane>
+     
       <!-- SECTION: Pool Details -->
       <AnchorPane fx:id="pool_details_pane" disable="true" prefHeight="700.0" prefWidth="700.0" visible="false">
          <children>
@@ -135,13 +188,9 @@
             <Label fx:id="poolDetailsTitle" layoutX="150.0" layoutY="25.0" styleClass="page-title" text="Pool Details" />
             
             <!-- Pool Information Section -->
-            <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="570.0" prefWidth="600.0" styleClass="transparent-scroll-pane">
-               <content>
-                  <VBox fx:id="poolDetailsContainer" spacing="20.0" styleClass="padded-container">
-                     <!-- Content will be populated dynamically -->
-                  </VBox>
-               </content>
-            </ScrollPane>
+            <VBox fx:id="poolDetailsContainer" layoutX="50.0" layoutY="80.0" prefHeight="570.0" prefWidth="600.0" spacing="20.0" styleClass="padded-container">
+               <!-- Content will be populated dynamically -->
+            </VBox>
          </children>
       </AnchorPane>
    </children>

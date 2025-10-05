@@ -12,6 +12,7 @@ public class Pool {
   private String name;
   private List<User> users;
   private List<Expense> expenses;
+  private List<Transaction> transactions;
   private boolean isActive;
 
   /**
@@ -37,6 +38,7 @@ public class Pool {
     this.name = name;
     this.users = new ArrayList<>(users);
     this.expenses = new ArrayList<>();
+    this.transactions = new ArrayList<>();
     this.isActive = true; // new pool is true
   }
 
@@ -46,6 +48,7 @@ public class Pool {
   public Pool() {
     this.users = new ArrayList<>();
     this.expenses = new ArrayList<>();
+    this.transactions = new ArrayList<>();
     this.isActive = true;
   }
 
@@ -63,6 +66,10 @@ public class Pool {
 
   public List<Expense> getExpenses() {
     return new ArrayList<>(expenses); // Defensive copies
+  }
+
+  public List<Transaction> getTransactions() {
+    return new ArrayList<>(transactions); // Defensive copies
   }
 
   /**
@@ -102,6 +109,7 @@ public class Pool {
       throw new IllegalArgumentException("User cannot be null");
     }
     this.users.add(user);
+    updateTransactions();
   }
 
   /**
@@ -115,6 +123,7 @@ public class Pool {
       throw new IllegalArgumentException("Expense cannot be null");
     }
     this.expenses.add(expense);
+    updateTransactions();
   }
 
   public boolean isIsActive() {
@@ -123,6 +132,20 @@ public class Pool {
 
   public void setIsActive(boolean isActive) {
     this.isActive = isActive;
+  }
+
+  /**
+   * Updates the transactions list by recalculating settlements from current expenses.
+   * This method uses the Settler class to calculate who owes money to whom.
+   */
+  private void updateTransactions() {
+    if (expenses.isEmpty()) {
+      this.transactions.clear();
+      return;
+    }
+    
+    Settler settler = new Settler(this);
+    this.transactions = settler.settle();
   }
 
 }
