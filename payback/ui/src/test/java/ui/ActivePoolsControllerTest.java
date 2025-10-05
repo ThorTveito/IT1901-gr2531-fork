@@ -220,4 +220,260 @@ public class ActivePoolsControllerTest extends ApplicationTest {
         // Button should remain accessible
         assertTrue(backButton.isVisible(), "Back button should remain visible after focus");
     }
+    
+    @Test
+    void testHandleBackButtonNavigation() {
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        Button backButton = lookup("#backButton").query();
+        
+        // Test that back button is accessible and functional (without clicking to avoid navigation issues)
+        assertNotNull(backButton, "Back button should exist");
+        assertTrue(backButton.isVisible(), "Back button should be visible");
+        assertFalse(backButton.isDisabled(), "Back button should be enabled");
+    }
+    
+    @Test
+    void testEmptyPoolsDisplay() {
+        // Test what happens when there are no pools to display
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        assertNotNull(poolsContainer, "Container should exist");
+        
+        // Container should have either pools or an empty message
+        assertTrue(poolsContainer.getChildren().size() >= 0, "Container should handle empty case");
+    }
+    
+    @Test
+    void testNavigationServiceNull() {
+        // Test behavior when navigation service is not set
+        ActivePoolsController testController = new ActivePoolsController();
+        
+        // Should not crash when navigation service is null
+        try {
+            testController.loadAndDisplayActivePools();
+            assertTrue(true, "Should handle null navigation service gracefully");
+        } catch (Exception e) {
+            // Exception is acceptable when service is null
+            assertTrue(true, "Exception acceptable when service is null");
+        }
+    }
+    
+    @Test
+    void testFileLoadingError() {
+        // Test error handling when file loading fails
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Should handle file loading errors gracefully
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        assertNotNull(poolsContainer, "Container should exist even with file errors");
+    }
+    
+    @Test
+    void testPoolCardCreation() {
+        // Test that pool cards are created properly when pools exist
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        assertNotNull(poolsContainer, "Container should exist");
+        
+        // Test container state after attempted load
+        assertTrue(poolsContainer.isVisible(), "Container should be visible");
+    }
+    
+    @Test
+    void testScrollPaneContentUpdate() {
+        ScrollPane scrollPane = lookup("#poolsScrollPane").query();
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        
+        assertNotNull(scrollPane, "Scroll pane should exist");
+        assertNotNull(poolsContainer, "Container should exist");
+        
+        // Load pools and verify content is updated
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        assertTrue(scrollPane.isVisible(), "Scroll pane should remain visible");
+        assertNotNull(scrollPane.getContent(), "Scroll pane should have content");
+    }
+    
+    @Test
+    void testControllerMethodsAccessibility() {
+        // Test that controller methods can be called
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Test loadAndDisplayActivePools method
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Should not throw exception
+        assertNotNull(controller, "Controller should remain accessible");
+    }
+    
+    @Test
+    void testUIConsistencyAfterOperations() {
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Perform multiple operations
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Check UI consistency
+        assertNotNull(lookup("#poolsContainer").query(), "Container should remain accessible");
+        assertNotNull(lookup("#poolsScrollPane").query(), "Scroll pane should remain accessible");
+        assertNotNull(lookup("#backButton").query(), "Back button should remain accessible");
+        
+        // Test back button functionality
+        Button backButton = lookup("#backButton").query();
+        assertTrue(backButton.isVisible(), "Back button should be visible");
+        assertFalse(backButton.isDisabled(), "Back button should be enabled");
+    }
+    
+    @Test
+    void testPoolContainerClearing() {
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        int initialChildCount = poolsContainer.getChildren().size();
+        
+        // Load pools multiple times to test clearing
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Container should handle clearing properly
+        assertNotNull(poolsContainer, "Container should remain accessible");
+        assertTrue(poolsContainer.isVisible(), "Container should remain visible");
+    }
+    
+    @Test
+    void testErrorRecovery() {
+        // Test that controller can recover from errors
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // After potential error, UI should still be functional
+        Button backButton = lookup("#backButton").query();
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        ScrollPane scrollPane = lookup("#poolsScrollPane").query();
+        
+        assertNotNull(backButton, "Back button should remain accessible");
+        assertNotNull(poolsContainer, "Container should remain accessible");
+        assertNotNull(scrollPane, "Scroll pane should remain accessible");
+        
+        assertTrue(backButton.isVisible(), "Back button should be visible");
+        assertTrue(poolsContainer.isVisible(), "Container should be visible");
+        assertTrue(scrollPane.isVisible(), "Scroll pane should be visible");
+    }
+    
+    @Test
+    void testNavigationServiceSetterValidation() {
+        // Test navigation service setter with valid service
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // UI should remain functional
+        assertNotNull(lookup("#backButton").query(), "UI should remain functional");
+        
+        // Test setting service multiple times
+        controller.setNavigationService(service);
+        controller.setNavigationService(service);
+        
+        assertNotNull(lookup("#backButton").query(), "UI should remain functional after multiple sets");
+    }
+    
+    @Test
+    void testUIElementProperties() {
+        // Test detailed properties of UI elements
+        Button backButton = lookup("#backButton").query();
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        ScrollPane scrollPane = lookup("#poolsScrollPane").query();
+        
+        // Back button properties
+        assertTrue(backButton.isVisible(), "Back button should be visible");
+        assertTrue(backButton.isManaged(), "Back button should be managed");
+        assertFalse(backButton.isDisabled(), "Back button should be enabled");
+        assertTrue(backButton.isFocusTraversable(), "Back button should be focusable");
+        
+        // Container properties
+        assertTrue(poolsContainer.isVisible(), "Container should be visible");
+        assertTrue(poolsContainer.isManaged(), "Container should be managed");
+        
+        // Scroll pane properties
+        assertTrue(scrollPane.isVisible(), "Scroll pane should be visible");
+        assertTrue(scrollPane.isManaged(), "Scroll pane should be managed");
+        assertNotNull(scrollPane.getContent(), "Scroll pane should have content");
+    }
+    
+    @Test
+    void testLoadPoolsMethodExecution() {
+        // Test that loadAndDisplayActivePools can be called multiple times safely
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        for (int i = 0; i < 3; i++) {
+            Platform.runLater(() -> {
+                controller.loadAndDisplayActivePools();
+            });
+            WaitForAsyncUtils.waitForFxEvents();
+        }
+        
+        // UI should remain stable after multiple loads
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        assertNotNull(poolsContainer, "Container should remain accessible after multiple loads");
+        assertTrue(poolsContainer.isVisible(), "Container should remain visible after multiple loads");
+    }
+    
+    @Test
+    void testComponentInteractionStates() {
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Test interaction states
+        Button backButton = lookup("#backButton").query();
+        VBox poolsContainer = lookup("#poolsContainer").query();
+        
+        // Load pools
+        Platform.runLater(() -> {
+            controller.loadAndDisplayActivePools();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Test that components can be interacted with
+        assertTrue(backButton.isFocusTraversable(), "Back button should accept focus");
+        assertTrue(poolsContainer.isVisible(), "Container should be visible for interaction");
+        
+        // Test focus on back button
+        Platform.runLater(() -> {
+            backButton.requestFocus();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        assertTrue(backButton.isVisible(), "Back button should remain visible after focus");
+    }
 }

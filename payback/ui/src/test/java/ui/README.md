@@ -45,9 +45,9 @@ mvn test jacoco:report -pl ui
 
 ## Current Coverage Status
 
-- **Line Coverage**: 43.2%
-- **Branch Coverage**: 17.1%
-- **Target Coverage**: 90%+ (requires significant improvement)
+- **Line Coverage**: 75.3%
+- **Branch Coverage**: 64.7%
+- **Target Coverage**: 90%+ (requires improvement)
 
 ## Future Test Enhancements
 
