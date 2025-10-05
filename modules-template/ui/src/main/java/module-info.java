@@ -1,5 +1,5 @@
 module payback.ui {
-  requires payback.core;
+  requires transitive payback.core;
   requires javafx.controls;
   requires javafx.fxml;
   requires javafx.graphics;

@@ -1,0 +1,17 @@
+[
+{"id":"6112b4af-13d5-4e74-b65d-acfd019c357f","name":"Trip Pool","users":[{"id":"451c05de-cf9c-4840-aa6e-da7b7c941c8f","name":"Alice"}],"expenses":[]},
+{"id":"39954daa-40d9-4859-a663-7a805366a01d","name":"Trip","users":[{"id":"9981cac8-045d-4c33-9dc5-f5a9a5df140e","name":"Alice"}],"expenses":[]},
+{"id":"afbabdc7-2789-4f57-9f3c-45f4798de0cb","name":"Trip Pool","users":[{"id":"82c90ba0-1ded-4f49-8905-5d35ff805692","name":"Alice"}],"expenses":[]},
+{"id":"f3286516-906c-4c18-aad5-27e8207f1d38","name":"Trip","users":[{"id":"6a2b0acf-585e-48f1-81a0-2bbc9bcc93ff","name":"Alice"}],"expenses":[]},
+{"id":"b208a03d-8be5-431e-9ab2-0ec44b85147b","name":"Trip Pool","users":[{"id":"c42050f7-6679-4e1a-bbab-23065bbc49a4","name":"Alice"}],"expenses":[]},
+{"id":"fecec248-e863-4fc8-9a6f-87f8f988bdaf","name":"Trip","users":[{"id":"c8924d48-82a4-4162-bf29-031b67eed013","name":"Alice"}],"expenses":[]},
+{"id":"d6538567-5414-4dd8-a6d0-f0805e2f2ce2","name":"Trip Pool","users":[{"id":"87d043b6-231d-4c1d-8a0d-d5f9204a2390","name":"Alice"}],"expenses":[]},
+{"id":"1db5eec9-60cf-42e0-866a-b6874b924645","name":"Trip","users":[{"id":"02b5565f-3acb-43cd-938d-2f21ac3acdcb","name":"Alice"}],"expenses":[]},
+{"id":"633c104c-b5d8-42d3-9cf9-09ff15bbea02","name":"Trip","users":[{"id":"8f9b57de-13b1-4fa0-abe1-07a84a8da26d","name":"Alice"}],"expenses":[]},
+{"id":"7df9e72d-8287-4fd7-8b22-2f01348cc22e","name":"Trip Pool","users":[{"id":"8ae73d37-7883-489e-85aa-536a481ded7e","name":"Alice"}],"expenses":[]},
+{"id":"40517bf9-424d-467d-8a0f-5295f2a2b632","name":"Trip","users":[{"id":"1aea4a6d-3e19-492c-8a09-ed911698baa3","name":"Alice"}],"expenses":[]},
+{"id":"deb2eac9-acb9-46f2-8fd2-e1039fb4ce13","name":"Trip Pool","users":[{"id":"58f3f28a-0f9e-4984-8050-1511cc60b22a","name":"Alice"}],"expenses":[]},
+{"id":"1415a37e-7a26-4cb3-87c8-8e4361b2a088","name":"Trip Pool","users":[{"id":"477b6978-d910-48c5-b180-e60560ae1ddb","name":"Alice"}],"expenses":[]},
+{"id":"cc893f80-bc39-48be-b21f-839185107c7f","name":"Trip","users":[{"id":"8c5e1257-de8c-4b15-93b3-142b6d4398ed","name":"Alice"}],"expenses":[]},
+{"id":"3e28ff0c-d5c6-4eae-9fdf-b8c491613c1f","name":"Trip","users":[{"id":"ee1ccded-9ee2-496e-8006-1ca34f53a03e","name":"Alice"}],"expenses":[]}
+]
