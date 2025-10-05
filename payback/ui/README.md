@@ -53,7 +53,7 @@ mvn javafx:run
 
 ## Dependencies
 
-- JavaFX 23.0.1 (UI framework)
+- JavaFX 22.0.2 (UI framework)
 - TestFX 4.0.18 (UI testing)
 - Core module (business logic)
 - JUnit 5 (Testing framework)

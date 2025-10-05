@@ -123,14 +123,14 @@ The application follows a **three-tier architecture**:
 
 ## Requirements and Dependencies
 
-- **Java**: 23+  
+- **Java**: 21+  
 - **Maven**: 3.9+  
-- **JavaFX**: 23.0.1  
+- **JavaFX**: 22.0.2  
 
 ### Dependencies
 
-- `org.openjfx:javafx-controls:23.0.1`  
-- `org.openjfx:javafx-fxml:23.0.1`  
+- `org.openjfx:javafx-controls:22.0.2`  
+- `org.openjfx:javafx-fxml:22.0.2`  
 - `org.junit.jupiter:junit-jupiter:5.12.2`  
 - `org.testfx:testfx-junit5:4.0.18`  
 

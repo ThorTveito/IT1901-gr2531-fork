@@ -188,7 +188,7 @@ The core business logic has excellent test coverage, meeting most quality target
 
 #### 1. Environment Setup
 
-- JDK 23 (Temurin distribution)
+- JDK 21 (Temurin distribution)
 - Maven 3.x installation
 - Dependency caching
 
