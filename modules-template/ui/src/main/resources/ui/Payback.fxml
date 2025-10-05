@@ -141,32 +141,24 @@
                         <!-- How to Use -->
                         <VBox spacing="10.0">
                            <Label styleClass="section-title" text="How to Use Payback" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
-                           
                            <VBox spacing="8.0">
                               <Label styleClass="subsection-title" text="1 Create a New Pool" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
-                              <Text styleClass="info-text" text="• Click 'Create New Pool' on the main screen&#10;• Give your pool a descriptive name (e.g., 'Weekend Trip', 'Dinner Out')&#10;• Add participants by entering their names and clicking 'Add'&#10;• Click 'Create Pool' to save your new expense pool&#10;• Note: You only set up the pool and participants here - expenses are added later!" wrappingWidth="520.0" />
+                              <Text styleClass="info-text" text="• Click 'Create New Pool' on the main screen&#10;• Give your pool a descriptive name (e.g., 'Weekend Trip', 'Dinner Out')&#10;• Add participants by entering their names and clicking 'Add'&#10;• Click 'Create Pool' to save your new expense pool" wrappingWidth="520.0" />
                            </VBox>
-                           
                            <VBox spacing="8.0">
                               <Label styleClass="subsection-title" text="2 View Active Pools" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
-                              <Text styleClass="info-text" text="• Click 'View Active Pools' to see all your existing pools&#10;• Click on any pool to open it and start managing expenses&#10;• Browse through your pools to check balances and expenses&#10;• Pools are automatically saved and persist between app sessions" wrappingWidth="520.0" />
+                              <Text styleClass="info-text" text="• Click 'View Active Pools' to see all your currently active pools&#10;• Click on any pool to open it and start managing expenses&#10;• Pools are automatically saved and persist between app sessions" wrappingWidth="520.0" />
                            </VBox>
-                           
                            <VBox spacing="8.0">
                               <Label styleClass="subsection-title" text="3 Adding Expenses" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
-                              <Text styleClass="info-text" text="• From 'View Active Pools', click on a specific pool to open it&#10;• Add expenses by entering a clear description&#10;• Specify the exact amount spent&#10;• Select who paid for the expense from the dropdown&#10;• All participants in the pool will automatically share the cost equally&#10;• Review and manage all expenses within the pool view" wrappingWidth="520.0" />
-                           </VBox>
-                           
-                           <VBox spacing="8.0">
-                              <Label styleClass="subsection-title" text="4 Understanding Calculations" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-background-color: #ecf0f1; -fx-padding: 8px; -fx-background-radius: 5px;" />
-                              <Text styleClass="info-text" text="• Payback automatically calculates who owes what to whom&#10;• Each expense is split equally among all pool participants&#10;• The app tracks running balances for each person&#10;• Positive balances mean someone is owed money&#10;• Negative balances mean someone owes money" wrappingWidth="520.0" />
+                              <Text styleClass="info-text" text="• From 'View Active Pools', click on a specific pool to open it&#10;• Add expenses by entering a clear description&#10;• Specify the exact amount spent&#10;• Select who paid for the expense from the dropdown&#10;• Also select who should pay for the expense&#10;• Review and manage all expenses within the pool view" wrappingWidth="520.0" />
                            </VBox>
                         </VBox>
                         
                         <!-- Tips -->
                         <VBox spacing="10.0">
                            <Label styleClass="section-title" text="Tips for Best Results" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
-                           <Text styleClass="info-text" text="• Use descriptive names for pools and expenses&#10;• Create your pool with all participants first, then add expenses later&#10;• Access expense management by clicking on pools in 'View Active Pools'&#10;• Add expenses as they happen to avoid forgetting&#10;• Double-check amounts before adding expenses&#10;• Use the app regularly to keep track of shared spending" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="• Use descriptive names for pools and expenses&#10;• Add expenses as they happen to avoid forgetting&#10;• Double-check amounts before adding expenses&#10;• Use the app regularly to keep track of shared spending" wrappingWidth="550.0" />
                         </VBox>
                         
                         <!-- Credits -->
@@ -180,7 +172,7 @@
                         <!-- Version Info -->
                         <VBox spacing="10.0">
                            <Label styleClass="section-title" text="Technical Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-underline: true;" />
-                           <Text styleClass="info-text" text="Built with: JavaFX and Maven&#10;Data Storage: Local JSON files&#10;Java Version: 23" wrappingWidth="550.0" />
+                           <Text styleClass="info-text" text="Built with: JavaFX and Maven&#10;Data Storage: JSON &#10;Java Version: 23" wrappingWidth="550.0" />
                         </VBox>
                      </children>
                   </VBox>
