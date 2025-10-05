@@ -1,4 +1,5 @@
-Use of Ai-tools in our project
+# Use of Ai-tools in our project
+
 In recent years, artificial intelligence (AI) tools have greatly improved to aid developers. As a group, we use AI for bug spotting, error fixing, writing test classes, and as a sparring partner for ideas and project planning. However, we avoid letting AI write all our code since this is a learning-focused course at NTNU where understanding and skill development are essential.
 
 AI tools excel at handling redundant tasks and making development more efficient. They provide valuable prototype suggestions that make the planning process easier, helping us figure out how to implement ideas and determine appropriate data types for persistence (such as choosing between text or JSON formats). We find AI particularly useful for debugging complex issues, generating structured test cases, and getting alternative perspectives on architectural decisions.
