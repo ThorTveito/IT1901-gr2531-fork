@@ -9,6 +9,7 @@ import core.Expense;
 import core.FileHandler;
 import core.Pool;
 import core.User;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -17,6 +18,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import ui.services.NavigationService;
 
 /**
  * Controller for displaying detailed information about a specific pool.
@@ -24,78 +26,38 @@ import javafx.scene.layout.VBox;
  */
 public class PoolDetailsController {
     
-    private Label poolTitleLabel;
-    private VBox poolDetailsContainer;
+    // FXML UI elements
+    @FXML private Label poolDetailsTitle;
+    @FXML private VBox participantsDisplay;
+    @FXML private VBox expensesDisplay;
+    @FXML private ScrollPane expensesScrollPane;
+    @FXML private Button backButton;
     
-    // Navigation callback
-    private Runnable onNavigateBack;
+    // FXML Form elements
+    @FXML private TextField participantNameField;
+    @FXML private Button addParticipantButton;
+    @FXML private Label participantFeedbackLabel;
+    @FXML private TextField expenseNameField;
+    @FXML private TextField expenseAmountField;
+    @FXML private ComboBox<String> paidByComboBox;
+    @FXML private VBox participantCheckboxContainer;
+    @FXML private Button addExpenseButton;
+    @FXML private Label expenseFeedbackLabel;
+    
+    // Navigation service
+    private NavigationService navigationService;
     
     private Pool currentPool;
     
-    private TextField participantNameField;
-    private Button addParticipantButton;
-    private Label feedbackLabel;
-    
-    private TextField expenseNameField;
-    private TextField expenseAmountField;
-    private ComboBox<String> paidByComboBox;
-    private VBox participantCheckboxContainer;
-    private Button addExpenseButton;
-    private Label expenseFeedbackLabel;
-    
     /**
-     * Initializes the controller with UI elements and navigation callback.
+     * Sets the navigation service for this controller.
+     * @param navigationService the navigation service to set
      */
-    public void initialize(Label poolTitleLabel, VBox poolDetailsContainer, Runnable onNavigateBack) {
-        this.poolTitleLabel = poolTitleLabel;
-        this.poolDetailsContainer = poolDetailsContainer;
-        this.onNavigateBack = onNavigateBack;
-        
-        
-        initializeAddParticipantComponents();
-        initializeAddExpenseComponents();
-    }
-    
-    /**
-     * Initializes the UI components for adding participants.
-     */
-    private void initializeAddParticipantComponents() {
-        participantNameField = new TextField();
-        participantNameField.setPromptText("Enter participant name");
-        participantNameField.setPrefWidth(200);
-        
-        addParticipantButton = new Button("Add Participant");
-        addParticipantButton.setOnAction(e -> handleAddParticipant());
-        addParticipantButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;");
-        
-        feedbackLabel = new Label();
-        feedbackLabel.setStyle("-fx-text-fill: #666666; -fx-font-size: 12px;");
-    }
-    
-    /**
-     * Initializes the UI components for adding expenses.
-     */
-    private void initializeAddExpenseComponents() {
-        expenseNameField = new TextField();
-        expenseNameField.setPromptText("Expense name");
-        expenseNameField.setPrefWidth(150);
-        
-        expenseAmountField = new TextField();
-        expenseAmountField.setPromptText("Amount");
-        expenseAmountField.setPrefWidth(100);
-        
-        paidByComboBox = new ComboBox<>();
-        paidByComboBox.setPromptText("Who paid?");
-        paidByComboBox.setPrefWidth(120);
-        
-        participantCheckboxContainer = new VBox(5);
-        
-        addExpenseButton = new Button("Add Expense");
-        addExpenseButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8 16;");
-        addExpenseButton.setOnAction(e -> handleAddExpense());
-        
-        expenseFeedbackLabel = new Label();
-        expenseFeedbackLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-size: 12px;");
+    public void setNavigationService(NavigationService navigationService) {
+        if (navigationService == null) {
+            throw new IllegalArgumentException("Navigation service cannot be null");
+        }
+        this.navigationService = navigationService;
     }
     
     /**
@@ -112,14 +74,24 @@ public class PoolDetailsController {
     private void displayPoolDetails() {
         if (currentPool == null) return;
         
-        poolTitleLabel.setText(currentPool.getName());
-        poolDetailsContainer.getChildren().clear();
+        poolDetailsTitle.setText(currentPool.getName());
         
-        Label participantsTitle = new Label("Participants:");
-        participantsTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0 5 0;");
+        // Update participants display
+        updateParticipantsDisplay();
         
-
-        VBox participantsContainer = new VBox(5);
+        // Update expenses display  
+        updateExpensesDisplay();
+        
+        // Update form dropdowns
+        updateFormDropdowns();
+    }
+    
+    /**
+     * Updates the participants display section.
+     */
+    private void updateParticipantsDisplay() {
+        participantsDisplay.getChildren().clear();
+        
         HBox currentRow = new HBox(15);
         currentRow.setStyle("-fx-padding: 0 0 0 20;");
         
@@ -133,7 +105,7 @@ public class PoolDetailsController {
             participantsInRow++;
             
             if (participantsInRow >= maxParticipantsPerRow) {
-                participantsContainer.getChildren().add(currentRow);
+                participantsDisplay.getChildren().add(currentRow);
                 currentRow = new HBox(15);
                 currentRow.setStyle("-fx-padding: 0 0 0 20;");
                 participantsInRow = 0;
@@ -141,31 +113,20 @@ public class PoolDetailsController {
         }
         
         if (participantsInRow > 0) {
-            participantsContainer.getChildren().add(currentRow);
+            participantsDisplay.getChildren().add(currentRow);
         }
+    }
+    
+    /**
+     * Updates the expenses display section.
+     */
+    private void updateExpensesDisplay() {
+        expensesDisplay.getChildren().clear();
         
-        // Create add participant section
-        Label addParticipantTitle = new Label("Add New Participant:");
-        addParticipantTitle.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 5 0;");
-        
-        HBox addParticipantBox = new HBox(10);
-        addParticipantBox.getChildren().addAll(participantNameField, addParticipantButton);
-        
-        VBox addParticipantSection = new VBox(5);
-        addParticipantSection.getChildren().addAll(addParticipantTitle, addParticipantBox, feedbackLabel);
-        HBox participantSection = new HBox(30);
-        participantSection.setStyle("-fx-alignment: TOP_LEFT;");
-        participantSection.getChildren().addAll(participantsContainer, addParticipantSection);
-        
-        // Expenses
-        Label expensesTitle = new Label("Expenses:");
-        expensesTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15 0 5 0;");
-        
-        VBox expensesBox = new VBox(8);
         if (currentPool.getExpenses().isEmpty()) {
             Label noExpensesLabel = new Label("No expenses recorded yet.");
             noExpensesLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #666666; -fx-padding: 0 0 0 20;");
-            expensesBox.getChildren().add(noExpensesLabel);
+            expensesDisplay.getChildren().add(noExpensesLabel);
         } else {
             double totalAmount = 0;
             for (Expense expense : currentPool.getExpenses()) {
@@ -180,39 +141,26 @@ public class PoolDetailsController {
                 Label participantsLabel = new Label(participants);
                 participantsLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666; -fx-padding: 0 0 0 40;");
                 
-                expensesBox.getChildren().addAll(expenseLabel, participantsLabel);
+                expensesDisplay.getChildren().addAll(expenseLabel, participantsLabel);
             }
             
             Label totalLabel = new Label(String.format("Total: $%.2f", totalAmount));
             totalLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0 0 20; -fx-text-fill: #FF0000");
-            expensesBox.getChildren().add(totalLabel);
+            expensesDisplay.getChildren().add(totalLabel);
         }
-        
-        ScrollPane expensesScrollPane = new ScrollPane(expensesBox);
-        expensesScrollPane.setFitToWidth(true);
-        expensesScrollPane.setPrefHeight(500);
-        expensesScrollPane.setPrefWidth(300);
-        expensesScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        expensesScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        expensesScrollPane.setStyle("-fx-background-color: transparent; -fx-background: transparent;");
-        
-        Label expenseListTitle = new Label("Current Expenses:");
-        expenseListTitle.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;");
-        
-        VBox expenseListSection = new VBox(5);
-        expenseListSection.getChildren().addAll(expenseListTitle, expensesScrollPane);
-        
-        Label addExpenseTitle = new Label("Add New Expense:");
-        addExpenseTitle.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;");
-        
+    }
+    
+    /**
+     * Updates the form dropdown and checkbox options.
+     */
+    private void updateFormDropdowns() {
+        // Update paid by combo box
         paidByComboBox.getItems().clear();
         for (User user : currentPool.getUsers()) {
             paidByComboBox.getItems().add(user.getName());
         }
         
-        Label participantSelectionLabel = new Label("Who should split this expense?");
-        participantSelectionLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #000000; -fx-padding: 10 0 5 0;");
-        
+        // Update participant checkboxes
         participantCheckboxContainer.getChildren().clear();
         for (User user : currentPool.getUsers()) {
             CheckBox checkBox = new CheckBox(user.getName());
@@ -220,47 +168,16 @@ public class PoolDetailsController {
             checkBox.setSelected(true);
             participantCheckboxContainer.getChildren().add(checkBox);
         }
-        
-        ScrollPane participantCheckboxScrollPane = new ScrollPane(participantCheckboxContainer);
-        participantCheckboxScrollPane.setFitToWidth(true);
-        participantCheckboxScrollPane.setPrefHeight(250);
-        participantCheckboxScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        participantCheckboxScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        participantCheckboxScrollPane.setStyle("-fx-background-color: transparent; -fx-background: transparent;");
-        
-        VBox expenseInputFields = new VBox(10);
-        expenseInputFields.getChildren().addAll(expenseNameField, expenseAmountField, paidByComboBox);
-        
-        VBox expenseCreationSection = new VBox(10);
-        expenseCreationSection.setPrefWidth(300);
-        expenseCreationSection.getChildren().addAll(
-            addExpenseTitle,
-            expenseInputFields,
-            participantSelectionLabel, 
-            participantCheckboxScrollPane, 
-            addExpenseButton, 
-            expenseFeedbackLabel
-        );
-        
-        expenseListSection.setPrefWidth(300);
-        
-        HBox expenseMainLayout = new HBox(20);
-        expenseMainLayout.setStyle("-fx-alignment: TOP_LEFT;");
-        expenseMainLayout.getChildren().addAll(expenseListSection, expenseCreationSection);
-        
-        poolDetailsContainer.getChildren().addAll( 
-            participantsTitle, participantSection,
-            expensesTitle, expenseMainLayout
-        );
     }
     
     /**
      * Handles adding a new participant to the current pool.
      */
+    @FXML
     private void handleAddParticipant() {
         String participantName = participantNameField.getText().trim();
         
-        feedbackLabel.setText("");
+        participantFeedbackLabel.setText("");
     
         if (participantName.isEmpty()) {
             showFeedback("Please enter a participant name.", true);
@@ -298,6 +215,7 @@ public class PoolDetailsController {
     /**
      * Handles adding a new expense to the current pool.
      */
+    @FXML
     private void handleAddExpense() {
         String expenseName = expenseNameField.getText().trim();
         String amountStr = expenseAmountField.getText().trim();
@@ -419,20 +337,19 @@ public class PoolDetailsController {
      * @param isError whether this is an error message
      */
     private void showFeedback(String message, boolean isError) {
-        feedbackLabel.setText(message);
+        participantFeedbackLabel.setText(message);
         if (isError) {
-            feedbackLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-size: 12px;");
+            participantFeedbackLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-size: 12px;");
         } else {
-            feedbackLabel.setStyle("-fx-text-fill: #388e3c; -fx-font-size: 12px;");
+            participantFeedbackLabel.setStyle("-fx-text-fill: #388e3c; -fx-font-size: 12px;");
         }
     }
     
     /**
      * Handles the back button action.
      */
-    public void handleBackButton() {
-        if (onNavigateBack != null) {
-            onNavigateBack.run();
-        }
+    @FXML
+    private void handleBackButton() {
+        navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
     }
 }

@@ -441,4 +441,45 @@ public class FileHandlerTest {
     // Even though all methods are static, the constructor should be callable
     assertDoesNotThrow(() -> new FileHandler());
   }
+
+  @Test
+  void testUpdatePoolAddsWhenNotFound() throws IOException {
+    // Ensure updatePool adds the pool when the id is not present
+    Pool newPool = new Pool("newpool", "Added via update", Arrays.asList(user1));
+
+    // Make sure no file exists
+    cleanUpTestData();
+
+    FileHandler.updatePool(newPool);
+
+    List<Pool> loaded = FileHandler.loadPools();
+    assertEquals(1, loaded.size(), "updatePool should add the pool when not found");
+    assertEquals("newpool", loaded.get(0).getId());
+    assertEquals("Added via update", loaded.get(0).getName());
+  }
+
+  @Test
+  void testUpdatePoolReplacesExistingPool() throws IOException {
+    // Save an initial pool
+    FileHandler.savePool(pool1);
+
+    // Create an updated pool with same id but different name and active flag
+    Pool updated = new Pool("pool1", "Vacation Pool UPDATED", Arrays.asList(user1, user2));
+    updated.setIsActive(false);
+
+    FileHandler.updatePool(updated);
+
+    List<Pool> loaded = FileHandler.loadPools();
+    // Should still have only one pool with id pool1
+    assertEquals(1, loaded.size());
+    Pool loadedPool = loaded.get(0);
+    assertEquals("pool1", loadedPool.getId());
+    assertEquals("Vacation Pool UPDATED", loadedPool.getName());
+    assertEquals(false, loadedPool.isIsActive());
+  }
+
+  @Test
+  void testUpdatePoolNullThrows() {
+    assertThrows(IllegalArgumentException.class, () -> FileHandler.updatePool(null));
+  }
 }

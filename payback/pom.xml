@@ -97,7 +97,11 @@
                     <configuration>
                         <xmlOutput>false</xmlOutput>
                         <htmlOutput>true</htmlOutput>
-                        <excludeFilterFile>../config/spotbugs/exclude.xml</excludeFilterFile>
+                        <!--
+                          Use project.parent.basedir so child-module builds (e.g. modules-ui) can
+                          locate the exclude file under the multi-module root's config/spotbugs folder.
+                        -->
+                        <excludeFilterFile>${project.parent.basedir}/config/spotbugs/exclude.xml</excludeFilterFile>
                     </configuration>
                     <executions>
                         <execution>

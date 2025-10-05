@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="700.0" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PoolDetailsController">
+   <children>
+      <Button fx:id="backButton" layoutX="21.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleBackButton" prefHeight="30.0" prefWidth="80.0" styleClass="back-button" text="Back"/>
+      
+      <Label fx:id="poolDetailsTitle" layoutX="150.0" layoutY="25.0" styleClass="page-title" text="Pool Details" />
+      
+      <!-- Main Content -->
+      <VBox layoutX="50.0" layoutY="80.0" prefHeight="520.0" prefWidth="600.0" spacing="20.0" styleClass="padded-container">
+         
+         <!-- Participants Section -->
+         <VBox spacing="10.0">
+            <Label text="Participants:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0 5 0;" />
+            <HBox spacing="30.0">
+               <!-- Current Participants Display -->
+               <VBox fx:id="participantsDisplay" spacing="5.0" prefWidth="300.0">
+                  <!-- Participants will be populated here dynamically -->
+               </VBox>
+               
+               <!-- Add Participant Form -->
+               <VBox spacing="5.0" prefWidth="250.0">
+                  <Label text="Add New Participant:" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 5 0;" />
+                  <HBox spacing="10.0">
+                     <TextField fx:id="participantNameField" prefWidth="150.0" promptText="Enter participant name" />
+                     <Button fx:id="addParticipantButton" text="Add" onAction="#handleAddParticipant" 
+                             style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;" />
+                  </HBox>
+                  <Label fx:id="participantFeedbackLabel" style="-fx-text-fill: #666666; -fx-font-size: 12px;" />
+               </VBox>
+            </HBox>
+         </VBox>
+         
+         <!-- Expenses Section -->
+         <VBox spacing="10.0">
+            <Label text="Expenses:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15 0 5 0;" />
+            <HBox spacing="20.0">
+               <!-- Current Expenses Display -->
+               <VBox spacing="5.0" prefWidth="300.0">
+                  <Label text="Current Expenses:" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" />
+                  <ScrollPane fx:id="expensesScrollPane" prefHeight="300.0" prefWidth="300.0" 
+                             style="-fx-background-color: transparent; -fx-background: transparent;">
+                     <VBox fx:id="expensesDisplay" spacing="8.0">
+                        <!-- Expenses will be populated here dynamically -->
+                     </VBox>
+                  </ScrollPane>
+               </VBox>
+               
+               <!-- Add Expense Form -->
+               <VBox spacing="10.0" prefWidth="250.0">
+                  <Label text="Add New Expense:" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" />
+                  
+                  <TextField fx:id="expenseNameField" promptText="Expense name" prefWidth="150.0" />
+                  <TextField fx:id="expenseAmountField" promptText="Amount" prefWidth="100.0" />
+                  <ComboBox fx:id="paidByComboBox" promptText="Who paid?" prefWidth="120.0" />
+                  
+                  <Label text="Who should split this expense?" style="-fx-font-size: 14px; -fx-text-fill: #000000; -fx-padding: 10 0 5 0;" />
+                  <ScrollPane prefHeight="150.0" prefWidth="250.0" 
+                             style="-fx-background-color: transparent; -fx-background: transparent;">
+                     <VBox fx:id="participantCheckboxContainer" spacing="5.0">
+                        <!-- Participant checkboxes will be populated here dynamically -->
+                     </VBox>
+                  </ScrollPane>
+                  
+                  <Button fx:id="addExpenseButton" text="Add Expense" onAction="#handleAddExpense" 
+                         style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8 16;" />
+                  <Label fx:id="expenseFeedbackLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;" />
+               </VBox>
+            </HBox>
+         </VBox>
+         
+      </VBox>
+      
+      <Button fx:id="closePoolButton" layoutX="285.0" layoutY="620.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="130.0" styleClass="back-button" text="Close Pool (Coming Soon)" />
+   </children>
+</AnchorPane>

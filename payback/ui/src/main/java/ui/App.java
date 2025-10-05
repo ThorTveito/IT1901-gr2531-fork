@@ -1,11 +1,10 @@
 package ui;
 
 import java.io.IOException;
+
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import ui.services.NavigationService;
 
 /**
  * JavaFX App.
@@ -14,10 +13,9 @@ public class App extends Application {
 
   @Override
   public void start(Stage stage) throws IOException {
-    FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("Payback.fxml"));
-    Parent parent = fxmlLoader.load();
-    stage.setTitle("Payback");
-    stage.setScene(new Scene(parent));
+    NavigationService navigationService = NavigationService.getInstance();
+    navigationService.initialize(stage);
+    navigationService.navigateTo(NavigationService.MAIN_VIEW);
     stage.show();
   }
 
