@@ -98,13 +98,6 @@ The application follows a **three-tier architecture**:
 - **Pattern**: MVC with specialized controllers for each screen
 - **Dependencies**: Depends on Core module for business logic
 
-**Key Components:**
-- `App.java` - Application entry point and JavaFX stage management
-- `AppController.java` - Main controller acting as navigation router
-- `NewPoolController.java` - Manages pool creation workflow and participant addition
-- `ActivePoolsController.java` - Displays and manages list of active expense pools
-- `PoolDetailsController.java` - Handles individual pool details, expense management, and settlement calculations
-
 **Core Module (`modules-core`)**
 - **Purpose**: Contains all business logic, domain models, and data persistence
 - **Design**: Pure Java with no UI framework dependencies
