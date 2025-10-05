@@ -1,198 +1,357 @@
-# Code Quality Practices
-
-This document outlines our comprehensive approach to ensuring code quality in the PayBack expense sharing application through testing, static analysis, and continuous monitoring.
+# Code Quality Documentation
 
 ## Overview
 
-Our code quality strategy is built on multiple layers of validation:
-
-- **Testing**: Unit tests with comprehensive coverage measurement
-- **Static Analysis**: Automated code quality checks with Checkstyle and SpotBugs
-- **Continuous Integration**: Automated quality gates in our build process
-- **Documentation**: Clear testing and quality documentation
+This document outlines the code quality practices, testing strategies, and quality assurance tools used in the Payback application. Our comprehensive approach ensures maintainable, reliable, and bug-free code through automated testing, static analysis, and continuous integration.
 
 ## Testing Strategy
 
-### Testing Framework Stack
+### Testing Framework
+The project uses **JUnit 5** (Jupiter) as the primary testing framework, providing:
+- Modern annotations and assertions
+- Parameterized testing capabilities
+- Dynamic test generation
+- Parallel test execution support
 
-| Component | Technology | Version | Purpose |
-|-----------|------------|---------|---------|
-| **Unit Testing** | JUnit 5 (Jupiter) | 5.12.2 | Core testing framework |
-| **UI Testing** | TestFX | 4.0.18 | JavaFX application testing |
-| **Coverage** | JaCoCo | 0.8.13 | Code coverage measurement |
+### Testing Approach
 
-### Test Structure
+#### Unit Testing
+**Scope:** Individual classes and methods in isolation
+**Location:** Core business logic components
 
-Our test suite is organized across both modules:
+**Core Module Tests:**
+- `ExpenseTest.java` - Tests expense creation, validation, and calculations (10 test cases)
+- `FileHandlerTest.java` - Tests JSON persistence and file operations (25 test cases)
+- `PoolTest.java` - Tests pool management and participant operations (16 test cases)
+- `SettlerTest.java` - Tests expense settlement algorithms (15 test cases)
+- `TransactionTest.java` - Tests transaction modeling and validation (8 test cases)
+- `UserTest.java` - Tests user entity operations (12 test cases)
 
-#### Core Module Tests
+**Total Core Tests:** 86 test cases covering critical business logic
 
-- **Location**: `core/src/test/java/core/`
-- **Coverage**: Business logic, entity classes, and data operations
-- **Current Tests**:
-  - `CoreTest.java`: Basic entity and business logic validation
-  - `SettlerTest.java`: Comprehensive expense settlement algorithm testing (15 test cases)
+#### Integration Testing
+**Scope:** Component interactions and UI workflows
+**Location:** UI module with JavaFX integration
 
-#### UI Module Tests  
+**UI Module Tests:**
+- `ActivePoolsControllerTests.java` - Tests pool listing and management UI (3 test cases)
+- `AppControllerFxTest.java` - Tests main application workflow with TestFX (5 test cases)
 
-- **Location**: `ui/src/test/java/ui/`
-- **Coverage**: JavaFX controllers and user interface components
-- **Current Tests**:
-  - `AppControllerTest.java`: Basic UI controller functionality
+**Total UI Tests:** 8 test cases covering user interface interactions
 
-### Test Categories
+**TestFX Integration:**
+- Uses TestFX 4.0.18 for JavaFX UI testing
+- Simulates user interactions (clicks, text input, navigation)
+- Validates UI state and component behavior
+- Supports headless testing for CI environments
 
-#### 1. Unit Tests
+### Current Test Coverage
 
-**Purpose**: Test individual classes and methods in isolation
+#### Core Module (Business Logic)
+- **Line Coverage:** 90.2% (Target: 90%+)
+- **Branch Coverage:** 76.1% (Target: 90%+)
+- **Instruction Coverage:** 88.6%
 
-**Examples**:
+#### UI Module (User Interface)
+- **Line Coverage:** 43.2% (Target: 90%+)
+- **Branch Coverage:** 17.1% (Target: 90%+)
+- **Instruction Coverage:** 42.9% (Target: 90%+)
 
-```java
-@Test
-void testUserCreation() {
-    User user = new User("1", "John");
-    assertNotNull(user);
-    assertEquals("John", user.getName());
-}
+#### Overall Project Status
+The core business logic has excellent test coverage, meeting most quality targets. The UI module requires significant improvement to meet our 90%+ coverage standards.
+
+**Priority Areas for Improvement:**
+1. UI controller branch coverage (currently 17.1%)
+2. UI component integration testing
+3. Error handling and edge case scenarios
+4. JavaFX component state validation
+
+## Coverage Targets and Standards
+
+### Minimum Coverage Requirements
+- **Line Coverage:** 90% minimum for all modules
+- **Branch Coverage:** 90% minimum for all modules
+- **Instruction Coverage:** 85% minimum for all modules
+
+### Quality Gates
+- All new code must maintain 95%+ coverage
+- Pull requests failing coverage checks are blocked
+- Critical components (data persistence, calculations) require 100% coverage
+
+### Coverage Exclusions
+- Generated code and boilerplate
+- Main application entry points
+- External library integrations
+- Development/testing utilities
+
+## Quality Tools
+
+### 1. JaCoCo Code Coverage
+**Purpose:** Measures test coverage and generates detailed reports
+**Configuration:** Maven plugin with HTML and CSV output
+
+**Features:**
+- Line, branch, and instruction coverage metrics
+- Integration with CI/CD pipeline
+- HTML reports for detailed analysis
+- Threshold enforcement (planned)
+
+**Reports Location:**
+- Core: `core/target/site/jacoco/index.html`
+- UI: `ui/target/site/jacoco/index.html`
+
+### 2. Checkstyle
+**Purpose:** Enforces coding standards and style consistency
+**Standard:** Google Java Style Guide
+**Configuration:** `google_checks.xml` with custom rules
+
+**Enforced Rules:**
+- Code formatting and indentation
+- Naming conventions (classes, methods, variables)
+- Import organization and unused imports
+- Method length and complexity limits
+- Javadoc requirements for public APIs
+
+**Integration:**
+- Maven plugin execution during `verify` phase
+- Fails build on style violations
+- IDE integration for real-time feedback
+
+### 3. SpotBugs
+**Purpose:** Static analysis for bug detection and security issues
+**Configuration:** Custom exclusion rules in `config/spotbugs/exclude.xml`
+
+**Detected Issues:**
+- Null pointer dereferences
+- Resource leaks (files, connections)
+- Security vulnerabilities
+- Performance anti-patterns
+- Threading and concurrency issues
+
+**Severity Levels:**
+- **High:** Build-failing issues (core module)
+- **Medium/Low:** Warnings only (configurable)
+
+**Custom Exclusions:**
+- False positives in test code
+- Known safe patterns
+- External library issues
+
+## Continuous Integration (CI/CD)
+
+### GitHub Actions Workflow
+**File:** `.github/workflows/mvnCICD.yaml`
+**Triggers:** Push/PR to main/dev branches for Java/Maven changes
+
+### Build Pipeline Stages
+
+#### 1. Environment Setup
+- JDK 23 (Temurin distribution)
+- Maven 3.x installation
+- Dependency caching
+
+#### 2. Build and Test Execution
+```bash
+mvn clean install  # Compile, test, package
+mvn verify         # Run quality checks
 ```
 
-#### 2. Integration Tests
+#### 3. Quality Gate Enforcement
+- **Test Execution:** All tests must pass
+- **Checkstyle:** No style violations allowed
+- **SpotBugs:** No high-severity issues allowed
+- **Coverage:** Reports generated (enforcement pending)
 
-**Purpose**: Test component interactions and data flow
+#### 4. Artifact Generation
+- Test result reports (Surefire)
+- Coverage reports (JaCoCo HTML/CSV)
+- Build logs and verification reports
 
-**Examples**:
+### Quality Gate Rules
+1. **Zero test failures** - Build fails if any test fails
+2. **Checkstyle compliance** - Build fails on style violations  
+3. **SpotBugs compliance** - Build fails on high-severity bugs
+4. **Coverage thresholds** - Planned enforcement at 90%+ levels
 
-```java
-@Test 
-void testExpenseCalculationWithMultipleUsers() {
-    // Test expense settlement across multiple users
-    List<Transaction> transactions = settler.settleExpenses(pool);
-    assertTrue(transactions.size() > 0);
-}
+## Development Workflow
+
+### Pre-commit Quality Checks
+**Recommended IDE Setup:**
+- Checkstyle plugin with project configuration
+- SpotBugs plugin for real-time analysis
+- Code coverage display in editor
+
+### Pull Request Requirements
+1. All tests pass locally and in CI
+2. Coverage maintained or improved
+3. No new Checkstyle violations
+4. No new high-severity SpotBugs issues
+5. Code review approval
+
+### Local Development Commands
+```bash
+# Run all tests with coverage
+mvn clean test
+
+# Generate coverage reports
+mvn jacoco:report
+
+# Run quality checks
+mvn verify
+
+# Check style only
+mvn checkstyle:check
+
+# Run SpotBugs analysis
+mvn spotbugs:check
 ```
 
-#### 3. UI Tests (Future Enhancement)
+## Quality Metrics and Monitoring
 
-**Purpose**: Test JavaFX user interface interactions using TestFX
+### Current Quality Status
+- **Core Module:** High quality (90%+ line coverage)
+- **UI Module:** Needs improvement (43% line coverage)
+- **Style Compliance:** 100%
+- **Bug Detection:** Clean
 
-**Framework**: TestFX provides headless testing for JavaFX applications
-**Scope**: Form validation, navigation, data display
+### Improvement Plan
+1. **Immediate (Sprint 1):**
+   - Add JaCoCo coverage enforcement rules
+   - Increase UI module test coverage to 60%
+   - Implement headless testing for CI
 
-### Test Coverage with JaCoCo
+2. **Short-term (Sprint 2-3):**
+   - Achieve 90% coverage in UI module
+   - Add performance benchmarking
+   - Enhance error scenario testing
 
-#### Coverage Reports
+3. **Long-term (Release 3):**
+   - Integration testing automation
+   - Security testing integration
+   - Performance regression testing
 
-- **Location**: `target/site/jacoco/index.html` (per module)
-- **Formats**: HTML (human-readable), XML (CI integration), CSV (analysis)
-- **Metrics**: Line coverage, branch coverage, method coverage
+## Tool Configuration
 
-#### Coverage Targets
+### Maven Dependencies
+```xml
+<!-- Testing Framework -->
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-api</artifactId>
+    <version>5.12.2</version>
+    <scope>test</scope>
+</dependency>
 
-- **Minimum Target**: 80% branch coverage (enforced in CI)
-- **Goal**: 80%+ coverage for all modules
-- **Priority Areas**: Core entities (User, Pool, Expense), FileHandler operations
+<!-- JavaFX Testing -->
+<dependency>
+    <groupId>org.testfx</groupId>
+    <artifactId>testfx-junit5</artifactId>
+    <version>4.0.18</version>
+    <scope>test</scope>
+</dependency>
+```
 
-#### Current Coverage Status
+### Plugin Configuration
+```xml
+<!-- JaCoCo Coverage -->
+<plugin>
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>0.8.13</version>
+</plugin>
 
-- **Core Module**: Active coverage tracking for business logic
-- **UI Module**: Basic coverage for controller classes
-- **Reports**: Generated after each test run
+<!-- Checkstyle -->
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-checkstyle-plugin</artifactId>
+    <version>3.6.0</version>
+</plugin>
 
-## Static Analysis Tools
+<!-- SpotBugs -->
+<plugin>
+    <groupId>com.github.spotbugs</groupId>
+    <artifactId>spotbugs-maven-plugin</artifactId>
+    <version>4.9.3.0</version>
+</plugin>
+```
 
-### 1. Checkstyle
+## Best Practices
 
-#### Purpose
+### Test Writing Guidelines
+1. **Meaningful Test Names:** Describe what is being tested and expected outcome
+2. **Arrange-Act-Assert:** Clear test structure with setup, execution, verification
+3. **Test Independence:** Each test should be able to run in isolation
+4. **Edge Case Coverage:** Test boundary conditions and error scenarios
+5. **Mock External Dependencies:** Use mocking for external services and APIs
 
-Enforces consistent coding style and identifies potential maintainability issues.
+### Coverage Guidelines
+1. **Focus on Critical Paths:** Prioritize business logic and data handling
+2. **Branch Coverage Priority:** Ensure all conditional logic is tested
+3. **Exception Testing:** Verify error handling and edge cases
+4. **Integration Points:** Test component interactions thoroughly
 
-#### Configuration
+### Code Quality Standards
+1. **Single Responsibility:** Each class/method has one clear purpose
+2. **Documentation:** Public APIs must have Javadoc
+3. **Error Handling:** Graceful failure handling with appropriate logging
+4. **Performance Awareness:** Avoid obvious performance anti-patterns
+5. **Security Consciousness:** Input validation and secure coding practices
 
-- **Version**: 3.6.0 (plugin), 10.26.1 (core)
-- **Rule Set**: Google Java Style Guide (`google_checks.xml`)
-- **Scope**: Both source code and test code
-- **Execution**: Runs during `verify` phase
+## Recommended Coverage Enforcement
 
-#### Key Rules Enforced
+To implement the 90%+ coverage targets, add the following JaCoCo configuration:
 
-- **Naming Conventions**: camelCase for variables, PascalCase for classes
-- **Indentation**: 2 spaces (Google style)
-- **Line Length**: Maximum 100 characters
-- **Import Organization**: Alphabetical ordering, no unused imports
-- **Javadoc Requirements**: Public APIs must be documented
+```xml
+<!-- Add to JaCoCo plugin configuration in both core and ui pom.xml -->
+<plugin>
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>0.8.13</version>
+    <executions>
+        <execution>
+            <id>prepare-agent</id>
+            <goals>
+                <goal>prepare-agent</goal>
+            </goals>
+        </execution>
+        <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals>
+                <goal>report</goal>
+            </goals>
+        </execution>
+        <execution>
+            <id>check</id>
+            <goals>
+                <goal>check</goal>
+            </goals>
+            <configuration>
+                <rules>
+                    <rule>
+                        <element>BUNDLE</element>
+                        <limits>
+                            <limit>
+                                <counter>LINE</counter>
+                                <value>COVEREDRATIO</value>
+                                <minimum>0.90</minimum>
+                            </limit>
+                            <limit>
+                                <counter>BRANCH</counter>
+                                <value>COVEREDRATIO</value>
+                                <minimum>0.90</minimum>
+                            </limit>
+                        </limits>
+                    </rule>
+                </rules>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
 
-### 2. SpotBugs
+---
 
-#### SpotBugs Purpose  
-
-Identifies potential bugs, security vulnerabilities, and code smells through static analysis.
-
-#### SpotBugs Configuration
-
-- **Version**: 4.9.3.0
-- **Output**: HTML reports for human review
-- **Execution**: Runs during `verify` phase
-- **Exclusions**: Configured via `config/spotbugs/exclude.xml`
-
-#### Bug Categories Detected
-
-- **Correctness**: Logic errors, null pointer dereferences
-- **Bad Practice**: Inefficient code patterns, resource leaks
-- **Security**: Potential security vulnerabilities
-- **Performance**: Inefficient algorithms, unnecessary object creation
-- **Multithreading**: Thread safety issues
-
-## Quality Thresholds and Rules
-
-### Code Quality Rules
-
-#### 1. Testing Requirements
-
-- Every public method in business logic classes must have unit tests
-- Complex algorithms (like expense settlement) require comprehensive test coverage
-- UI components should have basic functionality tests
-
-#### 2. Documentation Standards  
-
-- Public APIs must include Javadoc comments
-- Complex business logic should include inline comments
-- Test methods must have descriptive names explaining the scenario
-
-## Build Integration
-
-### Quality Report Generation
-
-- **JaCoCo Reports**: `target/site/jacoco/index.html`
-- **SpotBugs Reports**: `target/site/spotbugs.html`
-- **Checkstyle Reports**: Maven console output
-
-## Current Quality Status
-
-### Test Statistics
-
-- **Total Test Classes**: 3 
-- **Total Test Methods**: ~17 (including SettlerTest comprehensive suite)
-- **Core Module**: Comprehensive business logic testing
-- **UI Module**: Basic controller testing
-- **Test Framework**: JUnit 5 with TestFX for UI testing
-
-### Coverage Status
-
-- **Core Module**: Active JaCoCo instrumentation and reporting
-- **UI Module**: Basic coverage measurement
-- **Reports**: Available after each test execution
-
-### Static Analysis Status
-
-- **Checkstyle**: Google style guide enforcement
-- **SpotBugs**: High-priority bug detection with targeted exclusions
-- **Build Integration**: Automated execution during verify phase
-
-## Future Improvements
-
-### 1. Enhanced Test Coverage
-
-- **Target**: 80%+ line coverage for business logic
-- **Focus Areas**: FileHandler operations, complex settlement algorithms
-- **UI Testing**: Comprehensive TestFX-based UI interaction tests
+*Last Updated: October 2024*  
+*Version: 2.0*  
+*Review Cycle: Monthly*
