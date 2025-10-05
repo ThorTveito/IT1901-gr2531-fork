@@ -23,11 +23,11 @@ mvn clean install
 ```
 Run the application:
 ```bash
-cd ui
+cd payback/ui
 mvn javafx:run
 
 # OR from root:
-mvn -pl ui javafx:run
+mvn -pl payback/ui javafx:run
 ```
 Run tests:
 ```bash
@@ -45,7 +45,8 @@ mvn verify
 ├── .vscode/                # Editor/IDE settings for team consistency
 ├── docs/                   # Documentation (release notes, ai-tools.md, etc.)
 │   └── release1/               # First release docs
-├── modules-template/       # Main project source code
+│   └── release2/               # Second release docs
+├── payback/                # Main project source code
 │   ├── core/                   # Core logic module
 │   │   ├── src/main/java/core/     # Business logic and entities
 │   │   └── src/test/java/          # Unit tests
@@ -69,7 +70,6 @@ mvn verify
 └── README.md                 # Root-level README (project overview, structure, setup)
 ```
 
-This repository contains several templates, but **the actual coding project is located in the folder:** `modules-template/`
 
 ## Architecture
 

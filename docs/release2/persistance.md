@@ -87,6 +87,49 @@ The PayBack application uses **implicit saving** (app-style persistence) rather 
 4. **User-Friendly**: No learning curve for file operations
 5. **Cross-Session Continuity**: Data persists between application runs
 
+## Configuration and Settings
+
+### Application Settings
+
+Currently, the application uses default settings embedded in the code. Future configuration capabilities will include:
+
+**Planned Settings Location**: `data/settings.json`
+**Format**: JSON
+**Schema**: To be defined in future releases
+
+**Potential Configuration Options:**
+- Default currency settings
+- Automatic backup frequency
+- UI theme preferences
+- Data export formats
+
+### Data Validation Rules
+
+The application enforces the following data constraints:
+
+**Pool Validation:**
+- Pool IDs: Must be unique UUIDs (automatically generated)
+- Pool names: 1-100 characters, no restrictions on special characters
+- Active status: Boolean field (true/false)
+
+**User Validation:**
+- User IDs: Must be unique UUIDs (automatically generated)  
+- User names: 1-50 characters, support for international characters
+- No duplicate names within the same pool
+
+**Expense Validation:**
+- Expense IDs: Must be unique UUIDs (automatically generated)
+- Expense names: 1-100 characters descriptive text
+- Amounts: Positive decimal values (0.01-999999.99)
+- Paid by: Must reference existing user in the pool
+- Participants: Must be subset of pool users
+
+**File System Validation:**
+- Directory creation: Automatic with proper permissions
+- File encoding: UTF-8 for international character support
+- JSON structure: Validated during load operations
+- Backup handling: Corrupted files handled gracefully
+
 ## File Operations
 
 ### Save Operations
