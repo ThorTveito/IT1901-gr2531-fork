@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -192,5 +193,29 @@ public class NewPoolControllerTest extends ApplicationTest {
         assertTrue(participantsList.isVisible(), "Participants list should be visible");
         assertTrue(createPoolButton.isVisible(), "Create pool button should be visible");
         assertTrue(backButton.isVisible(), "Back button should be visible");
+    }
+    
+    @Test
+    void testCleanFormMethod() {
+        // Add some text to the fields first
+        TextField poolNameField = lookup("#poolNameField").queryAs(TextField.class);
+        TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
+        
+        clickOn(poolNameField).write("Test Pool");
+        clickOn(participantNameField).write("Test Participant");
+        
+        // Verify fields have content
+        assertEquals("Test Pool", poolNameField.getText(), "Pool name field should have text");
+        assertEquals("Test Participant", participantNameField.getText(), "Participant field should have text");
+        
+        // Call the cleanForm method on FX thread
+        Platform.runLater(() -> {
+            controller.cleanForm();
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        
+        // Verify fields are cleared
+        assertEquals("", poolNameField.getText(), "Pool name field should be cleared");
+        assertEquals("", participantNameField.getText(), "Participant field should be cleared");
     }
 }

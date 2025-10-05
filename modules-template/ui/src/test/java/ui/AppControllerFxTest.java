@@ -1,11 +1,11 @@
 /**
- * AI: Claude Sonnet 3.5 used for test generation.
- * Quality control: Code reviewed and tests verified to pass.
+ * AI: Claude Sonnet 4 used for test generation.
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * robust testing coverage and proper UI component verification.
  */
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;

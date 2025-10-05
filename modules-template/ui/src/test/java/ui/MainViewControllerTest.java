@@ -18,6 +18,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import ui.services.NavigationService;
 
 /**
  * Tests the main menu UI components and basic interactions.
@@ -111,5 +112,48 @@ public class MainViewControllerTest extends ApplicationTest {
         assertNotNull(lookup("View Active Pools").query(), "View Active Pools button should be present");
         assertNotNull(lookup("App Info").query(), "App Info button should be present");
         assertNotNull(lookup("Pool History").query(), "Pool History button should be present");
+    }
+    
+    @Test
+    void testSetNavigationService() {
+        // Test that navigation service can be set
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Verify buttons are still accessible
+        assertNotNull(lookup("Create New Pool").query(), "Create New Pool button should be accessible");
+    }
+    
+    @Test
+    void testNavigationServiceMethods() {
+        // Set up navigation service
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Test that controller methods can be called (testing the navigation logic)
+        // We're not actually clicking to avoid navigation, but testing the setup
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
+        Button poolHistoryButton = lookup("Pool History").queryAs(Button.class);
+        
+        // Verify all buttons are accessible after navigation service setup
+        assertNotNull(newPoolButton, "New Pool button should be accessible");
+        assertNotNull(activePoolButton, "Active Pool button should be accessible");
+        assertNotNull(appInfoButton, "App Info button should be accessible");
+        assertNotNull(poolHistoryButton, "Pool History button should be accessible");
+    }
+    
+    @Test
+    void testControllerMethodAccess() {
+        // Test navigation service setup
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        // Verify controller is properly initialized
+        assertNotNull(controller, "Controller should be initialized");
+        
+        // Test that we can access UI elements after controller setup
+        assertTrue(lookup("Create New Pool").query().isVisible(), "UI should be accessible");
     }
 }
