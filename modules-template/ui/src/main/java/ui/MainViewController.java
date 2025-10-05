@@ -13,8 +13,12 @@ public class MainViewController {
     
     /**
      * Sets the navigation service for this controller.
+     * @param navigationService the navigation service to set
      */
     public void setNavigationService(NavigationService navigationService) {
+        if (navigationService == null) {
+            throw new IllegalArgumentException("Navigation service cannot be null");
+        }
         this.navigationService = navigationService;
     }
     

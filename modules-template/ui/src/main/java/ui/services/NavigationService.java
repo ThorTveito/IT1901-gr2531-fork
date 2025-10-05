@@ -36,7 +36,7 @@ public class NavigationService {
     
     private NavigationService() {}
     
-    public static NavigationService getInstance() {
+    public static synchronized NavigationService getInstance() {
         if (instance == null) {
             instance = new NavigationService();
         }
@@ -133,6 +133,10 @@ public class NavigationService {
                     ((AppInfoController) controller).setNavigationService(this);
                 }
                 break;
+            default:
+                // Unknown view name - no initialization needed
+                System.err.println("Warning: Unknown view name for controller initialization: " + viewName);
+                break;
         }
     }
     
@@ -155,6 +159,8 @@ public class NavigationService {
                 if (controller instanceof NewPoolController) {
                     ((NewPoolController) controller).cleanForm();
                 }
+                break;
+            default:
                 break;
         }
     }
