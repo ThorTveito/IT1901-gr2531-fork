@@ -1,8 +1,8 @@
 schemaVersion: 2.1.0
 metadata:
-  name: javafx-template
+  name: payback-app
 components:
-  - name: javafx-template
+  - name: payback-app
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
@@ -34,11 +34,11 @@ commands:
   - id: start-vnc
     exec:
       label: "Start VNC Server"
-      component: javafx-template
+      component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         #!/bin/bash
-        echo "Setting up VNC server for JavaFX testing..."
+        echo "Setting up VNC server for PayBack JavaFX testing..."
         
         # Install VNC server if not present
         if ! command -v vncserver &> /dev/null; then
@@ -70,8 +70,8 @@ commands:
 
   - id: test-javafx
     exec:
-      label: "Run JavaFX Tests with Display"
-      component: javafx-template
+      label: "Run PayBack JavaFX Tests with Display"
+      component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         export DISPLAY=:0
