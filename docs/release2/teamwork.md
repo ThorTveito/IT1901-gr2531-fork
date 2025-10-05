@@ -1,0 +1,7 @@
+# Reflection on the group work
+
+In relation to the first submission, we have reflected on how the group work went. We begin each submission with a meeting to map out what needs to be done and to create issues. The group tries to distribute issues according to workload, so that the amount of work is as evenly balanced as possible. From the first submission we realized that we need to improve our communication about workload throughout the process.
+
+If parts of the assignment require one task to be completed before another can begin, we mark this task as “High Importance.” This ensures that it is prioritized ahead of others. Before the submission, we also had a meeting with the learning assistant, where we asked questions we had about the first assignment. We received useful advice that helped us continue with the project.
+
+For improvements in future submissions, we plan to set an internal deadline the day before the official submission. This will help us avoid running into problems on the actual deadline day. As mentioned earlier, communication is also something we need to improve during the process in order to ensure that the workload is fairly distributed. We also need to be better at updating the issue board, so that it is easier to track what has been completed and what is still left to do.
