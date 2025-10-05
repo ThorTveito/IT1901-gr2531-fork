@@ -21,6 +21,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import ui.services.NavigationService;
 
 /**
  * Tests the new pool creation UI components and interactions.
@@ -217,5 +218,19 @@ public class NewPoolControllerTest extends ApplicationTest {
         // Verify fields are cleared
         assertEquals("", poolNameField.getText(), "Pool name field should be cleared");
         assertEquals("", participantNameField.getText(), "Participant field should be cleared");
+    }
+    
+    @Test
+    void testSetNavigationService() {
+        // Test that navigation service can be set without errors
+        NavigationService service = NavigationService.getInstance();
+        
+        // This should not throw an exception
+        controller.setNavigationService(service);
+        
+        // Verify UI components are still accessible
+        assertNotNull(lookup("#poolNameField").query(), "Pool name field should remain accessible");
+        assertNotNull(lookup("#createPoolButton").query(), "Create pool button should remain accessible");
+        assertNotNull(lookup("#backButton").query(), "Back button should remain accessible");
     }
 }

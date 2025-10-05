@@ -156,4 +156,62 @@ public class MainViewControllerTest extends ApplicationTest {
         // Test that we can access UI elements after controller setup
         assertTrue(lookup("Create New Pool").query().isVisible(), "UI should be accessible");
     }
+    
+    @Test
+    void testNavigationMethods() {
+        // Set up navigation service
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+
+        assertNotNull(controller, "Controller should be accessible");
+        
+        // Verify buttons are clickable which would trigger the navigation methods
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
+        Button poolHistoryButton = lookup("Pool History").queryAs(Button.class);
+        
+        // These buttons should be ready for interaction
+        assertTrue(!newPoolButton.isDisabled(), "New Pool button should be enabled");
+        assertTrue(!activePoolButton.isDisabled(), "Active Pool button should be enabled");
+        assertTrue(!appInfoButton.isDisabled(), "App Info button should be enabled");
+        assertTrue(!poolHistoryButton.isDisabled(), "Pool History button should be enabled");
+    }
+    
+    @Test
+    void testButtonClickability() {
+        // Set up navigation service
+        NavigationService service = NavigationService.getInstance();
+        controller.setNavigationService(service);
+        
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
+        Button poolHistoryButton = lookup("Pool History").queryAs(Button.class);
+        
+        assertTrue(newPoolButton.isFocusTraversable(), "New Pool button should be focusable");
+        assertTrue(activePoolButton.isFocusTraversable(), "Active Pool button should be focusable");
+        assertTrue(appInfoButton.isFocusTraversable(), "App Info button should be focusable");
+        assertTrue(poolHistoryButton.isFocusTraversable(), "Pool History button should be focusable");
+        
+        assertNotNull(newPoolButton.getOnAction(), "New Pool button should have action handler");
+        assertNotNull(activePoolButton.getOnAction(), "Active Pool button should have action handler");
+        assertNotNull(appInfoButton.getOnAction(), "App Info button should have action handler");
+        assertNotNull(poolHistoryButton.getOnAction(), "Pool History button should have action handler");
+    }
+    
+    @Test
+    void testSetNavigationServiceMethod() {
+        // Test the setNavigationService method specifically
+        NavigationService service = NavigationService.getInstance();
+        
+        controller.setNavigationService(service);
+        controller.setNavigationService(service); 
+
+        assertNotNull(lookup("Create New Pool").query(), "UI should remain accessible");
+        assertNotNull(lookup("View Active Pools").query(), "UI should remain accessible");
+        assertNotNull(lookup("App Info").query(), "UI should remain accessible");
+        assertNotNull(lookup("Pool History").query(), "UI should remain accessible");
+    }
 }
