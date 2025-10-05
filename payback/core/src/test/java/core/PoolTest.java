@@ -115,7 +115,7 @@ public class PoolTest {
   }
 
   @Test
-  void testIsIsActive() {
+  void testIsActive() {
     assertTrue(pool.isIsActive(), "New pool should be active by default");
   }
 

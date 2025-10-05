@@ -43,7 +43,7 @@ public class ActivePoolsController {
             List<Pool> allPools = FileHandler.loadPools();
             // Filter to show only active pools
             List<Pool> activePools = allPools.stream()
-                .filter(Pool::isIsActive)
+                .filter(pool -> pool.isIsActive())
                 .toList();
             displayPools(activePools); // Calls in another method to display the pools nicely 
         } catch (IOException e) {
