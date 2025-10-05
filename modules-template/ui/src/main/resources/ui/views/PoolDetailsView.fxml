@@ -16,7 +16,7 @@
       <Label fx:id="poolDetailsTitle" layoutX="150.0" layoutY="25.0" styleClass="page-title" text="Pool Details" />
       
       <!-- Main Content with Scroll -->
-      <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="570.0" prefWidth="600.0" styleClass="transparent-scroll-pane">
+      <ScrollPane layoutX="50.0" layoutY="80.0" prefHeight="520.0" prefWidth="600.0" styleClass="transparent-scroll-pane" hbarPolicy="NEVER" fitToWidth="true">
          <VBox spacing="20.0" styleClass="padded-container">
             
             <!-- Participants Section -->
@@ -81,5 +81,7 @@
             
          </VBox>
       </ScrollPane>
+      
+      <Button fx:id="closePoolButton" layoutX="285.0" layoutY="620.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="130.0" styleClass="back-button" text="Close Pool (Coming Soon)" />
    </children>
 </AnchorPane>
