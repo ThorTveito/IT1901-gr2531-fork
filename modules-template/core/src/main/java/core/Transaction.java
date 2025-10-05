@@ -37,6 +37,12 @@ public class Transaction {
         this.amount = amount;
     }
 
+    /**
+     * Default constructor for Jackson deserialization.
+     */
+    public Transaction() {
+    }
+
     public User getSender() {
         return sender;
     }
@@ -47,5 +53,28 @@ public class Transaction {
 
     public double getAmount() {
         return amount;
+    }
+
+
+
+    /**
+     * Sets the sender for Jackson deserialization.
+     */
+    public void setSender(User sender) {
+        this.sender = sender;
+    }
+
+    /**
+     * Sets the receiver for Jackson deserialization.'
+     */
+    public void setReceiver(User receiver) {
+        this.receiver = receiver;
+    }
+
+    /**
+     * Sets the amount for Jackson deserialization.
+     */
+    public void setAmount(double amount) {
+        this.amount = amount;
     }
 }
