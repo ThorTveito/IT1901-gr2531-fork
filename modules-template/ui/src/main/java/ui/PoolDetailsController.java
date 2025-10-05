@@ -9,6 +9,7 @@ import core.Expense;
 import core.FileHandler;
 import core.Pool;
 import core.User;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -17,6 +18,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import ui.services.NavigationService;
 
 /**
  * Controller for displaying detailed information about a specific pool.
@@ -24,14 +26,17 @@ import javafx.scene.layout.VBox;
  */
 public class PoolDetailsController {
     
-    private Label poolTitleLabel;
-    private VBox poolDetailsContainer;
+    // FXML UI elements
+    @FXML private Label poolDetailsTitle;
+    @FXML private VBox poolDetailsContainer;
+    @FXML private Button backButton;
     
-    // Navigation callback
-    private Runnable onNavigateBack;
+    // Navigation service
+    private NavigationService navigationService;
     
     private Pool currentPool;
     
+    // Dynamic UI components created programmatically
     private TextField participantNameField;
     private Button addParticipantButton;
     private Label feedbackLabel;
@@ -44,14 +49,11 @@ public class PoolDetailsController {
     private Label expenseFeedbackLabel;
     
     /**
-     * Initializes the controller with UI elements and navigation callback.
+     * Sets the navigation service for this controller.
      */
-    public void initialize(Label poolTitleLabel, VBox poolDetailsContainer, Runnable onNavigateBack) {
-        this.poolTitleLabel = poolTitleLabel;
-        this.poolDetailsContainer = poolDetailsContainer;
-        this.onNavigateBack = onNavigateBack;
-        
-        
+    public void setNavigationService(NavigationService navigationService) {
+        this.navigationService = navigationService;
+        // Initialize components when navigation service is set
         initializeAddParticipantComponents();
         initializeAddExpenseComponents();
     }
@@ -112,7 +114,7 @@ public class PoolDetailsController {
     private void displayPoolDetails() {
         if (currentPool == null) return;
         
-        poolTitleLabel.setText(currentPool.getName());
+        poolDetailsTitle.setText(currentPool.getName());
         poolDetailsContainer.getChildren().clear();
         
         Label participantsTitle = new Label("Participants:");
@@ -430,9 +432,8 @@ public class PoolDetailsController {
     /**
      * Handles the back button action.
      */
-    public void handleBackButton() {
-        if (onNavigateBack != null) {
-            onNavigateBack.run();
-        }
+    @FXML
+    private void handleBackButton() {
+        navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
     }
 }

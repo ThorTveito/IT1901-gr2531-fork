@@ -8,11 +8,13 @@ import java.util.UUID;
 import core.FileHandler;
 import core.Pool;
 import core.User;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import ui.services.NavigationService;
 
 /**
  * Controller for handling new pool creation logic.
@@ -20,34 +22,31 @@ import javafx.scene.layout.VBox;
  */
 public class NewPoolController {
     
-  
     private final List<User> participants = new ArrayList<>();
     
-    // UI elements
-    private TextField poolNameField;
-    private TextField participantNameField;
-    private VBox participantsList;
+    // FXML UI elements
+    @FXML private TextField poolNameField;
+    @FXML private TextField participantNameField;
+    @FXML private VBox participantsList;
+    @FXML private Button addParticipantButton;
+    @FXML private Button createPoolButton;
+    @FXML private Button backButton;
     
-    // Navigation callback
-    private Runnable onNavigateToMain;
+    // Navigation service
+    private NavigationService navigationService;
     
     /**
-     * Initializes the controller with UI elements and navigation callback.
+     * Sets the navigation service for this controller.
      */
-
-    public void initialize(TextField poolNameField, TextField participantNameField, VBox participantsList,
-                          Runnable onNavigateToMain) {
-
-        this.poolNameField = poolNameField;
-        this.participantNameField = participantNameField;
-        this.participantsList = participantsList;
-        this.onNavigateToMain = onNavigateToMain;
+    public void setNavigationService(NavigationService navigationService) {
+        this.navigationService = navigationService;
     }
     
     /**
      * Handles adding a new participant to the pool.
      */
-    public void handleAddParticipant() {  
+    @FXML
+    private void handleAddParticipant() {  
         String name = participantNameField.getText().trim();
         if (name.isEmpty()) return;
 
@@ -76,7 +75,8 @@ public class NewPoolController {
     /**
      * Handles creating the pool with all participants.
      */
-    public void handleCreatePool() {
+    @FXML
+    private void handleCreatePool() {
         String poolName = poolNameField.getText().trim();
         if (poolName.isEmpty() || participants.isEmpty()) { // Checking the name
             System.err.println("Pool must have a name and at least one participant");
@@ -98,15 +98,16 @@ public class NewPoolController {
         }
 
         cleanForm();
-        onNavigateToMain.run();
+        navigationService.navigateTo(NavigationService.MAIN_VIEW);
     }
     
     /**
      * Handles the back button action.
      */
-    public void handleBackButton() {
+    @FXML
+    private void handleBackButton() {
         cleanForm();
-        onNavigateToMain.run();
+        navigationService.navigateTo(NavigationService.MAIN_VIEW);
     }
     
     /**

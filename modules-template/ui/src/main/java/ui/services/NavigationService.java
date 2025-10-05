@@ -1,0 +1,165 @@
+package ui.services;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+import core.Pool;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import ui.ActivePoolsController;
+import ui.AppInfoController;
+import ui.MainViewController;
+import ui.NewPoolController;
+import ui.PoolDetailsController;
+
+/**
+ * Centralized navigation service for managing view transitions.
+ * Handles loading FXML files, initializing controllers, and managing data flow between views.
+ */
+public class NavigationService {
+    
+    private static NavigationService instance;
+    private Stage primaryStage;
+    private Scene scene;
+    private Map<String, Parent> loadedViews = new HashMap<>();
+    private Map<String, Object> loadedControllers = new HashMap<>();
+    
+    // View constants
+    public static final String MAIN_VIEW = "MainView";
+    public static final String NEW_POOL_VIEW = "NewPoolView";
+    public static final String ACTIVE_POOLS_VIEW = "ActivePoolsView";
+    public static final String POOL_DETAILS_VIEW = "PoolDetailsView";
+    public static final String APP_INFO_VIEW = "AppInfoView";
+    
+    private NavigationService() {}
+    
+    public static NavigationService getInstance() {
+        if (instance == null) {
+            instance = new NavigationService();
+        }
+        return instance;
+    }
+    
+    /**
+     * Initializes the navigation service with the primary stage.
+     */
+    public void initialize(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+        this.scene = new Scene(new javafx.scene.layout.VBox(), 700, 700);
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Payback");
+    }
+    
+    /**
+     * Navigates to the specified view.
+     */
+    public void navigateTo(String viewName) {
+        navigateTo(viewName, null);
+    }
+    
+    /**
+     * Navigates to the specified view with data.
+     */
+    public void navigateTo(String viewName, Object data) {
+        try {
+            Parent view = getView(viewName);
+            Object controller = loadedControllers.get(viewName);
+          
+            setupControllerWithData(viewName, controller, data);
+            
+            scene.setRoot(view);
+            
+        } catch (IOException e) {
+            System.err.println("Error navigating to view: " + viewName);
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Gets or loads a view.
+     */
+    private Parent getView(String viewName) throws IOException {
+        if (!loadedViews.containsKey(viewName)) {
+            loadView(viewName);
+        }
+        return loadedViews.get(viewName);
+    }
+    
+    /**
+     * Loads a view and its controller.
+     */
+    private void loadView(String viewName) throws IOException {
+        String fxmlPath = "/ui/views/" + viewName + ".fxml";
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        Parent view = loader.load();
+        Object controller = loader.getController();
+      
+        initializeController(viewName, controller);
+        
+        loadedViews.put(viewName, view);
+        loadedControllers.put(viewName, controller);
+    }
+    
+    /**
+     * Initializes a controller with the navigation service.
+     */
+    private void initializeController(String viewName, Object controller) {
+        switch (viewName) {
+            case MAIN_VIEW:
+                if (controller instanceof MainViewController) {
+                    ((MainViewController) controller).setNavigationService(this);
+                }
+                break;
+            case NEW_POOL_VIEW:
+                if (controller instanceof NewPoolController) {
+                    ((NewPoolController) controller).setNavigationService(this);
+                }
+                break;
+            case ACTIVE_POOLS_VIEW:
+                if (controller instanceof ActivePoolsController) {
+                    ((ActivePoolsController) controller).setNavigationService(this);
+                }
+                break;
+            case POOL_DETAILS_VIEW:
+                if (controller instanceof PoolDetailsController) {
+                    ((PoolDetailsController) controller).setNavigationService(this);
+                }
+                break;
+            case APP_INFO_VIEW:
+                if (controller instanceof AppInfoController) {
+                    ((AppInfoController) controller).setNavigationService(this);
+                }
+                break;
+        }
+    }
+    
+    /**
+     * Sets up controller with specific data.
+     */
+    private void setupControllerWithData(String viewName, Object controller, Object data) {
+        switch (viewName) {
+            case POOL_DETAILS_VIEW:
+                if (controller instanceof PoolDetailsController && data instanceof Pool) {
+                    ((PoolDetailsController) controller).setCurrentPool((Pool) data);
+                }
+                break;
+            case ACTIVE_POOLS_VIEW:
+                if (controller instanceof ActivePoolsController) {
+                    ((ActivePoolsController) controller).loadAndDisplayActivePools();
+                }
+                break;
+            case NEW_POOL_VIEW:
+                if (controller instanceof NewPoolController) {
+                    ((NewPoolController) controller).cleanForm();
+                }
+                break;
+        }
+    }
+    
+    public Stage getPrimaryStage() {
+        return primaryStage;
+    }
+}

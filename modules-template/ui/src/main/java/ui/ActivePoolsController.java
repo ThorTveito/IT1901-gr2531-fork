@@ -7,10 +7,14 @@ import core.Expense;
 import core.FileHandler;
 import core.Pool;
 import core.User;
+import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import ui.services.NavigationService;
 
 /**
  * Controller for handling active pools display and management.
@@ -18,21 +22,19 @@ import javafx.scene.layout.VBox;
  */
 public class ActivePoolsController {
     
-    // UI elements
-    private VBox poolsContainer;
+    // FXML UI elements
+    @FXML private VBox poolsContainer;
+    @FXML private ScrollPane poolsScrollPane;
+    @FXML private Button backButton;
     
-    // Navigation callbacks
-    private Runnable onNavigateToMain;
-    private java.util.function.Consumer<Pool> onPoolSelected;
+    // Navigation service
+    private NavigationService navigationService;
     
     /**
-     * Initializes the controller with UI elements and navigation callbacks.
+     * Sets the navigation service for this controller.
      */
-    public void initialize(VBox poolsContainer, Runnable onNavigateToMain, 
-                          java.util.function.Consumer<Pool> onPoolSelected) {
-        this.poolsContainer = poolsContainer;
-        this.onNavigateToMain = onNavigateToMain;
-        this.onPoolSelected = onPoolSelected;
+    public void setNavigationService(NavigationService navigationService) {
+        this.navigationService = navigationService;
     }
 
     /**
@@ -41,11 +43,10 @@ public class ActivePoolsController {
     public void loadAndDisplayActivePools() {
         try {
             List<Pool> allPools = FileHandler.loadPools();
-            // Filter to show only active pools
             List<Pool> activePools = allPools.stream()
                 .filter(Pool::isIsActive)
                 .toList();
-            displayPools(activePools); // Calls in another method to display the pools nicely 
+            displayPools(activePools);
         } catch (IOException e) {
             System.err.println("Error loading pools: " + e.getMessage());
         }
@@ -55,21 +56,21 @@ public class ActivePoolsController {
      * Displays the given list of pools in the UI container.
      */
     private void displayPools(List<Pool> pools) {
-        poolsContainer.getChildren().clear(); // start fresh
+        poolsContainer.getChildren().clear(); 
         
-        if (pools.isEmpty()) { // Check if there are any pools to show
+        if (pools.isEmpty()) {
             Label noPoolsLabel = new Label("No active pools found. Create your first pool!");
             noPoolsLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: grey;");
-            VBox emptyContainer = new VBox(noPoolsLabel); // just some styling magic
+            VBox emptyContainer = new VBox(noPoolsLabel); 
             emptyContainer.setAlignment(Pos.CENTER);
-            emptyContainer.setPadding(new Insets(50)); // makes it centered (height-wise)
+            emptyContainer.setPadding(new Insets(50)); 
             poolsContainer.getChildren().add(emptyContainer);
             return;
         }
-        // We only get this far if there are saved pools. 
+        
         for (Pool pool : pools) {
-            VBox poolCard = createPoolCard(pool); // the "poolCard" is a box with all the info we need about the given pool
-            poolsContainer.getChildren().add(poolCard); // add the box to the scrollable container
+            VBox poolCard = createPoolCard(pool); 
+            poolsContainer.getChildren().add(poolCard);
         }
     }
     
@@ -115,7 +116,6 @@ public class ActivePoolsController {
             expensesDetails.getChildren().add(expenseLabel);
         }
         
-        // TODO: Add a parameter to limit how many expenses we show. When we can click the pools later we should be able to see all expenses,but to make the scrollable pane better there should be a limit (f.eks. 3)
         
         // Now that we have made these 4 elements with information about the pool, we will add them to the card
         card.getChildren().addAll(poolName, participants, expensesSummary, expensesDetails);
@@ -126,9 +126,7 @@ public class ActivePoolsController {
         
         // CLICK FUNCTIONALITY: Make the card clickable to show pool details
         card.setOnMouseClicked(e -> {
-            if (onPoolSelected != null) {
-                onPoolSelected.accept(pool);
-            }
+            navigationService.navigateTo(NavigationService.POOL_DETAILS_VIEW, pool);
         });
         
         // Add cursor pointer to indicate clickability
@@ -140,7 +138,8 @@ public class ActivePoolsController {
     /**
      * Handles the back button action.
      */
-    public void handleBackButton() {
-        onNavigateToMain.run();
+    @FXML
+    private void handleBackButton() {
+        navigationService.navigateTo(NavigationService.MAIN_VIEW);
     }
 }
