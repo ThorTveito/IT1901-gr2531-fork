@@ -46,7 +46,11 @@ public class ActivePoolsControllerTests {
     controller = new ActivePoolsController();
     container = new VBox();
     navigatedBack = false;
-    controller.initialize(container, () -> navigatedBack = true);
+    controller.initialize(
+      container,
+      () -> navigatedBack = true,
+      pool -> { /* no-op for tests */ }
+    );
   }
 
   private void runOnFxThread(Runnable r) throws Exception {

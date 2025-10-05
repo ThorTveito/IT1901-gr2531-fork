@@ -2,7 +2,6 @@ package ui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -27,12 +26,7 @@ public class AppController {
     @FXML private TextField poolNameField;
     @FXML private TextField participantNameField;
     @FXML private VBox participantsList;
-    @FXML private TextField expenseNameField;
-    @FXML private TextField expenseAmountField;
-    @FXML private ComboBox<String> paidByComboBox;
-    @FXML private VBox expensesList;
     @FXML private Button addParticipantButton;
-    @FXML private Button addExpenseButton;
     @FXML private Button createPoolButton;
     @FXML private Button backButton;
 
@@ -72,7 +66,6 @@ public class AppController {
         newPoolController = new NewPoolController();
         newPoolController.initialize(
             poolNameField, participantNameField, participantsList,
-            expenseNameField, expenseAmountField, paidByComboBox, expensesList,
             this::switchToMainScreen
         );
 
@@ -195,11 +188,6 @@ public class AppController {
     @FXML
     private void handleAddParticipant() {
         newPoolController.handleAddParticipant();
-    }
-
-    @FXML
-    private void handleAddExpense() {
-        newPoolController.handleAddExpense();
     }
 
     @FXML
