@@ -1,6 +1,6 @@
 # Configuration
 
-Quality assurance and build configuration files for the Payback application.
+Quality assurance and build configuration files for the PayBack application.
 
 ## Contents
 

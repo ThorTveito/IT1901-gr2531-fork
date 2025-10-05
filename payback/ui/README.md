@@ -1,6 +1,6 @@
 # UI Module
 
-JavaFX user interface for the Payback expense sharing application.
+JavaFX user interface for the PayBack expense sharing application.
 
 ## Contents
 

@@ -1,4 +1,4 @@
-# UI Tests for the Payback Application
+# UI Tests for the PayBack Application
 
 This folder contains JavaFX user interface tests using TestFX framework for comprehensive UI testing.
 

@@ -1,6 +1,6 @@
 # Core Module
 
-Business logic and data persistence for the Payback expense sharing application.
+Business logic and data persistence for the PayBack expense sharing application.
 
 ## Contents
 
