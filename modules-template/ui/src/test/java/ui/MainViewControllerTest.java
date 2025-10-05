@@ -1,0 +1,110 @@
+package ui;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
+
+/**
+ * Tests the main menu UI components and basic interactions.
+ */
+public class MainViewControllerTest extends ApplicationTest {
+    
+    private MainViewController controller;
+    
+    @Override
+    public void start(Stage stage) throws Exception {
+        // Load the FXML file
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/views/MainView.fxml"));
+        Parent root = loader.load();
+        controller = loader.getController();
+        
+        // Set up the scene
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+    
+    @BeforeEach
+    void setUp() {
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+    
+    @Test
+    void testControllerInitialization() {
+        assertNotNull(controller, "Controller should be initialized");
+    }
+    
+    @Test
+    void testCreateNewPoolButtonExists() {
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        assertNotNull(newPoolButton, "Create New Pool button should exist");
+        assertTrue(newPoolButton.isVisible(), "Create New Pool button should be visible");
+        assertTrue(newPoolButton.isManaged(), "Create New Pool button should be managed");
+    }
+    
+    @Test
+    void testViewActivePoolsButtonExists() {
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
+        assertNotNull(activePoolButton, "View Active Pools button should exist");
+        assertTrue(activePoolButton.isVisible(), "View Active Pools button should be visible");
+        assertTrue(activePoolButton.isManaged(), "View Active Pools button should be managed");
+    }
+    
+    @Test
+    void testAppInfoButtonExists() {
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
+        assertNotNull(appInfoButton, "App Info button should exist");
+        assertTrue(appInfoButton.isVisible(), "App Info button should be visible");
+        assertTrue(appInfoButton.isManaged(), "App Info button should be managed");
+    }
+    
+    @Test
+    void testPoolHistoryButtonExists() {
+        Button poolHistoryButton = lookup("Pool History").queryAs(Button.class);
+        assertNotNull(poolHistoryButton, "Pool History button should exist");
+        assertTrue(poolHistoryButton.isVisible(), "Pool History button should be visible");
+        assertTrue(poolHistoryButton.isManaged(), "Pool History button should be managed");
+    }
+    
+    @Test
+    void testButtonsAreClickable() {
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
+        Button poolHistoryButton = lookup("Pool History").queryAs(Button.class);
+        
+        // Test that buttons respond to clicks (they should not be disabled)
+        assertTrue(!newPoolButton.isDisabled(), "Create New Pool button should be enabled");
+        assertTrue(!activePoolButton.isDisabled(), "View Active Pools button should be enabled");
+        assertTrue(!appInfoButton.isDisabled(), "App Info button should be enabled");
+        assertTrue(!poolHistoryButton.isDisabled(), "Pool History button should be enabled");
+    }
+    
+    @Test
+    void testButtonStyling() {
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
+        
+        // Test that button has the expected style class
+        assertTrue(newPoolButton.getStyleClass().contains("main-button"), 
+                  "Button should have main-button style class");
+    }
+    
+    @Test
+    void testUILayout() {
+        // Test that all expected UI components are present
+        assertNotNull(lookup("Create New Pool").query(), "Create New Pool button should be present");
+        assertNotNull(lookup("View Active Pools").query(), "View Active Pools button should be present");
+        assertNotNull(lookup("App Info").query(), "App Info button should be present");
+        assertNotNull(lookup("Pool History").query(), "Pool History button should be present");
+    }
+}
