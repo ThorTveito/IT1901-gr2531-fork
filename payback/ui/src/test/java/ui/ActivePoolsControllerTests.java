@@ -5,6 +5,18 @@
 
 package ui;
 
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import core.Expense;
 import core.Pool;
 import core.User;
@@ -12,17 +24,6 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.lang.reflect.Method;
-import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class ActivePoolsControllerTests {
 
@@ -46,7 +47,7 @@ public class ActivePoolsControllerTests {
     controller = new ActivePoolsController();
     container = new VBox();
     navigatedBack = false;
-    controller.initialize(container, () -> navigatedBack = true);
+    controller.initialize(container, () -> navigatedBack = true, pool -> {});
   }
 
   private void runOnFxThread(Runnable r) throws Exception {
