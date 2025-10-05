@@ -1,9 +1,10 @@
-package core;
+package persistence;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,12 +13,41 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
+import core.Pool;
+
 /**
  * Handles file operations for reading and writing pool data to/from JSON files.
  * Manages persistence of pool information in the file system.
  */
 public class FileHandler {
-    private static final Path FILE_PATH = Path.of("data", "Active_pools.json");
+    private static final Path FILE_PATH = getDataPath();
+    
+    /**
+     * Gets the path to the data directory for the persistence module.
+     * This ensures files are saved in the persistence module's data directory
+     * regardless of where the application is run from.
+     */
+    private static Path getDataPath() {
+        // Get the current working directory
+        Path currentDir = Paths.get("").toAbsolutePath();
+        
+        // If we're running from UI module, go up to payback root then to persistence
+        if (currentDir.endsWith("ui")) {
+            return currentDir.getParent().resolve("persistence").resolve("data").resolve("Active_pools.json");
+        }
+        // If we're running from payback root, go to persistence
+        else if (currentDir.endsWith("payback")) {
+            return currentDir.resolve("persistence").resolve("data").resolve("Active_pools.json");
+        }
+        // If we're running from persistence module
+        else if (currentDir.endsWith("persistence")) {
+            return currentDir.resolve("data").resolve("Active_pools.json");
+        }
+        // Default fallback - create data directory in current location
+        else {
+            return Path.of("data", "Active_pools.json");
+        }
+    }
     
     // Jackson ObjectMapper for JSON serialization/deserialization
     private static final ObjectMapper objectMapper = new ObjectMapper()

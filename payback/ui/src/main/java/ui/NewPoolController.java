@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import core.FileHandler;
 import core.Pool;
 import core.User;
 import javafx.fxml.FXML;
@@ -14,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import persistence.FileHandler;
 import ui.services.NavigationService;
 
 /**

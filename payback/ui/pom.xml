@@ -19,22 +19,27 @@
             <artifactId>payback-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
+        <dependency>
+            <groupId>it1901</groupId>
+            <artifactId>payback-persistence</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
 
         <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
 
         <!-- JUnit 5 -->
@@ -102,6 +107,14 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>ui.App</mainClass>
+                    <runtimePathOption>MODULEPATH</runtimePathOption>
+                    <dependencies>
+                        <dependency>
+                            <groupId>it1901</groupId>
+                            <artifactId>payback-persistence</artifactId>
+                            <version>0.0.1-SNAPSHOT</version>
+                        </dependency>
+                    </dependencies>
                 </configuration>
             </plugin>
 

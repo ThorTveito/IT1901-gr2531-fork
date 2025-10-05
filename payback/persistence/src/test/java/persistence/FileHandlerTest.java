@@ -2,7 +2,7 @@
  * AI: Claude Sonnet 3.5 used for comprehensive file I/O test generation.
  * Quality control: Code reviewed, debugged, and all 25 tests verified to pass.
  */
-package core;
+package persistence;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -19,6 +19,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import core.Expense;
+import core.Pool;
+import core.User;
 
 public class FileHandlerTest {
 
