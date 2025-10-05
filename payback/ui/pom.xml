@@ -24,17 +24,17 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
-            <version>23.0.1</version>
+            <version>22.0.2</version>
         </dependency>
 
         <!-- JUnit 5 -->
@@ -102,6 +102,7 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>ui.App</mainClass>
+                    <runtimePathOption>MODULEPATH</runtimePathOption>
                 </configuration>
             </plugin>
 
