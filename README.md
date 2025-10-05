@@ -1,4 +1,4 @@
-<img src="modules-template/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
+<img src="payback/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
 
 A **JavaFX-based application** for registering and sharing expenses in groups.  
 The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU.
