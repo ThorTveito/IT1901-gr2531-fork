@@ -20,4 +20,4 @@ I live in a collective with five other people. We have many joint expenses, and 
 ## Chad Buckworth Jr.
 Me and my buddies are regulars downtown. Unfortunately they keep "forgetting" their bank cards at home. Therefore, I often get stuck with the bill. They always say they will pay me back tomorrow, but the next day when the hangover hits it gets tricky remembering who owed what. To make sure they dont get no more free beers from me, I got this app. With Payback, I can easily add the most recent round of beers to the running expense pool, without having to worry about remembering anything tomorrow. Next "morning after" they will be in for an expensive awakening!
 ![Adding tequila round](./docs/images/chad_add_expense.png)
-![Expense overview](./docs/images/chad_overview.png)
+![Expense overview](./docs/images/chad_pools_overview.png)
