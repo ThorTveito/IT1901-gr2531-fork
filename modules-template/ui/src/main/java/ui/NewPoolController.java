@@ -112,9 +112,11 @@ public class NewPoolController {
     
     /**
      * Cleans the form in new_pool_pane.
+     * Clears all input fields and resets the participants list.
      */
     public void cleanForm() {
         poolNameField.clear();
+        participantNameField.clear();
         participants.clear();
         participantsList.getChildren().clear();
     }
