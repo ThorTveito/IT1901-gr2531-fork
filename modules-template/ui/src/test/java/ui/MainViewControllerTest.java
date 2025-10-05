@@ -1,3 +1,8 @@
+/**
+ * AI: Claude Sonnet 4 used for test generation.
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * robust testing coverage and proper UI component verification.
+ */
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
