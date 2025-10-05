@@ -38,11 +38,11 @@ commands:
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         #!/bin/bash
-        echo "🖥️ Setting up VNC server for JavaFX testing..."
+        echo "Setting up VNC server for JavaFX testing..."
         
         # Install VNC server if not present
         if ! command -v vncserver &> /dev/null; then
-          echo "📦 Installing VNC server..."
+          echo "Installing VNC server..."
           sudo apt-get update -y
           sudo apt-get install -y tigervnc-standalone-server tigervnc-common fluxbox xterm
         fi
@@ -54,7 +54,7 @@ commands:
         mkdir -p ~/.vnc
         
         # Start VNC server
-        echo "🚀 Starting VNC server on display :0..."
+        echo "Starting VNC server on display :0..."
         vncserver :0 -geometry 1024x768 -depth 24 -SecurityTypes None
         
         # Wait a moment for VNC to start
@@ -64,9 +64,9 @@ commands:
         export DISPLAY=:0
         fluxbox &
         
-        echo "✅ VNC server ready!"
-        echo "🌐 Access desktop via the '6080-desktop-ui' endpoint in Eclipse Che"
-        echo "🧪 Run JavaFX tests with: 'mvn test' (DISPLAY will be set automatically)"
+        echo "VNC server ready!"
+        echo "Access desktop via the '6080-desktop-ui' endpoint in Eclipse Che"
+        echo "Run JavaFX tests with: 'mvn test' (DISPLAY will be set automatically)"
 
   - id: test-javafx
     exec:
