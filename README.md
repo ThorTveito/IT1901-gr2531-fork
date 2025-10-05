@@ -15,6 +15,28 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 ### Notes
 - The project uses `devfile.yaml` to automatically configure the environment.  
 
+## Build and Run the Application
+
+Install dependencies and build the project:
+```bash
+mvn clean install
+```
+Run the application:
+```bash
+cd ui
+mvn javafx:run
+
+# OR from root:
+mvn -pl ui javafx:run
+```
+Run tests:
+```bash
+mvn test
+```
+Generate reports for test coverage, Checkstyle, and SpotBugs:
+```bash
+mvn verify
+```
 
 ## Repository Structure
 
@@ -49,6 +71,55 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 
 This repository contains several templates, but **the actual coding project is located in the folder:** `modules-template/`
 
+## Architecture
+
+The PayBack application implements a clean, modular architecture following **MVC (Model-View-Controller)** principle. The system is structured as a Maven multi-module project with clear separation between presentation and business logic layers.
+
+### System Architecture Diagram
+
+![Architecture Diagram](docs/release2/arcitechture-diagram.png)
+
+*The diagram above shows the complete class structure and relationships within the PayBack application, illustrating the clean separation between UI and Core modules.*
+
+### Architecture Overview
+
+#### **Layered Architecture Design**
+The application follows a **three-tier architecture**:
+
+1. **Presentation Layer** (UI Module) - JavaFX-based user interface
+2. **Business Logic Layer** (Core Module) - Domain models and business rules  
+3. **Data Access Layer** (Core Module) - JSON-based persistence
+
+#### **Module Structure**
+
+**UI Module (`modules-ui`)**
+- **Purpose**: Handles all user interactions and visual presentation
+- **Framework**: JavaFX with FXML for declarative UI design
+- **Pattern**: MVC with specialized controllers for each screen
+- **Dependencies**: Depends on Core module for business logic
+
+**Core Module (`modules-core`)**
+- **Purpose**: Contains all business logic, domain models, and data persistence
+- **Design**: Pure Java with no UI framework dependencies
+
+
+### Key Architecture Patterns
+
+#### **1. Model-View-Controller (MVC)**
+- **Model**: Core domain entities (Pool, User, Expense, Transaction)
+- **View**: FXML file defining the user interface layout
+- **Controller**: JavaFX controllers handling user interactions and coordinating between view and model
+
+#### **2. Dependency Inversion**
+- UI module depends on Core module abstractions
+- Core module has no knowledge of UI implementation
+- Enables easy testing and potential UI framework changes
+
+#### **3. Single Responsibility Principle**
+- Each controller handles one specific screen/workflow
+- Domain entities encapsulate their own business rules
+- FileHandler is solely responsible for persistence operations
+
 
 ## Requirements and Dependencies
 
@@ -71,27 +142,3 @@ The project uses Maven multi-module structure with:
 - `org.openjfx:javafx-maven-plugin:0.0.8`  
 - `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  
 - `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
-
-
-## Build and Run the Application
-
-Install dependencies and build the project:
-```bash
-mvn clean install
-```
-Run the application:
-```bash
-cd ui
-mvn javafx:run
-
-# OR from root:
-mvn -pl ui javafx:run
-```
-Run tests:
-```bash
-mvn test
-```
-Generate reports for test coverage, Checkstyle, and SpotBugs:
-```bash
-mvn verify
-```
