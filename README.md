@@ -73,35 +73,41 @@ mvn verify
 
 ## Architecture
 
-The PayBack application implements a clean, modular architecture following **MVC (Model-View-Controller)** principle. The system is structured as a Maven multi-module project with clear separation between presentation and business logic layers.
+The PayBack application implements a clean, modular architecture following **MVC (Model-View-Controller)** principles and three-tier layered architecture. The system is structured as a Maven multi-module project with clear separation of concerns across presentation, business logic, and data persistence layers.
 
 ### System Architecture Diagram
 
 ![Architecture Diagram](docs/release2/arcitechture-diagram.png)
 
-*The diagram above shows the complete class structure and relationships within the PayBack application, illustrating the clean separation between UI and Core modules.*
+*The diagram above shows the complete class structure and relationships within the PayBack application, illustrating the clean separation between UI, Core, and Persistence modules.*
 
-### Architecture Overview
+## Architecture Overview
 
-#### **Layered Architecture Design**
-The application follows a **three-tier architecture**:
+### **Three-Tier Layered Architecture**
 
-1. **Presentation Layer** (UI Module) - JavaFX-based user interface
-2. **Business Logic Layer** (Core Module) - Domain models and business rules  
-3. **Data Access Layer** (Core Module) - JSON-based persistence
+The application follows a strict **three-tier architecture** with clear module boundaries:
 
-#### **Module Structure**
+#### **1. Presentation Layer (UI Module)**
+- **Purpose**: Manages user interface and user interactions
+- **Technology**: JavaFX with FXML for declarative UI design
+- **Components**:
+  - **App**: Application entry point that initializes the JavaFX environment
+  - **NavigationService**: Singleton service managing view transitions and controller lifecycle
+  - **Controllers**: Specialized controllers for each screen following MVC pattern
+    - `MainViewController`: Main menu navigation
+    - `NewPoolController`: Pool creation workflow
+    - `ActivePoolsController`: Active pools display and management
+    - `PoolDetailsController`: Individual pool management and expense tracking
+    - `AppInfoController`: Application information display
 
-**UI Module (`modules-ui`)**
-- **Purpose**: Handles all user interactions and visual presentation
-- **Framework**: JavaFX with FXML for declarative UI design
-- **Pattern**: MVC with specialized controllers for each screen
-- **Dependencies**: Depends on Core module for business logic
+#### **2. Business Logic Layer (Core Module)**
+- **Purpose**: Contains all domain models, business rules, and core functionality
+- **Design**: Pure Java with no external framework dependencies
 
-**Core Module (`modules-core`)**
-- **Purpose**: Contains all business logic, domain models, and data persistence
-- **Design**: Pure Java with no UI framework dependencies
 
+#### **3. Data Access Layer (Persistence Module)**
+- **Purpose**: Handles data persistence and storage operations
+- **Technology**: JSON-based file storage using Jackson ObjectMapper
 
 ### Key Architecture Patterns
 
@@ -119,6 +125,27 @@ The application follows a **three-tier architecture**:
 - Each controller handles one specific screen/workflow
 - Domain entities encapsulate their own business rules
 - FileHandler is solely responsible for persistence operations
+
+## Benefits of This Architecture
+
+### **1. Separation of Concerns**
+- Clear boundaries between presentation, business logic, and data access
+- Each module has a single, well-defined responsibility
+
+### **2. Testability**
+- Core module can be tested independently without UI framework
+- Controllers can be tested with mock NavigationService
+- FileHandler operations can be tested with temporary files
+
+### **3. Maintainability**
+- Changes to UI don't affect business logic
+- Business rules are centralized in domain models
+- Data storage format changes isolated to persistence layer
+
+### **4. Scalability**
+- New screens can be added by creating new controllers
+- Business logic extensions contained within domain models
+- Alternative persistence implementations easily substitutable
 
 
 ## Requirements and Dependencies
