@@ -177,7 +177,7 @@ public class MainViewControllerTest extends ApplicationTest {
         Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         Button appInfoButton = lookup("App Info").queryAs(Button.class);
         Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
+      
         // These buttons should be ready for interaction
         assertTrue(!newPoolButton.isDisabled(), "New Pool button should be enabled");
         assertTrue(!activePoolButton.isDisabled(), "Active Pool button should be enabled");

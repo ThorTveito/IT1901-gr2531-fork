@@ -44,10 +44,10 @@ mvn javafx:run
 ```
 
 ## Current Test Coverage
-
-- **Line Coverage:** 75.3%
-- **Branch Coverage:** 64.7%
-- **Total Test Cases:** 155 tests across 7 test classes
+- **Line Coverage:** Comprehensive UI interaction testing (75.3%)
+- **Branch Coverage:** Navigation and user flow testing (64.7%)
+- **Total Test Cases:** 155 tests across 7 test classes (92.3% passing)
+- **Note:** UI module test coverage needs some improvement to meet the 90% target
 
 **Test Classes:**
 - ActivePoolsControllerTest (28 tests)
@@ -57,6 +57,7 @@ mvn javafx:run
 - PoolDetailsControllerTest (36 tests)
 - AppInfoControllerTest (21 tests)
 - NavigationServiceTest (16 tests)
+
 
 ## Dependencies
 

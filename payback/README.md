@@ -6,7 +6,7 @@ The purpose of this app is to split expenses among a group. When using Payback, 
 ## Architecture and Design
 
 - [System Architecture](../docs/release2/arcitechture-diagram.png) - Complete class structure and relationships
-- [Persistence Strategy](../docs/release2/persistance.md) - JSON-based data storage approach
+- [Persistence Strategy](../docs/release2/persistence.md) - JSON-based data storage approach
 - [Code Quality Standards](../docs/release2/code-quality.md) - Testing and quality assurance practices
 
 ## Documentation Links
