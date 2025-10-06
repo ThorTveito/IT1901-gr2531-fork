@@ -1,5 +1,5 @@
 module payback.persistence {
-    requires payback.core;
+    requires transitive payback.core;
     requires com.fasterxml.jackson.databind;
     
     exports persistence;

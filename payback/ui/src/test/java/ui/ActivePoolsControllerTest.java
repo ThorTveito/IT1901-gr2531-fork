@@ -351,7 +351,6 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     @Test
     void testPoolContainerClearing() {
         VBox poolsContainer = lookup("#poolsContainer").query();
-        int initialChildCount = poolsContainer.getChildren().size();
         
         // Load pools multiple times to test clearing
         Platform.runLater(() -> {
