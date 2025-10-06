@@ -275,6 +275,36 @@ public class NewPoolControllerTest extends ApplicationTest {
             assertTrue(true, "Pool creation may have failed, so fields not cleared is acceptable");
         }
     }
+
+    @Test
+    void testCreatePoolShowsSuccessMessageAndStaysOnPage() {
+        TextField poolNameField = lookup("#poolNameField").queryAs(TextField.class);
+        TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
+        Button addParticipantButton = lookup("#addParticipantButton").queryAs(Button.class);
+        Button createPoolButton = lookup("#createPoolButton").queryAs(Button.class);
+
+        // Fill in valid data
+        clickOn(poolNameField);
+        write("Team Trip");
+        clickOn(participantNameField);
+        write("Alice");
+        clickOn(addParticipantButton);
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Create the pool
+        clickOn(createPoolButton);
+        WaitForAsyncUtils.waitForFxEvents();
+
+        // Success label should be visible with correct text
+        Label successLabel = lookup("#successLabel").queryAs(Label.class);
+        assertNotNull(successLabel, "Success label should exist");
+        assertTrue(successLabel.isVisible(), "Success label should be visible after creation");
+        assertEquals("Created new pool!", successLabel.getText(), "Success label text should match");
+
+        // We should still be on the same page (controls remain present/visible)
+        assertNotNull(lookup("#createPoolButton").query(), "Create Pool button should still exist");
+        assertTrue(createPoolButton.isVisible(), "Should remain on the New Pool view");
+    }
     
     @Test
     void testCreatePoolWithEmptyName() {

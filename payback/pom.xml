@@ -115,28 +115,12 @@
                 </plugin>
             </plugins>
         </pluginManagement>
-        <plugins>
-            <!-- JaCoCo aggregator at parent: produces cross-module coverage at verify -->
-            <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.13</version>
-                <executions>
-                    <execution>
-                        <id>report-aggregate</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>report-aggregate</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
     </build>
 
     <modules>
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>coverage</module>
     </modules>
 </project>
