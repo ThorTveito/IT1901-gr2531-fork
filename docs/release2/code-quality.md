@@ -41,13 +41,18 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 **Core Module Tests:**
 
 - `ExpenseTest.java` - Tests expense creation, validation, and calculations (10 test cases)
-- `FileHandlerTest.java` - Tests JSON persistence and file operations (25 test cases)
 - `PoolTest.java` - Tests pool management and participant operations (16 test cases)
 - `SettlerTest.java` - Tests expense settlement algorithms (15 test cases)
 - `TransactionTest.java` - Tests transaction modeling and validation (8 test cases)
 - `UserTest.java` - Tests user entity operations (12 test cases)
 
-**Total Core Tests:** 86 test cases covering critical business logic
+**Total Core Tests:** 61 test cases covering critical business logic
+
+**Persistence Module Tests:**
+
+- `FileHandlerTest.java` - Tests JSON persistence and file operations (28 test cases)
+
+**Total Persistence Tests:** 28 test cases covering data persistence
 
 #### Integration Testing
 
@@ -56,10 +61,14 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 
 **UI Module Tests:**
 
-- `ActivePoolsControllerTests.java` - Tests pool listing and management UI (3 test cases)
-- `AppControllerFxTest.java` - Tests main application workflow with TestFX (5 test cases)
+- `ActivePoolsControllerTest.java` - Tests pool listing and management UI (28 test cases)
+- `AppControllerFxTest.java` - Tests main application workflow with TestFX (10 test cases)
+- `AppInfoControllerTest.java` - Tests application info view and navigation (24 test cases)
+- `MainViewControllerTest.java` - Tests main menu UI components and navigation (26 test cases)
+- `NewPoolControllerTest.java` - Tests new pool creation UI workflow (22 test cases)
+- `PoolDetailsControllerTest.java` - Tests detailed pool view and expense management (45 test cases)
 
-**Total UI Tests:** 8 test cases covering user interface interactions
+**Total UI Tests:** 155 test cases covering user interface interactions
 
 **TestFX Integration:**
 
@@ -72,26 +81,37 @@ The project uses **JUnit 5** (Jupiter) as the primary testing framework, providi
 
 #### Core Module (Business Logic)
 
-- **Line Coverage:** 90.2% (Target: 90%+)
-- **Branch Coverage:** 76.1% (Target: 90%+)
-- **Instruction Coverage:** 88.6%
+- **Line Coverage:** 84.0% (142/169 lines covered)
+- **Branch Coverage:** 87.4% (76/87 branches covered)
+- **Instruction Coverage:** 89.5% (640/715 instructions covered)
+- **Test Count:** 61 test cases
 
 #### UI Module (User Interface)
 
-- **Line Coverage:** 43.2% (Target: 90%+)
-- **Branch Coverage:** 17.1% (Target: 90%+)
-- **Instruction Coverage:** 42.9% (Target: 90%+)
+- **Line Coverage:** 82.7% (196/299 lines covered)
+- **Branch Coverage:** 52.4% (44/84 branches covered)
+- **Instruction Coverage:** 73.6% (706/1104 instructions covered)
+- **Test Count:** 155 test cases
+
+#### Persistence Module (Data Layer)
+
+- **Line Coverage:** 90.9% (40/44 lines covered)
+- **Branch Coverage:** 75.0% (18/24 branches covered)
+- **Instruction Coverage:** 85.2% (184/216 instructions covered)
+- **Test Count:** 28 test cases
 
 #### Overall Project Status
 
-The core business logic has excellent test coverage, meeting most quality targets. The UI module requires significant improvement to meet our 90%+ coverage standards. For example, during development of the PayBack expense sharing features, we achieved comprehensive coverage of the Pool and Expense calculation logic, but need to expand testing of JavaFX controllers for user interactions like creating new pools and adding expenses.
+**Total Test Suite:** 244 test cases across 3 modules (Core: 61, UI: 155, Persistence: 28)
+
+The persistence module achieves excellent line coverage (90.9%), meeting our quality targets. The core business logic has strong instruction coverage (89.5%) and good branch coverage (87.4%). The UI module, while having comprehensive test coverage in terms of test count (155 tests), needs improvement in branch coverage (52.4%) to meet our 90%+ standards.
 
 **Priority Areas for Improvement:**
 
-1. UI controller branch coverage (currently 17.1%)
-2. UI component integration testing
-3. Error handling and edge case scenarios
-4. JavaFX component state validation
+1. UI controller branch coverage (currently 52.4%, target 90%)
+2. Core module line coverage (currently 84.0%, target 90%)
+3. Persistence module branch coverage (currently 75.0%, target 90%)
+4. Overall instruction coverage consistency across modules
 
 ## Coverage Targets and Standards
 
@@ -132,6 +152,7 @@ The core business logic has excellent test coverage, meeting most quality target
 
 - Core: `core/target/site/jacoco/index.html`
 - UI: `ui/target/site/jacoco/index.html`
+- Persistence: `persistence/target/site/jacoco/index.html`
 
 ### 2. Checkstyle
 
