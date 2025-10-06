@@ -12,6 +12,9 @@
         "jebbs.plantuml",
         "ms-vscode.live-server",
         "vsls-contrib.codetour",
-        "ritwickdey.liveserver"
+        "ritwickdey.liveserver",
+        "vscjava.vscode-checkstyle",
+        "spotbugs.spotbugs",
+        "sonarsource.sonarlint-vscode"
     ]
 }
