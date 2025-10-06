@@ -70,7 +70,10 @@ public class NavigationService {
           
             setupControllerWithData(viewName, controller, data);
             
-            scene.setRoot(view);
+            // Only set root if scene is available (not during testing without initialization)
+            if (scene != null) {
+                scene.setRoot(view);
+            }
             
         } catch (IOException e) {
             System.err.println("Error navigating to view: " + viewName);

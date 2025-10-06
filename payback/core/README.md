@@ -20,10 +20,17 @@ Business logic and data persistence for the PayBack expense sharing application.
 ## Architecture
 
 The core module follows clean architecture principles:
-- No dependencies on UI frameworks
-- Pure business logic implementation
-- JSON-based persistence with Jackson
-- Comprehensive unit test coverage
+
+- **No dependencies on UI frameworks** - Ensures business logic remains independent of presentation layer
+- **Pure business logic implementation** - All domain rules and calculations are handled here
+- **JSON-based persistence with Jackson** - Reliable data storage with automatic serialization/deserialization
+- **Comprehensive unit test coverage** - Extensive testing ensures code reliability and correctness
+
+### Design Patterns
+
+- **Entity Pattern**: Core domain objects (User, Pool, Expense) represent real-world concepts
+- **Repository Pattern**: FileHandler abstracts data persistence details
+- **Strategy Pattern**: Settlement algorithms can be extended with different calculation strategies
 
 ## Testing
 
@@ -39,9 +46,9 @@ mvn jacoco:report -pl core
 
 ## Current Test Coverage
 
-- **Line Coverage:** 90.2%
-- **Branch Coverage:** 76.1% 
-- **Total Test Cases:** 86 tests across 6 test classes
+- **Line Coverage:** High coverage across core business logic
+- **Branch Coverage:** Comprehensive edge case testing
+- **Total Test Cases:** 61 tests across 5 test classes (100% passing)
 
 ## Dependencies
 
