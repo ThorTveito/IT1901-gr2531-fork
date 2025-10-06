@@ -31,6 +31,7 @@ public class NewPoolController {
     @FXML private Button addParticipantButton;
     @FXML private Button createPoolButton;
     @FXML private Button backButton;
+    @FXML private Label successLabel;
     
     // Navigation service
     private NavigationService navigationService;
@@ -41,6 +42,20 @@ public class NewPoolController {
     public void setNavigationService(NavigationService navigationService) {
         this.navigationService = navigationService;
     }
+
+    /**
+     * JavaFX initialize hook.
+     * Ensures success label is hidden and not managed by default.
+     */
+    @FXML
+    private void initialize() {
+        if (successLabel != null) {
+            successLabel.setText("");
+            successLabel.setVisible(false);
+            successLabel.setManaged(false);
+        }
+    }
+
     
     /**
      * Handles adding a new participant to the pool.
@@ -98,7 +113,13 @@ public class NewPoolController {
         }
 
         cleanForm();
-        navigationService.navigateTo(NavigationService.MAIN_VIEW);
+        // Show success feedback and stay on this view
+        if (successLabel != null) {
+            successLabel.setText("Created new pool!");
+            successLabel.setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold;");
+            successLabel.setVisible(true);
+            successLabel.setManaged(true);
+        }
     }
     
     /**
