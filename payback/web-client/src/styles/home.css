@@ -2,3 +2,10 @@
     width: 350px;
     margin: 3rem 0 3rem 0
 }
+
+.card-wrapper {
+    margin-top: 4rem;
+    display: flex;
+    gap: 30px;
+    justify-content: space-evenly;
+}
