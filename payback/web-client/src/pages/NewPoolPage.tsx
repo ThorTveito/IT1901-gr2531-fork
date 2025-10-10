@@ -3,7 +3,6 @@ import "../styles/newpool.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ListFormat } from "typescript";
-import BackButton from "../components/BackButton";
 
 export default function NewPoolPage() {
   const [poolName, setPoolName] = useState<string>("");
@@ -33,9 +32,6 @@ export default function NewPoolPage() {
   return (
     <>
       <div className="newpool-container">
-        <div className="button-container">
-          <BackButton />
-        </div>
         <form onSubmit={handleFormSubmit}>
           <label>
             Pool Name:
