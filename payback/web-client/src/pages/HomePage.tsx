@@ -11,14 +11,17 @@ export default function HomePage() {
         <MainCard
           title="New Pool"
           subTitle="Create new pool with participants"
+          route="/new-pool"
         />
         <MainCard
           title="Active pools"
           subTitle="List over all current active pools"
+          route="/active-pools"
         />
         <MainCard
           title="Pool History"
           subTitle="Closed pools with transaction overview"
+          route="pool-history"
         />
       </div>
     </div>
