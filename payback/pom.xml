@@ -121,5 +121,6 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>coverage</module>
     </modules>
 </project>

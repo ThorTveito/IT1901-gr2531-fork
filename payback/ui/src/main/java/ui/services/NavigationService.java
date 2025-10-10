@@ -48,8 +48,13 @@ public class NavigationService {
      */
     public void initialize(Stage primaryStage) {
         this.primaryStage = primaryStage;
-        this.scene = new Scene(new javafx.scene.layout.VBox(), 700, 700);
-        primaryStage.setScene(scene);
+        // Use existing scene if available, otherwise create new one
+        if (primaryStage.getScene() != null) {
+            this.scene = primaryStage.getScene();
+        } else {
+            this.scene = new Scene(new javafx.scene.layout.VBox(), 700, 700);
+            primaryStage.setScene(scene);
+        }
         primaryStage.setTitle("Payback");
     }
     
@@ -85,9 +90,9 @@ public class NavigationService {
      * Gets or loads a view.
      */
     private Parent getView(String viewName) throws IOException {
-        if (!loadedViews.containsKey(viewName)) {
-            loadView(viewName);
-        }
+        // Always reload views to avoid "already set as root of another scene" error
+        // This ensures each navigation gets a fresh copy of the view
+        loadView(viewName);
         return loadedViews.get(viewName);
     }
     

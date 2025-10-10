@@ -39,5 +39,9 @@
                  onAction="#handleBackButton"
                  styleClass="action-button" />
       </HBox>
+      <!-- Success feedback under the Create button area -->
+      <Label fx:id="successLabel" text="" layoutX="20" layoutY="380"
+        visible="false" managed="false"
+        style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;" />
    </children>
 </AnchorPane>
