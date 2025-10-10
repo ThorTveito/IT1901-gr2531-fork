@@ -1,0 +1,144 @@
+
+.box {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 24px 32px;
+  margin: 16px;
+  width: auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.2s;
+  cursor: default; 
+}
+
+.box:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+}
+
+/* Header styling */
+
+.box-header {
+  width: 100%;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.box-header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+/* Section styling */
+.box-participants,
+.box-expenses,
+.box-transactions {
+  margin: 12px 0;
+}
+
+/* Expandable header styling */
+.expandable-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  user-select: none;
+  transition: color 0.2s ease;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #222;
+}
+
+.expandable-header:hover {
+  color: #007bff;
+}
+
+.expandable-header:hover .toggle-icon {
+  color: #007bff;
+}
+
+.toggle-icon {
+    color: #666;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+  margin-right: 8px;
+  display: inline-block;
+  width: 12px;
+}
+
+/* Content styling */
+.expandable-content {
+  margin-top: 8px;
+  padding-left: 16px;
+  animation: slideDown 0.2s ease-out;
+}
+
+.expandable-content ul {
+  padding: 0;
+  padding-left: 16px;
+  margin: 0;
+}
+
+.expandable-content li {
+    text-align: left;
+  padding: 4px 0;
+  margin-left: 16px;
+  color: #666;
+}
+
+.expandable-content li::marker {
+  padding-left: 16px;
+}
+
+/* Expense and transaction items */
+.expense-item{
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #666;
+}
+
+.expense-item:last-child{
+  border-bottom: none;
+}
+
+/* Total section */
+.box-total {
+  width: 60vw;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid #f0f0f0;
+  text-align: left;
+}
+
+.box-total h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+  text-align: left;
+}
+
+.box-total p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #007bff;
+  margin: 0;
+  text-align: left;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
