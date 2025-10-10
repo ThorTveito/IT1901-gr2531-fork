@@ -1,5 +1,5 @@
 import "../styles/home.css"
-import paybackLogo from "../assets/logo.jpg"
+import paybackLogo from "../assets/logo.png"
 
 export default function HomePage(){
     return(
