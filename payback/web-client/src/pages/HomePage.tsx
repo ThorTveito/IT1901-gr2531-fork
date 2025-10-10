@@ -8,9 +8,18 @@ export default function HomePage() {
       <img src={paybackLogo} alt="Payback Logo" />
       <h1>Hi, Welcome back</h1>
       <div className="card-wrapper">
-        <MainCard title="New Pool" subTitle="Create new pool with participants"/>
-        <MainCard title="Active pools" subTitle="List over all current active pools"/>
-        <MainCard title="Pool History" subTitle="Closed pools with transaction overview"/>
+        <MainCard
+          title="New Pool"
+          subTitle="Create new pool with participants"
+        />
+        <MainCard
+          title="Active pools"
+          subTitle="List over all current active pools"
+        />
+        <MainCard
+          title="Pool History"
+          subTitle="Closed pools with transaction overview"
+        />
       </div>
     </div>
   );
