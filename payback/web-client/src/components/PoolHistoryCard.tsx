@@ -87,7 +87,7 @@ export default function PoolHistoryCard({ pool }: PoolHistoryCardProps) {
                     <div className="expandable-content">
                         {pool.expenses.map(expense => (
                             <div key={expense.id} className="expense-item">
-                                <span>{expense.name}: ${expense.amount.toFixed(2)} paid by {expense.paidBy.name}</span>
+                                <span>${expense.amount.toFixed(2)} ({expense.name} paid by {expense.paidBy.name})</span>
                             </div>
                         ))}
                     </div>
