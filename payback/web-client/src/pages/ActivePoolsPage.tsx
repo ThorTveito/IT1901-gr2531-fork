@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import PoolHistoryCard from "../components/PoolHistoryCard";
 import "../styles/poolhistory.css";
 import poolData from "../data/Active_pools.json";
 import ActivePoolCard from "../components/ActivePoolCard";
 
-export default function PoolHistoryPage() {
+export default function ActivePoolsPage() {
   const navigate = useNavigate();
 
   const activePools = poolData.filter((pool) => pool.isActive);
