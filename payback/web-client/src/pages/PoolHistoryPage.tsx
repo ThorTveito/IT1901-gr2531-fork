@@ -1,23 +1,43 @@
-import { useNavigate } from "react-router-dom";
 import PoolHistoryCard from "../components/PoolHistoryCard";
 import "../styles/poolhistory.css";
-import poolData from "../data/Active_pools.json";
+import { usePoolData } from "../hooks/usePoolData";
 
 export default function PoolHistoryPage() {
-  const navigate = useNavigate();
+  const { inactivePools, isLoading, error, refetch } = usePoolData();
 
-  const inactivePools = poolData.filter((pool) => !pool.isActive);
+  if (isLoading) {
+    return (
+      <div className="page-container">
+        <div className="loading">Loading pool history...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="page-container">
+        <div className="error">
+          <p> Error: {error}</p>
+          <button onClick={refetch}>Try Again</button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="page-container">
       <div>
-        <button onClick={() => navigate(-1)}> Back</button>
-        <p>Pool History Page</p>
+        <p>Pool History Page ({inactivePools.length} pools)</p>
+        <button onClick={refetch}>Refresh</button>
       </div>
       <div>
-        {inactivePools.map((pool) => (
-          <PoolHistoryCard key={pool.id} pool={pool} />
-        ))}
+        {inactivePools.length === 0 ? (
+          <p>No completed pools Found</p>
+        ) : (
+          inactivePools.map((pool) => (
+            <PoolHistoryCard key={pool.id} pool={pool} />
+          ))
+        )}
       </div>
     </div>
   );
