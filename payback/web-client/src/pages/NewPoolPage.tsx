@@ -1,8 +1,9 @@
 import "../styles/newpool.css";
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ListFormat } from "typescript";
+import { poolService } from "../services/poolService";
+
+const createPool = poolService.createPool;
 
 export default function NewPoolPage() {
   const [poolName, setPoolName] = useState<string>("");
@@ -10,15 +11,19 @@ export default function NewPoolPage() {
   const [participantInput, setParticipantInput] = useState<string>("");
   const [feedback, setFeedback] = useState<string>("");
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    // TODO: When we have the REST API, we send this information in to the backend here.
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("poolname", poolName);
-    console.log("participants", participants);
+    
+    try {
+      await createPool(poolName, participants);
+      setFeedback("Pool created successfully!");
+    } catch (error: any) {
+      setFeedback(`Failed to create pool: ${error.message}`);
+    }
+
     setPoolName("");
     setParticipants([]);
     setParticipantInput("");
-    setFeedback("Pool created successfully!");
     setTimeout(() => setFeedback(""), 2500);
   };
 
