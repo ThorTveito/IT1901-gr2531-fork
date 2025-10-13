@@ -1,61 +1,57 @@
 interface User {
-    name: string;
-    id: string;
+  name: string;
+  id: string;
 }
 
 interface Expense {
-    id: string;
-    name: string;
-    amount: number;
-    paidBy: User;
-    participants: User[];
+  id: string;
+  name: string;
+  amount: number;
+  paidBy: User;
+  participants: User[];
 }
 
 interface Transaction {
-    sender: User;
-    receiver: User;
-    amount: number;
+  sender: User;
+  receiver: User;
+  amount: number;
 }
 
 interface Pool {
-    id: string;
-    name: string;
-    users: User[];
-    expenses: Expense[];
-    transactions: Transaction[];
-    isActive: boolean;
+  id: string;
+  name: string;
+  users: User[];
+  expenses: Expense[];
+  transactions: Transaction[];
+  isActive: boolean;
 }
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL = "http://localhost:8080/api";
 
 export const poolService = {
-    async getAllPools(): Promise<Pool[]> {
-        try {
-            const response = await fetch(`${API_BASE_URL}/pools`);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-            }
-            return await response.json();
-        } catch (error) {
-            console.error('Failed to fetch pools:', error);
-            throw error;
-        }
-    },
-
-    async getPoolById(id: string): Promise<Pool | null> {
-        try {
-            const pools = await this.getAllPools();
-            return pools.find(pool => pool.id === id) || null;
-        } catch (error) {
-            console.error('Failed to fetch pool by ID:', error);
-            throw error;
-        }
+  async getAllPools(): Promise<Pool[]> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/pools`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error("Failed to fetch pools:", error);
+      throw error;
     }
-};
+  },
 
-export type { Pool, User, Expense, Transaction };
+  async getPoolById(id: string): Promise<Pool | null> {
+    try {
+      const pools = await this.getAllPools();
+      return pools.find((pool) => pool.id === id) || null;
+    } catch (error) {
+      console.error("Failed to fetch pool by ID:", error);
+      throw error;
+    }
+  },
 
-export const poolService = {
   async createPool(name: string, participants: string[]) {
     const res = await fetch(`${API_BASE_URL}/pools`, {
       method: "POST",
@@ -70,3 +66,5 @@ export const poolService = {
     return res.json();
   },
 };
+
+export type { Pool, User, Expense, Transaction };
