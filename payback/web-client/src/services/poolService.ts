@@ -26,12 +26,15 @@ interface Pool {
   isActive: boolean;
 }
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = window.location.hostname.includes('che.stud.ntnu.no') ? `${process.env.REACT_APP_API_BASE_URL}/api` : "http://localhost:8080/api"
 
 export const poolService = {
   async getAllPools(): Promise<Pool[]> {
     try {
-      const response = await fetch(`${API_BASE_URL}/pools`);
+      const response = await fetch(`${API_BASE_URL}/pools`, {
+        mode: 'cors',          
+        credentials: 'omit'     
+      });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
