@@ -80,6 +80,11 @@
          
       </VBox>
       
-      <Button fx:id="closePoolButton" layoutX="285.0" layoutY="620.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="130.0" styleClass="back-button" text="Close Pool (Coming Soon)" />
+      <Button fx:id="closePoolButton" layoutX="285.0" layoutY="620.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="130.0" styleClass="back-button" text="Close Pool" onAction="#handleClosePoolButton" />
+      <ScrollPane fx:id="settlementScrollPane" layoutX="440.0" layoutY="620.0" prefHeight="60.0" prefWidth="240.0" style="-fx-background-color: transparent;">
+         <VBox fx:id="settlementDisplay" spacing="5.0" style="-fx-padding: 5;">
+            <!-- Settlement transactions will be shown here -->
+         </VBox>
+      </ScrollPane>
    </children>
 </AnchorPane>
