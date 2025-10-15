@@ -1,3 +1,4 @@
+
 schemaVersion: 2.1.0
 metadata:
   name: payback-app
@@ -15,7 +16,7 @@ components:
           value: "vncpassword"
       endpoints:
         - exposure: public
-          name: desktop-ui-6080
+          name: 6080-desktop-ui
           protocol: https
           targetPort: 6080
           attributes:
@@ -25,6 +26,15 @@ components:
           name: 8080-tcp
           protocol: http
           targetPort: 8080
+      mountSources: true
+      command:
+        - /bin/bash
+        - "-c"
+        - |
+          apt-get update -y
+          apt-get install -y nodejs npm
+          ln -sf /usr/bin/nodejs /usr/bin/node
+          exec tail -f /dev/null
 
 events:
   postStart:
@@ -37,36 +47,9 @@ commands:
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        #!/bin/bash
-        echo "Setting up VNC server for PayBack JavaFX testing..."
-        
-        # Install VNC server if not present
-        if ! command -v vncserver &> /dev/null; then
-          echo "Installing VNC server..."
-          sudo apt-get update -y
-          sudo apt-get install -y tigervnc-standalone-server tigervnc-common fluxbox xterm
-        fi
-        
-        # Kill any existing VNC sessions
-        vncserver -kill :0 2>/dev/null || true
-        
-        # Create VNC password file (no password for simplicity)
-        mkdir -p ~/.vnc
-        
-        # Start VNC server
-        echo "Starting VNC server on display :0..."
-        vncserver :0 -geometry 1024x768 -depth 24 -SecurityTypes None
-        
-        # Wait a moment for VNC to start
-        sleep 2
-        
-        # Start window manager
         export DISPLAY=:0
         fluxbox &
-        
-        echo "VNC server ready!"
-        echo "Access desktop via the '6080-desktop-ui' endpoint in Eclipse Che"
-        echo "Run JavaFX tests with: 'mvn test' (DISPLAY will be set automatically)"
+        echo "VNC ready!"
 
   - id: test-javafx
     exec:
@@ -76,4 +59,3 @@ commands:
       commandLine: |
         export DISPLAY=:0
         cd payback && mvn test
-
