@@ -26,29 +26,36 @@ components:
           protocol: http
           targetPort: 8080
       mountSources: true
+      command:
+        - /bin/bash
+        - "-c"
+        - exec tail -f /dev/null
+events:
+  postStart:
+    - install-node
+    - start-vnc
 commands:
-  - id: install-and-start
+  - id: install-node
     exec:
-      label: "Install dependencies and start VNC"
+      label: "Install Node.js and npm"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        #!/bin/bash
-        set -e
-        echo "Installing Node.js and npm..."
-        apt-get update -y
-        apt-get install -y nodejs npm
-        ln -sf /usr/bin/nodejs /usr/bin/node
+        sudo apt-get update -y
+        sudo apt-get install -y nodejs npm
+        sudo ln -sf /usr/bin/nodejs /usr/bin/node
         echo "Node version: $(node --version)"
         echo "npm version: $(npm --version)"
-        
-        echo "Starting VNC..."
+        echo "Node and npm installed!"
+  - id: start-vnc
+    exec:
+      label: "Start VNC Server"
+      component: payback-app
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
         export DISPLAY=:0
         fluxbox &
-        
-        echo "Setup complete!"
-      
-        tail -f /dev/null
+        echo "VNC ready!"
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
