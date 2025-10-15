@@ -16,7 +16,7 @@ components:
           value: "vncpassword"
       endpoints:
         - exposure: public
-          name: 6080-desktop-ui
+          name: desktop-ui-6080
           protocol: https
           targetPort: 6080
           attributes:
