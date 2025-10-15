@@ -1,4 +1,3 @@
-
 schemaVersion: 2.1.0
 metadata:
   name: payback-app
@@ -30,14 +29,16 @@ components:
       command:
         - /bin/bash
         - "-c"
-        - |
-          apt-get update -y
-          apt-get install -y nodejs npm
-          ln -sf /usr/bin/nodejs /usr/bin/node
-          exec tail -f /dev/null
+        - exec tail -f /dev/null
 
 events:
   postStart:
+    - exec:
+        commandLine: |
+          apt-get update -y
+          apt-get install -y nodejs npm
+          ln -sf /usr/bin/nodejs /usr/bin/node
+          echo "Node and npm installed!"
     - start-vnc
 
 commands:
