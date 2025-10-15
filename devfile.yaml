@@ -29,19 +29,25 @@ components:
       command:
         - /bin/bash
         - "-c"
-        - exec tail -f /dev/null
+        - exec tail -f /dev/null  # keep container alive
 
 events:
   postStart:
-    - exec:
-        commandLine: |
-          apt-get update -y
-          apt-get install -y nodejs npm
-          ln -sf /usr/bin/nodejs /usr/bin/node
-          echo "Node and npm installed!"
-    - start-vnc
+    - install-node   # <-- reference command ID
+    - start-vnc      # <-- reference command ID
 
 commands:
+  - id: install-node
+    exec:
+      label: "Install Node.js and npm"
+      component: payback-app
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        apt-get update -y
+        apt-get install -y nodejs npm
+        ln -sf /usr/bin/nodejs /usr/bin/node
+        echo "Node and npm installed!"
+
   - id: start-vnc
     exec:
       label: "Start VNC Server"
