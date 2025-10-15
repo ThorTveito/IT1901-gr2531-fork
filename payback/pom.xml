@@ -123,5 +123,6 @@
         <module>ui</module>
         <module>coverage</module>
         <module>server</module>
+        <module>web-client</module>
     </modules>
 </project>

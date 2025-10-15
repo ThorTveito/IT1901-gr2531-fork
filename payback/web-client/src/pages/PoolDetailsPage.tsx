@@ -1,34 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import poolData from '../data/Active_pools.json';
-
-interface User {
-    name: string;
-    id: string;
-}
-
-interface Expense {
-    id: string;
-    name: string;
-    amount: number;
-    paidBy: User;
-    participants: User[];
-}
-
-interface Transaction {
-    sender: User;
-    receiver: User;
-    amount: number;
-}
-
-interface Pool {
-    id: string;
-    name: string;
-    users: User[];
-    expenses: Expense[];
-    transactions: Transaction[];
-    isActive: boolean;
-}
+import { poolService, Pool, User, Expense, Transaction } from '../services/poolService';
 
 export default function PoolDetailsPage() {
     const { poolId } = useParams<{poolId: string}>();
@@ -41,13 +13,21 @@ export default function PoolDetailsPage() {
     })
 
     useEffect(() => {
-        const foundPool = poolData.find(p => p.id === poolId);
-        setPool(foundPool || null);
-        if (foundPool) {
-            setEditForm({
-                name: foundPool.name,
-                users: [...foundPool.users]
-            })
+        if (poolId) {
+            poolService.getPoolById(poolId)
+                .then(foundPool => {
+                    setPool(foundPool);
+                    if (foundPool) {
+                        setEditForm({
+                            name: foundPool.name,
+                            users: [...foundPool.users]
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching pool:', error);
+                    setPool(null);
+                });
         }
     }, [poolId]);
 
