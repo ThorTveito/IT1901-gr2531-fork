@@ -15,7 +15,7 @@ components:
           value: "vncpassword"
       endpoints:
         - exposure: public
-          name: 6080-desktop-ui
+          name: desktop-ui-6080
           protocol: https
           targetPort: 6080
           attributes:
@@ -29,17 +29,24 @@ components:
       command:
         - /bin/bash
         - "-c"
-        - |
-          apt-get update -y
-          apt-get install -y nodejs npm
-          ln -sf /usr/bin/nodejs /usr/bin/node
-          exec tail -f /dev/null
-
+        - exec tail -f /dev/null
 events:
   postStart:
+    - install-node
     - start-vnc
-
 commands:
+  - id: install-node
+    exec:
+      label: "Install Node.js and npm"
+      component: payback-app
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        sudo apt-get update -y
+        sudo apt-get install -y nodejs npm
+        sudo ln -sf /usr/bin/nodejs /usr/bin/node
+        echo "Node version: $(node --version)"
+        echo "npm version: $(npm --version)"
+        echo "Node and npm installed!"
   - id: start-vnc
     exec:
       label: "Start VNC Server"
@@ -49,7 +56,6 @@ commands:
         export DISPLAY=:0
         fluxbox &
         echo "VNC ready!"
-
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
