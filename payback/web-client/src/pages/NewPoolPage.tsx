@@ -2,6 +2,8 @@ import "../styles/newpool.css";
 
 import { useState } from "react";
 import { poolService } from "../services/poolService";
+import { UserRoundPlus, CirclePlus, UserRoundX } from "lucide-react";
+import paybackLogo from "../assets/logo.png";
 
 const createPool = poolService.createPool;
 
@@ -13,7 +15,7 @@ export default function NewPoolPage() {
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     try {
       await createPool(poolName, participants);
       setFeedback("Pool created successfully!");
@@ -32,6 +34,11 @@ export default function NewPoolPage() {
       setParticipants([...participants, participantInput.trim()]);
       setParticipantInput("");
     }
+  };
+
+  // Remove participant by index
+  const handleRemoveParticipant = (idx: number) => {
+    setParticipants(participants.filter((_, i) => i !== idx));
   };
 
   return (
@@ -59,19 +66,29 @@ export default function NewPoolPage() {
               onClick={handleAddParticipant}
               style={{ marginLeft: "8px" }}
             >
-              Add
+              <span className="button-text">
+                <UserRoundPlus size={20} /> Add
+              </span>
             </button>
           </label>
-          <div style={{ marginTop: "16px" }}>
+          <div className="newpool-participants" style={{ marginTop: "16px" }}>
             <strong>Participants:</strong>
             <ul>
               {participants.map((p, idx) => (
-                <li key={idx}>{p}</li>
+                <li key={idx} onClick={() => handleRemoveParticipant(idx)}>
+                  <span>
+                    {p}
+                    <UserRoundX size={15} />
+                  </span>
+                </li>
               ))}
             </ul>
           </div>
           <button type="submit" style={{ marginTop: "16px" }}>
-            Create Pool
+            <span className="button-text">
+              <CirclePlus size={20} />
+              Create Pool
+            </span>
           </button>
           {feedback && (
             <div
