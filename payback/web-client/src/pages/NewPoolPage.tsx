@@ -36,9 +36,15 @@ export default function NewPoolPage() {
     }
   };
 
-  // Remove participant by index
   const handleRemoveParticipant = (idx: number) => {
     setParticipants(participants.filter((_, i) => i !== idx));
+  };
+
+  const handleParticipantInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleAddParticipant();
+    }
   };
 
   return (
@@ -60,6 +66,7 @@ export default function NewPoolPage() {
               type="text"
               value={participantInput}
               onChange={(e) => setParticipantInput(e.target.value)}
+              onKeyDown={handleParticipantInputKeyDown}
             />
             <button
               type="button"
