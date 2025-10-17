@@ -16,6 +16,10 @@ export default function NewPoolPage() {
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (poolName.trim() == ""){
+      setFeedback("Name of pool cannot be blank")
+      return;
+    }
     try {
       await createPool(poolName, participants);
       setFeedback("Pool created successfully!");
@@ -30,14 +34,24 @@ export default function NewPoolPage() {
   };
 
   const handleAddParticipant = () => {
-    if (participantInput.trim() !== "") {
-      setParticipants([...participants, participantInput.trim()]);
-      setParticipantInput("");
+    if (participantInput.trim() == "") {
+      setFeedback("Name cannot be blank");
+      return;
     }
+
+    if(participants.includes(participantInput.trim())){
+      setFeedback("Name already in the pool");
+      return;
+    }
+    
+    setParticipants([...participants, participantInput.trim()]);
+    setParticipantInput("");
+    setFeedback("Participant added to the pool")
   };
 
   const handleRemoveParticipant = (idx: number) => {
     setParticipants(participants.filter((_, i) => i !== idx));
+    setFeedback("Removed participant")
   };
 
   const handleParticipantInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
