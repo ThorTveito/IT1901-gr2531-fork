@@ -27,7 +27,7 @@ interface Pool {
     users: User[];
     expenses: Expense[];
     transactions: Transaction[];
-    isActive: boolean;
+    active: boolean;
 }
 
 interface ActivePoolCardProps {

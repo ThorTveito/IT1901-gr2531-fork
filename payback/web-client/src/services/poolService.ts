@@ -23,7 +23,7 @@ interface Pool {
   users: User[];
   expenses: Expense[];
   transactions: Transaction[];
-  isActive: boolean;
+  active: boolean;
 }
 
 const API_BASE_URL = window.location.hostname.includes('che.stud.ntnu.no') ? `${process.env.REACT_APP_API_BASE_URL}/api` : "http://localhost:8080/api"
@@ -70,10 +70,10 @@ export const poolService = {
   },
 
   async updatePool(pool: Pool) {
-    const response = await fetch(`${API_BASE_URL}/pools`, {
+    const response = await fetch(`${API_BASE_URL}/pools/${pool.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pool })
+      body: JSON.stringify(pool)
     });
 
     if(!response.ok) {
