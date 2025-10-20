@@ -51,7 +51,6 @@ public class MainViewController {
      */
     @FXML
     private void handlePoolHistoryButton() {
-        // TODO: Implement pool history functionality
-        System.out.println("Pool History functionality not yet implemented");
+        navigationService.navigateTo(NavigationService.POOL_HISTORY_VIEW);
     }
 }
