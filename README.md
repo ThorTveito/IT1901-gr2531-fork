@@ -1,8 +1,8 @@
 # PayBack - Group Expense Sharing Application
 
-<img src="payback/ui/src/main/resources/ui/logo.jpg" alt="PayBack App Screenshot" width="600"/>
+<img src="payback/web-client/src/assets/logo.png" alt="PayBack App Screenshot" width="600"/>
 
-A **JavaFX-based application** for registering and sharing expenses in groups. PayBack simplifies the process of tracking shared expenses and calculating who owes what, making it perfect for trips, shared living situations, or group activities.
+A **React-based web application** for registering and sharing expenses in groups.
 
 The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU, demonstrating modern Java development practices with clean architecture, comprehensive testing, and maintainable code design.
 
@@ -36,16 +36,16 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 - The project uses `devfile.yaml` to automatically configure the environment.
 
 - When running the project in in Eclipse Che, a ```.env``` file needs to be configured in the ```web-client``` folder.
-  - When running the springboot server, eclipse will give you a link in the form ```http://<your-email>-payback-app-<code>-8080-tcp.che.stud.ntnu.no```.
+   - Under "endpoints" find the 8080-tcp link.
   - In the ```.env``` file paste the following: ```REACT_APP_API_BASE_URL=<Your-link>```
-    - **IMPORTANT:** Eclipse will give you a HTTP link, make sure the link you put in is a HTTPs (secure) link.
+    - **IMPORTANT:** Eclipse might give you a HTTP link, make sure the link you put in is a HTTPs (secure) link.
 
 ## Build and Run the Application
 
 
 
-### 1. Running the backend server.
-```
+### 1. Running the backend server
+```bash
 cd payback
 mvn clean install -DskipTests
 cd server
@@ -53,10 +53,15 @@ mvn spring-boot:run
 ```
 
 ### 2. Running the web client
-```
+
+Start the React development server:
+```bash
 cd payback/web-client
+npm install
 npm start
 ```
+
+The application will open at [http://localhost:3000](http://localhost:3000)
 
 ## Repository Structure
 
@@ -70,7 +75,7 @@ npm start
 │   ├── core/                   # Core logic module
 │   │   ├── src/main/java/core/     # Business logic and entities
 │   │   └── src/test/java/          # Unit tests
-│   ├── ui/                     # User interface module  
+│   ├── ui/                     # Old JavaFx App
 │   │   ├── src/main/java/ui/       # JavaFX controllers
 │   │   ├── src/main/resources/     # FXML files and resources
 │   │   └── src/test/java/          # UI tests
@@ -78,12 +83,6 @@ npm start
 │   │   ├── checkstyle/             # Checkstyle configuration
 │   │   └── spotbugs/               # SpotBugs configuration
 │   └── pom.xml                 # Main Maven configuration
-├── javafx-template/            # Single module JavaFX starter template
-│   ├── src/                        # Example JavaFX project structure
-│   └── pom.xml
-├── packages-template/          # Multi-package JavaFX starter template
-│   ├── src/                        # Example JavaFX project structure
-│   └── pom.xml
 ├── .gitignore
 ├── CONTRIBUTING.md           # Collaboration guidelines
 ├── devfile.yaml              # Eclipse Che configuration
@@ -100,7 +99,8 @@ Comprehensive documentation is available throughout the project:
 
 ### Code Documentation
 - **[Core Module README](payback/core/README.md)** - Business logic and domain models
-- **[UI Module README](payback/ui/README.md)** - JavaFX interface and controllers
+- **[Server Module README](payback/server/README.md)** - Spring Boot REST API
+- **[Web Client README](payback/web-client/README.md)** - React frontend application
 - **[Contributing Guidelines](CONTRIBUTING.md)** - Development workflows and standards
 
 ### Technical Documentation
@@ -114,13 +114,17 @@ Comprehensive documentation is available throughout the project:
 1. **Prerequisites**
    - Java 21 or higher
    - Maven 3.9 or higher
-   - IDE with JavaFX support (recommended: VS Code, IntelliJ IDEA, or Eclipse)
+   - Node.js 16 or higher
+   - npm (comes with Node.js)
+   - IDE with Java and TypeScript/React support (recommended: VS Code)
 
 2. **Clone and Setup**
    ```bash
    git clone https://git.ntnu.no/IT1901-2025-groups/gr2531.git
-   cd gr2531
+   cd gr2531/payback
    mvn clean install
+   cd web-client
+   npm install
    ```
 
 3. **IDE Configuration**
@@ -159,10 +163,11 @@ Comprehensive documentation is available throughout the project:
 
 ### Testing Strategy
 
-- **Unit Tests**: 232/244 tests passing (95.1% success rate)
-- **UI Tests**: TestFX integration for JavaFX components
-- **Coverage Reports**: Generated via JaCoCo plugin
-- **Quality Analysis**: Checkstyle and SpotBugs integration
+- **Unit Tests**: Comprehensive test coverage for backend modules
+- **Integration Tests**: API endpoint testing with Spring Boot Test
+- **React Tests**: Component testing with React Testing Library
+- **Coverage Reports**: Generated via JaCoCo plugin for backend
+- **Quality Analysis**: Checkstyle and SpotBugs integration for Java code
 
 ## Quality Assurance
 
@@ -184,7 +189,7 @@ The project maintains high code quality through automated tools and practices:
 
 ## Architecture
 
-The PayBack application implements a clean, modular architecture following **MVC (Model-View-Controller)** principles and three-tier layered architecture. The system is structured as a Maven multi-module project with clear separation of concerns across presentation, business logic, and data persistence layers.
+The PayBack application implements a modern **client-server architecture** with a React frontend and Spring Boot REST API backend. The system follows clean architecture principles with clear separation between presentation, business logic, and data persistence layers.
 
 ### System Architecture Diagram
 
@@ -196,87 +201,133 @@ The PayBack application implements a clean, modular architecture following **MVC
 
 ### **Three-Tier Layered Architecture**
 
-The application follows a strict **three-tier architecture** with clear module boundaries:
+The application follows a **three-tier client-server architecture**:
 
-#### **1. Presentation Layer (UI Module)**
-- **Purpose**: Manages user interface and user interactions
-- **Technology**: JavaFX with FXML for declarative UI design
+#### **1. Presentation Layer (React Web Client)**
+- **Purpose**: Modern, responsive user interface for web browsers
+- **Technology**: React with TypeScript, React Router for navigation
 - **Components**:
-  - **App**: Application entry point that initializes the JavaFX environment
-  - **NavigationService**: Singleton service managing view transitions and controller lifecycle
-  - **Controllers**: Specialized controllers for each screen following MVC pattern
-    - `MainViewController`: Main menu navigation
-    - `NewPoolController`: Pool creation workflow
-    - `ActivePoolsController`: Active pools display and management
-    - `PoolDetailsController`: Individual pool management and expense tracking
-    - `AppInfoController`: Application information display
+  - **Pages**: HomePage, NewPoolPage, ActivePoolsPage, PoolDetailsPage, PoolHistoryPage
+  - **Components**: Reusable UI components (MainCard, PoolCard, ExpenseForm, etc.)
+  - **Services**: API service layer for backend communication
+  - **Hooks**: Custom React hooks for state management and data fetching
+  - **Routing**: React Router DOM for client-side navigation
 
-#### **2. Business Logic Layer (Core Module)**
+#### **2. Application Layer (Spring Boot REST API)**
+- **Purpose**: RESTful API server handling HTTP requests and business orchestration
+- **Technology**: Spring Boot, Spring Web
+- **Components**:
+  - **Controllers**: REST endpoints for pool, user, and expense management
+  - **Services**: Business logic orchestration and validation
+  - **DTOs**: Data Transfer Objects for API requests/responses
+  - **Exception Handling**: Centralized error handling and validation
+
+#### **3. Business Logic Layer (Core Module)**
 - **Purpose**: Contains all domain models, business rules, and core functionality
 - **Design**: Pure Java with no external framework dependencies
+- **Domain Models**:
+  - **Pool**: Represents an expense sharing group
+  - **User**: Participant in a pool
+  - **Expense**: Individual expense records
+  - **Transaction**: Calculated settlements between users
 
-
-#### **3. Data Access Layer (Persistence Module)**
+#### **4. Data Access Layer (Persistence Module)**
 - **Purpose**: Handles data persistence and storage operations
 - **Technology**: JSON-based file storage using Jackson ObjectMapper
+- **Components**:
+  - **FileHandler**: JSON serialization/deserialization
+  - **Data Models**: Persistent representations of domain entities
 
 ### Key Architecture Patterns
 
-#### **1. Model-View-Controller (MVC)**
-- **Model**: Core domain entities (Pool, User, Expense, Transaction)
-- **View**: FXML file defining the user interface layout
-- **Controller**: JavaFX controllers handling user interactions and coordinating between view and model
+#### **1. RESTful API Design**
+- **Resource-oriented**: Endpoints organized around business entities (pools, users, expenses)
+- **HTTP Methods**: Proper use of GET, POST, PUT, DELETE for CRUD operations
+- **JSON Communication**: Standardized data format between client and server
+- **Stateless**: Each request contains all necessary information
 
-#### **2. Dependency Inversion**
-- UI module depends on Core module abstractions
-- Core module has no knowledge of UI implementation
-- Enables easy testing and potential UI framework changes
+#### **2. Component-Based UI**
+- **React Components**: Reusable, composable UI building blocks
+- **State Management**: React hooks (useState, useEffect, custom hooks)
+- **Client-Side Routing**: React Router for single-page application experience
+- **Service Layer**: Centralized API communication logic
 
-#### **3. Single Responsibility Principle**
-- Each controller handles one specific screen/workflow
+#### **3. Dependency Inversion**
+- Web client depends on REST API contracts
+- Server module depends on Core module abstractions
+- Core module has no knowledge of persistence or presentation implementation
+- Enables easy testing and potential technology changes
+
+#### **4. Single Responsibility Principle**
+- Each React component handles a specific UI concern
+- Each REST controller handles a specific resource
 - Domain entities encapsulate their own business rules
 - FileHandler is solely responsible for persistence operations
 
 ## Benefits of This Architecture
 
 ### **1. Separation of Concerns**
-- Clear boundaries between presentation, business logic, and data access
-- Each module has a single, well-defined responsibility
+- Clear boundaries between frontend, backend API, business logic, and data access
+- Each layer has a single, well-defined responsibility
+- Frontend and backend can be developed and deployed independently
 
 ### **2. Testability**
-- Core module can be tested independently without UI framework
-- Controllers can be tested with mock NavigationService
-- FileHandler operations can be tested with temporary files
+- Core module can be tested independently without any framework dependencies
+- REST API can be tested with integration tests
+- React components can be tested with React Testing Library
+- Persistence operations can be tested with temporary files
 
 ### **3. Maintainability**
-- Changes to UI don't affect business logic
+- Changes to UI don't affect business logic or backend
 - Business rules are centralized in domain models
+- API changes can be versioned and evolved independently
 - Data storage format changes isolated to persistence layer
 
 ### **4. Scalability**
-- New screens can be added by creating new controllers
-- Business logic extensions contained within domain models
+- Frontend can be deployed to CDN for better performance
+- Backend can be scaled horizontally behind a load balancer
+- New features can be added without affecting existing functionality
 - Alternative persistence implementations easily substitutable
 
 
 ## Requirements and Dependencies
 
+### Backend Requirements
 - **Java**: 21+  
 - **Maven**: 3.9+  
-- **JavaFX**: 22.0.2  
+- **Spring Boot**: 3.x
 
-### Dependencies
+### Frontend Requirements
+- **Node.js**: 16+
+- **npm**: 8+ (comes with Node.js)
+- **React**: 19.x
+- **TypeScript**: 4.9+
 
-- `org.openjfx:javafx-controls:22.0.2`  
-- `org.openjfx:javafx-fxml:22.0.2`  
-- `org.junit.jupiter:junit-jupiter:5.12.2`  
-- `org.testfx:testfx-junit5:4.0.18`  
+### Key Dependencies
+
+#### Backend (Maven)
+- `org.springframework.boot:spring-boot-starter-web` - REST API framework
+- `org.springframework.boot:spring-boot-starter-test` - Testing framework
+- `com.fasterxml.jackson.core:jackson-databind` - JSON processing
+- `org.junit.jupiter:junit-jupiter:5.12.2` - Unit testing
+
+#### Frontend (npm)
+- `react` & `react-dom` - UI framework
+- `react-router-dom` - Client-side routing
+- `typescript` - Type-safe JavaScript
+- `lucide-react` - Icon library
+- `@testing-library/react` - Component testing
+- `dotenv` - Environment configuration  
 
 ### Maven Plugins
 The project uses Maven multi-module structure with:
-- **core**: Contains business logic without UI dependencies
-- **ui**: JavaFX user interface that depends
+- **core**: Contains business logic without any framework dependencies
+- **persistence**: Handles JSON-based data storage
+- **server**: Spring Boot REST API server
+- **web-client**: React TypeScript frontend (uses npm for dependencies)
 
-- `org.openjfx:javafx-maven-plugin:0.0.8`  
-- `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0`  
-- `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0`  
+Maven plugins used:
+- `org.springframework.boot:spring-boot-maven-plugin` - Spring Boot packaging
+- `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0` - Static code analysis
+- `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0` - Code style enforcement
+- `org.jacoco:jacoco-maven-plugin` - Code coverage reporting  

@@ -10,11 +10,11 @@
   flex-direction: column;
   align-items: flex-start;
   transition: box-shadow 0.2s;
-  cursor: pointer;
 }
 
 .box:hover {
   box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+  cursor: pointer;
 }
 
 .box-title {
