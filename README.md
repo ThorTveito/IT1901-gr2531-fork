@@ -36,9 +36,9 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 - The project uses `devfile.yaml` to automatically configure the environment.
 
 - When running the project in in Eclipse Che, a ```.env``` file needs to be configured in the ```web-client``` folder.
-  - When running the springboot server, eclipse will give you a link in the form ```http://<your-email>-payback-app-<code>-8080-tcp.che.stud.ntnu.no```.
+   - Under "endpoints" find the 8080-tcp link.
   - In the ```.env``` file paste the following: ```REACT_APP_API_BASE_URL=<Your-link>```
-    - **IMPORTANT:** Eclipse will give you a HTTP link, make sure the link you put in is a HTTPs (secure) link.
+    - **IMPORTANT:** Eclipse might give you a HTTP link, make sure the link you put in is a HTTPs (secure) link.
 
 ## Build and Run the Application
 
