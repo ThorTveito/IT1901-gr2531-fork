@@ -85,47 +85,29 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 
 - The project uses `devfile.yaml` to automatically configure the environment.
 
+- When running the project in in Eclipse Che, a ```.env``` file needs to be configured in the ```web-client``` folder.
+  - Add the following line to the `.env` file: ```REACT_APP_API_BASE_URL=https://<your-email>-payback-app-bruj-8080-tcp.che.stud.ntnu.no```
+  - Example: ```REACT_APP_API_BASE_URL=https://asgeija-stud-ntnu-no-payback-app-bruj-8080-tcp.che.stud.ntnu.no```
+  - **IMPORTANT:** Make sure its a HTTPS (secure) link
+  - The link is also obtained when running the springboot server
+
 ## Build and Run the Application
 
-# Running the Payback Project in Eclipse Che
 
-## 1. Set up the environment variables
-Navigate to the `web-client` folder.  
-Create a new file named `.env`.  
-Add the following line to the `.env` file:
 
-```REACT_APP_API_BASE_URL=https://<your-email>-payback-app-bruj-8080-tcp.che.stud.ntnu.no```
+### 1. Running the backend server.
+```
+cd payback
+mvn clean install
+cd server
+mvn spring-boot:run
+```
 
-> **Note:** Replace `<your-email>` with your own NTNU email username. This URL is easily obtained from running the server. Also make sure it is a HTTPS link.
-
-## 2. Build the project
-Navigate to the top-level `payback` folder:
-
-```cd payback```
-
-Build the project using Maven:
-
-```mvn clean install```
-
-## 3. Running the backend server
-Navigate to the server folder:
-
-```cd server```
-
-Run the server using Maven:
-
-```mvn spring-boot:run```
-
-> You can copy the server url and put it into the `.env` file.
-
-## 4. Running the web client
-Open a new terminal and navigate to the web client folder:
-
-cd web-client
-
-Start the React app:
-
-```npm start```
+### 2. Running the web client
+```
+cd payback/web-client
+npm start
+```
 
 ## Repository Structure
 
