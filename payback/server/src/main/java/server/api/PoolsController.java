@@ -1,21 +1,24 @@
 package server.api;
 
-import core.Pool;
-import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import server.api.dto.CreatePoolRequest;
-import server.service.PoolService;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-import java.util.List;
 import java.io.IOException;
 import java.net.URI;
+import java.util.List;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+
+import core.Pool;
+import jakarta.validation.Valid;
+import server.api.dto.CreatePoolRequest;
+import server.service.PoolService;
 @RestController
 @RequestMapping("/api/pools")
 public class PoolsController {
@@ -42,6 +45,35 @@ public class PoolsController {
         return ResponseEntity.created(URI.create("/api/pools/" + pool.getId())).body(pool);
       } catch (IOException e) {
         throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to save pool", e);
+      }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Pool> getById(@PathVariable String id) {
+      try {
+        Pool pool = poolService.getById(id);
+        if (pool == null) {
+          return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(pool);
+      } catch (IOException e) {
+        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to load pool", e);
+      }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Pool> update(@PathVariable String id, @RequestBody Pool pool) {
+      try {
+        // Ensure the ID in the path matches the ID in the body
+        if (!id.equals(pool.getId())) {
+          throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Pool ID in path does not match pool ID in body");
+        }
+        Pool updated = poolService.update(pool);
+        return ResponseEntity.ok(updated);
+      } catch (IllegalArgumentException e) {
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage(), e);
+      } catch (IOException e) {
+        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to update pool", e);
       }
     }
 }
