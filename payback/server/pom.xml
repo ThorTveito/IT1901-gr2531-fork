@@ -56,6 +56,13 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
         <version>3.3.4</version>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <parameters>true</parameters>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>
