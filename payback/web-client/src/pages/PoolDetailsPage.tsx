@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { poolService, Pool, User, Expense, Transaction } from '../services/poolService';
+import "../styles/pooldetails.css";
 
 export default function PoolDetailsPage() {
     const { poolId } = useParams<{poolId: string}>();
@@ -79,12 +80,9 @@ export default function PoolDetailsPage() {
     }
 
     return (
-        <div>
+        <div className='root'>
             <div className='pool-detail-page'>
                 <div className='page-header'>
-                    <button onClick={() => navigate(`/active-pools`)}>
-                        ← Back to Active Pools
-                    </button>
                     <h1>{isEditing ? 'Edit Pool' : pool.name}</h1>
                     <div className="header-actions">
                         {!isEditing ? (
