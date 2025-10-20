@@ -20,56 +20,6 @@ The project is developed as part of **IT1901 – Informatics Project Work I** at
 - [Development](#development)
 - [Quality Assurance](#quality-assurance)
 
-## Project Overview
-
-PayBack is a comprehensive expense-sharing solution that allows groups to:
-
-- **Create and manage expense pools** for different groups or events
-- **Add expenses** with details about who paid and who should contribute
-- **Track balances** and see who owes money to whom
-- **Calculate settlements** to minimize the number of transactions needed
-- **Persist data** across sessions with JSON-based storage
-
-The application features a clean, intuitive JavaFX interface and follows modern software engineering principles including modular design, comprehensive testing, and automated quality checks.
-
-## Features
-
-### Core Functionality
-
-- **Expense Pool Management**: Create named pools for different groups, trips, or shared living situations
-  - *Example*: Create separate pools for "Ski Trip 2024", "Apartment Rent", and "Grocery Shopping"
-  
-- **User Management**: Add participants to pools with unique identification
-  - *Example*: Add roommates "Alice", "Bob", and "Charlie" to the "Apartment Rent" pool
-  
-- **Expense Tracking**: Record expenses with customizable descriptions, amounts, and participant splits
-  - *Example*: Record "Dinner at Restaurant" expense of $120 paid by Alice, split among Alice, Bob, and Charlie
-  
-- **Balance Calculation**: Automatic calculation of who owes what to whom
-  - *Example*: After multiple expenses, system shows "Bob owes Alice $45" and "Charlie owes Alice $30"
-  
-- **Settlement Optimization**: Smart algorithms to minimize the number of required transactions
-  - *Example*: Instead of multiple payments, system suggests "Bob pays Alice $15, Charlie pays Bob $30"
-  
-- **Data Persistence**: Reliable JSON-based storage that preserves data between sessions
-  - *Example*: Close application, reopen later, and all pools and expenses are exactly as you left them
-
-### User Interface
-
-- **Intuitive Design**: Clean, modern JavaFX interface following Material Design principles
-- **Real-time Updates**: Instant feedback on expense additions and balance changes
-  - *Example*: Add new expense and immediately see updated balances without manual refresh
-- **Visual Clarity**: Clear display of balances, debts, and settlement recommendations
-  - *Example*: Color-coded balance indicators (green for credit, red for debt) and settlement suggestions
-- **Responsive Layout**: Optimized for various screen sizes and resolutions
-
-### Technical Features
-
-- **Modular Architecture**: Clean separation between UI and business logic
-- **Comprehensive Testing**: 77/78 tests passing with high code coverage
-- **Quality Assurance**: Integrated Checkstyle and SpotBugs analysis
-- **Development Tools**: Eclipse Che integration and VS Code configuration
-
 ## Quick Start
 
 
@@ -140,7 +90,6 @@ npm start
 ├── devfile.yaml              # Eclipse Che configuration
 └── README.md                 # Root-level README (project overview, structure, setup)
 ```
-
 ## Documentation
 
 Comprehensive documentation is available throughout the project:
