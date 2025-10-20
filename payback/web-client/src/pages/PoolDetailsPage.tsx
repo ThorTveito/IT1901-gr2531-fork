@@ -10,8 +10,15 @@ export default function PoolDetailsPage() {
     const [isEditing, setIsEditing] = useState(false);
     const [editForm, setEditForm] = useState({
         name: '',
-        users: [] as User[]
+        users: [] as User[],
+        expenses: [] as Expense[]
     })
+    const [newExpense, setNewExpense] = useState({
+        name: '',
+        amount: '',
+        paidById: '',
+        participantIds: [] as string[]
+    });
 
     useEffect(() => {
         if (poolId) {
@@ -21,7 +28,8 @@ export default function PoolDetailsPage() {
                     if (foundPool) {
                         setEditForm({
                             name: foundPool.name,
-                            users: [...foundPool.users]
+                            users: [...foundPool.users],
+                            expenses: [...foundPool.expenses]
                         });
                     }
                 })
@@ -32,16 +40,67 @@ export default function PoolDetailsPage() {
         }
     }, [poolId]);
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (pool) {
+            // Validate users: no empty names, all unique
+            const userNames = new Set<string>();
+            for (const user of editForm.users) {
+                const trimmedName = user.name.trim();
+                if (!trimmedName) {
+                    alert('User names cannot be empty. Please provide a name for all participants.');
+                    return;
+                }
+                if (userNames.has(trimmedName)) {
+                    alert(`Duplicate user name found: "${trimmedName}". All user names must be unique.`);
+                    return;
+                }
+                userNames.add(trimmedName);
+            }
+
+            // Validate expenses: no empty names, all unique, amount > 0, has payer, has at least one participant
+            const expenseNames = new Set<string>();
+            for (const expense of editForm.expenses) {
+                const trimmedName = expense.name.trim();
+                if (!trimmedName) {
+                    alert('Expense names cannot be empty. Please provide a name for all expenses.');
+                    return;
+                }
+                if (expenseNames.has(trimmedName)) {
+                    alert(`Duplicate expense name found: "${trimmedName}". All expense names must be unique.`);
+                    return;
+                }
+                expenseNames.add(trimmedName);
+
+                if (expense.amount <= 0) {
+                    alert(`Expense "${trimmedName}" must have an amount greater than 0.`);
+                    return;
+                }
+                if (!expense.paidBy) {
+                    alert(`Expense "${trimmedName}" must have a payer.`);
+                    return;
+                }
+                if (!expense.participants || expense.participants.length === 0) {
+                    alert(`Expense "${trimmedName}" must have at least one participant.`);
+                    return;
+                }
+            }
+
             const updatedPool = {
                 ...pool,
                 name: editForm.name,
-                users: editForm.users
+                users: editForm.users,
+                expenses: editForm.expenses
             };
-            setPool(updatedPool);
-            setIsEditing(false);
-            console.log('Saving pool:', updatedPool);
+            
+            try {
+                await poolService.updatePool(updatedPool);
+                setPool(updatedPool);
+                setIsEditing(false);
+                console.log('Pool saved successfully:', updatedPool);
+            } catch (error) {
+                console.error('Failed to save pool:', error);
+                alert('Failed to save pool changes');
+            }
         }
     };
 
@@ -65,6 +124,82 @@ export default function PoolDetailsPage() {
         setEditForm(prev => ({
             ...prev,
             users: prev.users.filter((_, i) => i !== index)
+        }));
+    };
+
+    const addExpense = () => {
+        const trimmedName = newExpense.name.trim();
+        
+        if (!trimmedName) {
+            alert('Expense name cannot be empty');
+            return;
+        }
+
+        if (!newExpense.amount || parseFloat(newExpense.amount) <= 0) {
+            alert('Please enter a valid amount greater than 0');
+            return;
+        }
+
+        if (!newExpense.paidById) {
+            alert('Please select who paid for this expense');
+            return;
+        }
+
+        if (newExpense.participantIds.length === 0) {
+            alert('Please select at least one participant for this expense');
+            return;
+        }
+
+        // Check for duplicate expense names
+        const existingExpenseNames = new Set(editForm.expenses.map(e => e.name.trim()));
+        if (existingExpenseNames.has(trimmedName)) {
+            alert(`An expense named "${trimmedName}" already exists. Please use a unique name.`);
+            return;
+        }
+
+        const paidByUser = editForm.users.find(u => u.id === newExpense.paidById);
+        const participants = editForm.users.filter(u => newExpense.participantIds.includes(u.id));
+
+        if (!paidByUser) {
+            alert('Invalid payer selected');
+            return;
+        }
+
+        const expense: Expense = {
+            id: Date.now().toString(),
+            name: trimmedName,
+            amount: parseFloat(newExpense.amount),
+            paidBy: paidByUser,
+            participants: participants
+        };
+
+        setEditForm(prev => ({
+            ...prev,
+            expenses: [...prev.expenses, expense]
+        }));
+
+        // Reset form
+        setNewExpense({
+            name: '',
+            amount: '',
+            paidById: '',
+            participantIds: []
+        });
+    };
+
+    const removeExpense = (expenseId: string) => {
+        setEditForm(prev => ({
+            ...prev,
+            expenses: prev.expenses.filter(e => e.id !== expenseId)
+        }));
+    };
+
+    const toggleParticipant = (userId: string) => {
+        setNewExpense(prev => ({
+            ...prev,
+            participantIds: prev.participantIds.includes(userId)
+                ? prev.participantIds.filter(id => id !== userId)
+                : [...prev.participantIds, userId]
         }));
     };
 
@@ -132,6 +267,77 @@ export default function PoolDetailsPage() {
                                         placeholder="Participant name"
                                     />
                                     <button onClick={() => removeParticipant(index)}>Remove</button>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="form-section">
+                            <div className="section-header">
+                                <h2>Expenses ({editForm.expenses.length})</h2>
+                            </div>
+                            
+                            {/* New Expense Form */}
+                            <div className="expense-form">
+                                <h3>Add New Expense</h3>
+                                <input
+                                    type="text"
+                                    placeholder="Expense name"
+                                    value={newExpense.name}
+                                    onChange={(e) => setNewExpense(prev => ({ ...prev, name: e.target.value }))}
+                                />
+                                <input
+                                    type="number"
+                                    placeholder="Amount"
+                                    step="0.01"
+                                    value={newExpense.amount}
+                                    onChange={(e) => setNewExpense(prev => ({ ...prev, amount: e.target.value }))}
+                                />
+                                
+                                <div className="paid-by-section">
+                                    <label>Paid by:</label>
+                                    <select
+                                        value={newExpense.paidById}
+                                        onChange={(e) => setNewExpense(prev => ({ ...prev, paidById: e.target.value }))}
+                                    >
+                                        <option value="">Select payer</option>
+                                        {editForm.users.map(user => (
+                                            <option key={user.id} value={user.id}>{user.name}</option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className="participants-section">
+                                    <label>Split between:</label>
+                                    {editForm.users.map(user => (
+                                        <div key={user.id} className="participant-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                id={`participant-${user.id}`}
+                                                checked={newExpense.participantIds.includes(user.id)}
+                                                onChange={() => toggleParticipant(user.id)}
+                                            />
+                                            <label htmlFor={`participant-${user.id}`}>{user.name}</label>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <button onClick={addExpense} className="add-btn">
+                                    + Add Expense
+                                </button>
+                            </div>
+
+                            {/* Existing Expenses List */}
+                            {editForm.expenses.map(expense => (
+                                <div key={expense.id} className="expense-edit">
+                                    <div className="expense-info">
+                                        <h4>{expense.name}</h4>
+                                        <p>Amount: ${expense.amount.toFixed(2)}</p>
+                                        <p>Paid by: {expense.paidBy.name}</p>
+                                        <p>Split between: {expense.participants.map(p => p.name).join(', ')}</p>
+                                    </div>
+                                    <button onClick={() => removeExpense(expense.id)} className="remove-btn">
+                                        🗑️ Remove
+                                    </button>
                                 </div>
                             ))}
                         </div>
