@@ -41,4 +41,18 @@ public class User {
   public String getId() {
     return id;
   }
+
+  public void setName(String name) {
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Name cannot be null or blank");
+    }
+    this.name = name;
+  }
+
+  public void setId(String id) {
+    if (id == null || id.isBlank()) {
+      throw new IllegalArgumentException("Id cannot be null or blank");
+    }
+    this.id = id;
+  }
 }
