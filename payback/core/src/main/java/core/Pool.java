@@ -126,12 +126,51 @@ public class Pool {
     updateTransactions();
   }
 
-  public boolean isIsActive() {
+  public boolean isActive() {
     return isActive;
   }
 
-  public void setIsActive(boolean isActive) {
+  public void setActive(boolean isActive) {
     this.isActive = isActive;
+  }
+
+  /**
+   * Sets the list of users in this pool.
+   * 
+   * @param users the new list of users
+   * @throws IllegalArgumentException if users is null
+   */
+  public void setUsers(List<User> users) {
+    if (users == null) {
+      throw new IllegalArgumentException("Users list cannot be null");
+    }
+    this.users = new ArrayList<>(users);
+  }
+
+  /**
+   * Sets the list of expenses in this pool.
+   * 
+   * @param expenses the new list of expenses
+   * @throws IllegalArgumentException if expenses is null
+   */
+  public void setExpenses(List<Expense> expenses) {
+    if (expenses == null) {
+      throw new IllegalArgumentException("Expenses list cannot be null");
+    }
+    this.expenses = new ArrayList<>(expenses);
+  }
+
+  /**
+   * Sets the list of transactions in this pool.
+   * 
+   * @param transactions the new list of transactions
+   * @throws IllegalArgumentException if transactions is null
+   */
+  public void setTransactions(List<Transaction> transactions) {
+    if (transactions == null) {
+      throw new IllegalArgumentException("Transactions list cannot be null");
+    }
+    this.transactions = new ArrayList<>(transactions);
   }
 
   /**

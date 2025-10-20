@@ -44,7 +44,7 @@ public class ActivePoolsController {
         try {
             List<Pool> allPools = FileHandler.loadPools();
             List<Pool> activePools = allPools.stream()
-                .filter(pool -> pool.isIsActive())
+                .filter(pool -> pool. isActive())
                 .toList();
             displayPools(activePools);
         } catch (IOException e) {
