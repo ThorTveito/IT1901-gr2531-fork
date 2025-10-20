@@ -70,7 +70,22 @@ public class FileHandler {
         Files.createDirectories(FILE_PATH.getParent());
         
         List<Pool> pools = loadPools(); // First we want to load existing pools. Function below
-        pools.add(pool); // Add the new pool
+        
+        // Check if a pool with this ID already exists
+        boolean updated = false;
+        for (int i = 0; i < pools.size(); i++) {
+            if (pools.get(i).getId().equals(pool.getId())) {
+                pools.set(i, pool); // Replace the existing pool
+                updated = true;
+                break;
+            }
+        }
+        
+        // If pool doesn't exist, add it as new
+        if (!updated) {
+            pools.add(pool);
+        }
+        
         // Utilizing Jackson to write the list of pools to the JSON file
         objectMapper.writeValue(Files.newBufferedWriter(FILE_PATH, StandardCharsets.UTF_8,  
         StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING), pools);
