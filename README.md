@@ -48,7 +48,7 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 ### 1. Running the backend server.
 ```
 cd payback
-mvn clean install
+mvn clean install -DskipTests
 cd server
 mvn spring-boot:run
 ```
