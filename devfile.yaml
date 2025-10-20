@@ -23,11 +23,11 @@ components:
             discoverable: "true"
         - exposure: public
           name: 8080-tcp
-          protocol: http
+          protocol: https
           targetPort: 8080
         - exposure: public
           name: 3000-tcp
-          protocol: http
+          protocol: https
           targetPort: 3000
       mountSources: true
       command:
