@@ -56,18 +56,33 @@ export const poolService = {
   },
 
   async createPool(name: string, participants: string[]) {
-    const res = await fetch(`${API_BASE_URL}/pools`, {
+    const response = await fetch(`${API_BASE_URL}/pools`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: name, participants: participants }),
     });
 
-    if (!res.ok) {
-      throw new Error(`Failed to create pool: ${res.status}`);
+    if (!response.ok) {
+      throw new Error(`Failed to create pool: ${response.status}`);
     }
 
-    return res.json();
+    return response.json();
   },
+
+  async updatePool(pool: Pool) {
+    const response = await fetch(`${API_BASE_URL}/pools`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pool })
+    });
+
+    if(!response.ok) {
+      throw new Error(`Failed to update pool: ${response.status}`);
+    }
+
+    return response.json();
+  }
 };
+
 
 export type { Pool, User, Expense, Transaction };

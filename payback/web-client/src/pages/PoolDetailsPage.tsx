@@ -137,7 +137,6 @@ export default function PoolDetailsPage() {
                         </div>
                     </div>
                 ) : (
-                    // VIEW MODE (your existing code)
                     <>
                         <div className="participants-section">
                             <h2>Participants ({pool.users.length})</h2>
