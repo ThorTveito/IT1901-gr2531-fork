@@ -2,6 +2,8 @@ import "../styles/newpool.css";
 
 import { useState } from "react";
 import { poolService } from "../services/poolService";
+import { UserRoundPlus, CirclePlus, UserRoundX } from "lucide-react";
+import paybackLogo from "../assets/logo.png";
 
 const createPool = poolService.createPool;
 
@@ -13,7 +15,11 @@ export default function NewPoolPage() {
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
+    if (poolName.trim() == ""){
+      setFeedback("Name of pool cannot be blank")
+      return;
+    }
     try {
       await createPool(poolName, participants);
       setFeedback("Pool created successfully!");
@@ -28,9 +34,30 @@ export default function NewPoolPage() {
   };
 
   const handleAddParticipant = () => {
-    if (participantInput.trim() !== "") {
-      setParticipants([...participants, participantInput.trim()]);
-      setParticipantInput("");
+    if (participantInput.trim() == "") {
+      setFeedback("Name cannot be blank");
+      return;
+    }
+
+    if(participants.includes(participantInput.trim())){
+      setFeedback("Name already in the pool");
+      return;
+    }
+    
+    setParticipants([...participants, participantInput.trim()]);
+    setParticipantInput("");
+    setFeedback("Participant added to the pool")
+  };
+
+  const handleRemoveParticipant = (idx: number) => {
+    setParticipants(participants.filter((_, i) => i !== idx));
+    setFeedback("Removed participant")
+  };
+
+  const handleParticipantInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleAddParticipant();
     }
   };
 
@@ -53,25 +80,36 @@ export default function NewPoolPage() {
               type="text"
               value={participantInput}
               onChange={(e) => setParticipantInput(e.target.value)}
+              onKeyDown={handleParticipantInputKeyDown}
             />
             <button
               type="button"
               onClick={handleAddParticipant}
               style={{ marginLeft: "8px" }}
             >
-              Add
+              <span className="button-text">
+                <UserRoundPlus size={20} /> Add
+              </span>
             </button>
           </label>
-          <div style={{ marginTop: "16px" }}>
+          <div className="newpool-participants" style={{ marginTop: "16px" }}>
             <strong>Participants:</strong>
             <ul>
               {participants.map((p, idx) => (
-                <li key={idx}>{p}</li>
+                <li key={idx} onClick={() => handleRemoveParticipant(idx)}>
+                  <span>
+                    {p}
+                    <UserRoundX size={15} />
+                  </span>
+                </li>
               ))}
             </ul>
           </div>
           <button type="submit" style={{ marginTop: "16px" }}>
-            Create Pool
+            <span className="button-text">
+              <CirclePlus size={20} />
+              Create Pool
+            </span>
           </button>
           {feedback && (
             <div
