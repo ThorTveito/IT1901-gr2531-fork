@@ -9,6 +9,7 @@ import {
 } from "../services/poolService";
 import "../styles/pooldetails.css";
 import { Edit, Save, Trash2, X } from "lucide-react";
+import Header from "../components/Header";
 
 export default function PoolDetailsPage() {
   const { poolId } = useParams<{ poolId: string }>();
@@ -260,6 +261,7 @@ export default function PoolDetailsPage() {
 
   return (
     <div className="root">
+        <Header />
       <div className="pool-detail-page">
         <div className="page-header">
           <h1>{isEditing ? "Edit Pool" : pool.name}</h1>
