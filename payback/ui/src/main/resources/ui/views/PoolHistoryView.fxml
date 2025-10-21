@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+  <AnchorPane prefHeight="700.0" prefWidth="700.0" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/22.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PoolHistoryController">
+    <children>
+    <Button fx:id="backButton" layoutX="21.0" layoutY="20.0" prefHeight="30.0" prefWidth="80.0" onAction="#handleBackButton" text="Back" styleClass="back-button"/>
+        <Label layoutX="150.0" layoutY="80.0" text="Pool History" styleClass="page-title"/>
+
+        <!-- History Container mirrors Active Pools layout -->
+        <ScrollPane fx:id="historyScrollPane" layoutX="180.0" layoutY="120.0" prefHeight="520.0" prefWidth="340.0" styleClass="transparent-scroll-pane">
+            <content>
+                <VBox fx:id="historyContainer" spacing="15.0" styleClass="padded-container" />
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

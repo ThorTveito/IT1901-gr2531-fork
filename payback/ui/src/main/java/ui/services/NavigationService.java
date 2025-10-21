@@ -14,6 +14,7 @@ import ui.AppInfoController;
 import ui.MainViewController;
 import ui.NewPoolController;
 import ui.PoolDetailsController;
+import ui.PoolHistoryController;
 
 import ui.services.api.PoolClient;
 import ui.services.api.RestPoolClient;
@@ -37,7 +38,7 @@ public class NavigationService {
     public static final String POOL_DETAILS_VIEW = "PoolDetailsView";
     public static final String APP_INFO_VIEW = "AppInfoView";
 
-    private final String apiBaseUrl = "http://localhost:8080"; 
+    public static final String POOL_HISTORY_VIEW = "PoolHistoryView";
     
     private NavigationService() {}
     
@@ -106,7 +107,11 @@ public class NavigationService {
      */
     private void loadView(String viewName) throws IOException {
         String fxmlPath = "/ui/views/" + viewName + ".fxml";
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        var url = getClass().getResource(fxmlPath); // gives a clear error if the FXML is missing 
+        if (url == null) {
+            throw new IOException("FXML not found on classpath: " + fxmlPath);
+        }
+        FXMLLoader loader = new FXMLLoader(url);
         Parent view = loader.load();
         Object controller = loader.getController();
       
@@ -147,6 +152,11 @@ public class NavigationService {
                     ((AppInfoController) controller).setNavigationService(this);
                 }
                 break;
+            case POOL_HISTORY_VIEW:
+                if (controller instanceof PoolHistoryController) {
+                    ((PoolHistoryController) controller).setNavigationService(this);
+                }
+                break;
             default:
                 // Unknown view name - no initialization needed
                 System.err.println("Warning: Unknown view name for controller initialization: " + viewName);
@@ -172,6 +182,11 @@ public class NavigationService {
             case NEW_POOL_VIEW:
                 if (controller instanceof NewPoolController) {
                     ((NewPoolController) controller).cleanForm();
+                }
+                break;
+            case POOL_HISTORY_VIEW:
+                if (controller instanceof PoolHistoryController) {
+                    ((PoolHistoryController) controller).loadAndDisplayHistory();
                 }
                 break;
             default:

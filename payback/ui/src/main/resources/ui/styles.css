@@ -67,3 +67,15 @@
 .padded-container {
     -fx-padding: 10;
 }
+
+/* Pool history expandable headers */
+.expandable-header {
+    -fx-cursor: hand;
+    -fx-padding: 8 0 0 0;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #222;
+}
+.expandable-header:hover {
+    -fx-text-fill: #555555;
+}
