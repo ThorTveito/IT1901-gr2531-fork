@@ -20,6 +20,12 @@ export default function NewPoolPage() {
       setFeedback("Name of pool cannot be blank")
       return;
     }
+
+    if(participants.length == 0) {
+      setFeedback("Add at least one participant")
+      return;
+    }
+    
     try {
       await createPool(poolName, participants);
       setFeedback("Pool created successfully!");
