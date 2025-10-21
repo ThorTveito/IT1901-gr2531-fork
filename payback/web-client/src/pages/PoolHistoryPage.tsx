@@ -12,7 +12,7 @@ export default function PoolHistoryPage() {
       </div>
     );
   }
-  
+
   if (error) {
     return (
       <div className="page-container">

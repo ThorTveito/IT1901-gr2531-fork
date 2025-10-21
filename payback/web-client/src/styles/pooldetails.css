@@ -38,42 +38,49 @@ body {
   gap: 12px;
 }
 
-.header-actions button {
+.header-actions button, .remove-btn,
+.edit-btn, .save-btn, .cancel-btn, .add-btn,
+.participant-edit button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: black;
   border: 1px solid black;
   border-radius: 8px;
-  padding: 8px 20px;
-  font-size: 1rem;
+  padding: 8px 16px;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background 0.2s;
   background: white;
 }
 
-.header-actions button:hover {
+.header-actions button:hover, .remove-btn:hover,
+.edit-btn:hover, .save-btn:hover, .cancel-btn:hover, .add-btn:hover {
   background: #b3b3b3;
 }
 
-.edit-btn, .save-btn, .cancel-btn, .add-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.participant-edit button:hover {
+  background: rgb(248, 121, 114);
 }
 
 .pool-content {
   margin-top: 24px;
 }
 
-/* Edit Form Styles */
 .edit-form {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.form-section {
+.form-section,
+.participants-section,
+.expenses-section,
+.total-section {
   background: #f7f8fa;
   border-radius: 8px;
   padding: 20px;
+  margin-bottom: 20px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
@@ -85,13 +92,22 @@ body {
   font-size: 1.1rem;
 }
 
-.form-section input[type="text"] {
+.form-section input[type="text"],
+.expense-form input[type="text"],
+.expense-form input[type="number"],
+.participant-edit input {
   padding: 8px;
   border-radius: 6px;
   border: 1px solid #cfd8dc;
   font-size: 1rem;
   width: 100%;
   box-sizing: border-box;
+}
+
+.expense-form input[type="text"],
+.expense-form input[type="number"] {
+  margin-top: 6px;
+  margin-bottom: 8px;
 }
 
 .section-header {
@@ -101,25 +117,13 @@ body {
   margin-bottom: 16px;
 }
 
-.section-header h2 {
-  margin: 0;
+.section-header h2,
+.participants-section h2,
+.expenses-section h2,
+.total-section h2 {
+  margin: 0 0 16px 0;
   color: #333;
   font-size: 1.3rem;
-}
-
-.section-header .add-btn {
-  color: black;
-  border: 1px solid black;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s;
-  background: white;
-}
-
-.section-header .add-btn:hover {
-  background: #b3b3b3;
 }
 
 .participant-edit {
@@ -134,45 +138,6 @@ body {
 
 .participant-edit input {
   flex: 1;
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #cfd8dc;
-  font-size: 1rem;
-}
-
-.participant-edit button {
-  color: black;
-  border: 1px solid black;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s;
-  background: white;
-}
-
-.participant-edit button:hover {
-  background: rgb(248, 121, 114);
-}
-
-/* View Mode Styles */
-.participants-section,
-.expenses-section,
-.total-section {
-  background: #f7f8fa;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-}
-
-.participants-section h2,
-.expenses-section h2,
-.total-section h2 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  color: #333;
-  font-size: 1.3rem;
 }
 
 .participants-section ul {
@@ -189,11 +154,36 @@ body {
   transition: background-color 0.1s;
 }
 
-.participants-section ul li:hover {
-  background-color: #e8eaf0;
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 32px 40px;
+  margin: 32px auto;
+}
+
+.paid-by-section {
+  display: flex;
+  gap: 10px;
 }
 
 .expense-detail {
+  background: white;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.expense-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   background: white;
   border-radius: 6px;
   padding: 16px;
@@ -220,7 +210,6 @@ body {
 }
 
 .total-section h2 {
-  margin: 0;
   color: #2e7d32;
   font-size: 1.5rem;
 }
