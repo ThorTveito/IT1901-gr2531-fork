@@ -16,6 +16,9 @@ import ui.NewPoolController;
 import ui.PoolDetailsController;
 import ui.PoolHistoryController;
 
+import ui.services.api.PoolClient;
+import ui.services.api.RestPoolClient;
+
 /**
  * Centralized navigation service for managing view transitions.
  * Handles loading FXML files, initializing controllers, and managing data flow between views.
@@ -34,6 +37,7 @@ public class NavigationService {
     public static final String ACTIVE_POOLS_VIEW = "ActivePoolsView";
     public static final String POOL_DETAILS_VIEW = "PoolDetailsView";
     public static final String APP_INFO_VIEW = "AppInfoView";
+
     public static final String POOL_HISTORY_VIEW = "PoolHistoryView";
     
     private NavigationService() {}
@@ -128,8 +132,9 @@ public class NavigationService {
                 }
                 break;
             case NEW_POOL_VIEW:
-                if (controller instanceof NewPoolController) {
-                    ((NewPoolController) controller).setNavigationService(this);
+                if (controller instanceof NewPoolController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(new RestPoolClient(apiBaseUrl)); // <-- inject REST client
                 }
                 break;
             case ACTIVE_POOLS_VIEW:
