@@ -24,8 +24,8 @@ export function usePoolData() {
         loadPools();
     }, []);
 
-    const activePools = pools.filter(pool => pool.isActive);
-    const inactivePools = pools.filter(pool => !pool.isActive);
+    const activePools = pools.filter(pool => pool.active);
+    const inactivePools = pools.filter(pool => !pool.active);
 
     return {
         pools,

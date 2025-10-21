@@ -19,7 +19,7 @@ describe('poolService', () => {
           users: [{ id: 'u1', name: 'User 1' }],
           expenses: [],
           transactions: [],
-          isActive: true,
+          active: true,
         },
         {
           id: '2',
@@ -27,7 +27,7 @@ describe('poolService', () => {
           users: [{ id: 'u2', name: 'User 2' }],
           expenses: [],
           transactions: [],
-          isActive: true,
+          active: true,
         },
       ];
 
@@ -75,7 +75,7 @@ describe('poolService', () => {
         users: [{ id: 'u1', name: 'User 1' }],
         expenses: [],
         transactions: [],
-        isActive: true,
+        active: true,
       },
       {
         id: '2',
@@ -83,7 +83,7 @@ describe('poolService', () => {
         users: [{ id: 'u2', name: 'User 2' }],
         expenses: [],
         transactions: [],
-        isActive: true,
+        active: true,
       },
     ];
 
@@ -133,7 +133,7 @@ describe('poolService', () => {
         ],
         expenses: [],
         transactions: [],
-        isActive: true,
+        active: true,
       };
 
       (fetch as jest.Mock).mockResolvedValueOnce({

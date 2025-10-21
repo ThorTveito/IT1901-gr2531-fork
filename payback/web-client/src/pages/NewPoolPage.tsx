@@ -3,7 +3,7 @@ import "../styles/newpool.css";
 import { useState } from "react";
 import { poolService } from "../services/poolService";
 import { UserRoundPlus, CirclePlus, UserRoundX } from "lucide-react";
-import paybackLogo from "../assets/logo.png";
+import Header from "../components/Header";
 
 const createPool = poolService.createPool;
 
@@ -20,6 +20,12 @@ export default function NewPoolPage() {
       setFeedback("Name of pool cannot be blank")
       return;
     }
+
+    if(participants.length == 0) {
+      setFeedback("Add at least one participant")
+      return;
+    }
+    
     try {
       await createPool(poolName, participants);
       setFeedback("Pool created successfully!");
@@ -63,6 +69,7 @@ export default function NewPoolPage() {
 
   return (
     <>
+      <Header />
       <div className="newpool-container">
         <form onSubmit={handleFormSubmit}>
           <label>

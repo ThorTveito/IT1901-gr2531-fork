@@ -23,8 +23,26 @@ public class PoolService {
     return repo.findAll();
   }
 
+  public Pool getById(String id) throws IOException {
+    return repo.findAll().stream()
+        .filter(pool -> pool.getId().equals(id))
+        .findFirst()
+        .orElse(null);
+  }
+
   public void save(Pool pool) throws IOException {
     repo.save(pool);
+  }
+
+  public Pool update(Pool pool) throws IOException {
+    // First check if pool exists
+    Pool existing = getById(pool.getId());
+    if (existing == null) {
+      throw new IllegalArgumentException("Pool not found with id: " + pool.getId());
+    }
+    // Save the updated pool
+    repo.save(pool);
+    return pool;
   }
 
   // --- ADD THIS ---

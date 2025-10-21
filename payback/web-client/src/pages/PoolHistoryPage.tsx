@@ -1,6 +1,7 @@
 import PoolHistoryCard from "../components/PoolHistoryCard";
 import "../styles/poolhistory.css";
 import { usePoolData } from "../hooks/usePoolData";
+import Header from "../components/Header";
 
 export default function PoolHistoryPage() {
   const { inactivePools, isLoading, error, refetch } = usePoolData();
@@ -12,7 +13,7 @@ export default function PoolHistoryPage() {
       </div>
     );
   }
-  
+
   if (error) {
     return (
       <div className="page-container">
@@ -25,20 +26,23 @@ export default function PoolHistoryPage() {
   }
 
   return (
-    <div className="page-container">
-      <div>
-        <p>Pool History Page ({inactivePools.length} pools)</p>
-        <button onClick={refetch}>Refresh</button>
+    <>
+      <Header />
+      <div className="page-container">
+        <div>
+          <p>Pool History Page ({inactivePools.length} pools)</p>
+          <button onClick={refetch}>Refresh</button>
+        </div>
+        <div>
+          {inactivePools.length === 0 ? (
+            <p>No completed pools Found</p>
+          ) : (
+            inactivePools.map((pool) => (
+              <PoolHistoryCard key={pool.id} pool={pool} />
+            ))
+          )}
+        </div>
       </div>
-      <div>
-        {inactivePools.length === 0 ? (
-          <p>No completed pools Found</p>
-        ) : (
-          inactivePools.map((pool) => (
-            <PoolHistoryCard key={pool.id} pool={pool} />
-          ))
-        )}
-      </div>
-    </div>
+    </>
   );
 }

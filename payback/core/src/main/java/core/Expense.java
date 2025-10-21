@@ -76,6 +76,15 @@ public class Expense{
   }
 
   /**
+   * Sets the id of this expense.
+   * 
+   * @param id the new expense id
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
+
+  /**
    * Sets the name/description of this expense.
    * 
    * @param name the new expense name
