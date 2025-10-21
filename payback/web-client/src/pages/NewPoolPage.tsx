@@ -3,7 +3,7 @@ import "../styles/newpool.css";
 import { useState } from "react";
 import { poolService } from "../services/poolService";
 import { UserRoundPlus, CirclePlus, UserRoundX } from "lucide-react";
-import paybackLogo from "../assets/logo.png";
+import Header from "../components/Header";
 
 const createPool = poolService.createPool;
 
@@ -69,6 +69,7 @@ export default function NewPoolPage() {
 
   return (
     <>
+      <Header />
       <div className="newpool-container">
         <form onSubmit={handleFormSubmit}>
           <label>
