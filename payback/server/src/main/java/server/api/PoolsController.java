@@ -2,6 +2,7 @@ package server.api;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import core.Pool;
+import core.Settler;
+import core.Transaction;
 import jakarta.validation.Valid;
 import server.api.dto.CreatePoolRequest;
 import server.service.PoolService;
@@ -74,6 +77,27 @@ public class PoolsController {
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage(), e);
       } catch (IOException e) {
         throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to update pool", e);
+      }
+    }
+
+    @PostMapping("/{id}/settle")
+    public ResponseEntity<ArrayList<Transaction>> settlePool(@PathVariable String id){
+      try {
+        Pool pool = poolService.getById(id);
+        if (pool == null) {
+          return ResponseEntity.notFound().build();
+        }
+
+        Settler settler = new Settler(pool);
+        ArrayList<Transaction> settlements = settler.settle();
+
+        pool.setActive(false);
+        pool.setTransactions(settlements);
+        poolService.update(pool);
+        
+        return ResponseEntity.ok(settlements);
+      } catch (IOException e) {
+        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to settle pool", e);
       }
     }
 }
