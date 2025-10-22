@@ -15,8 +15,6 @@ import ui.MainViewController;
 import ui.NewPoolController;
 import ui.PoolDetailsController;
 import ui.PoolHistoryController;
-
-import ui.services.api.PoolClient;
 import ui.services.api.RestPoolClient;
 
 /**
@@ -30,6 +28,9 @@ public class NavigationService {
     private Scene scene;
     private Map<String, Parent> loadedViews = new HashMap<>();
     private Map<String, Object> loadedControllers = new HashMap<>();
+    
+    // API Configuration
+    private static final String apiBaseUrl = "http://localhost:8080";
     
     // View constants
     public static final String MAIN_VIEW = "MainView";

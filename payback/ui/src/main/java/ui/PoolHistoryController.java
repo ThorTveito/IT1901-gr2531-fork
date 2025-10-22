@@ -36,7 +36,7 @@ public class PoolHistoryController {
     public void loadAndDisplayHistory() {
         try {
             List<Pool> allPools = FileHandler.loadPools();
-            List<Pool> inactive = allPools.stream().filter(p -> !p.isIsActive()).toList();
+            List<Pool> inactive = allPools.stream().filter(p -> !p.isActive()).toList();
             render(inactive);
         } catch (IOException e) {
             historyContainer.getChildren().setAll(new Label("Failed to load pool history"));
