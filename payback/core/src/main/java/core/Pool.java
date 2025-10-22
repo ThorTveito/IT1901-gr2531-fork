@@ -109,7 +109,6 @@ public class Pool {
       throw new IllegalArgumentException("User cannot be null");
     }
     this.users.add(user);
-    updateTransactions();
   }
 
   /**
@@ -123,7 +122,6 @@ public class Pool {
       throw new IllegalArgumentException("Expense cannot be null");
     }
     this.expenses.add(expense);
-    updateTransactions();
   }
 
   public boolean isActive() {
@@ -171,20 +169,6 @@ public class Pool {
       throw new IllegalArgumentException("Transactions list cannot be null");
     }
     this.transactions = new ArrayList<>(transactions);
-  }
-
-  /**
-   * Updates the transactions list by recalculating settlements from current expenses.
-   * This method uses the Settler class to calculate who owes money to whom.
-   */
-  private void updateTransactions() {
-    if (expenses.isEmpty()) {
-      this.transactions.clear();
-      return;
-    }
-    
-    Settler settler = new Settler(this);
-    this.transactions = settler.settle();
   }
 
 }

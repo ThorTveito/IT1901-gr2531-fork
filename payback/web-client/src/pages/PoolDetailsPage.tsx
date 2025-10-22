@@ -16,6 +16,7 @@ export default function PoolDetailsPage() {
   const navigate = useNavigate();
   const [pool, setPool] = useState<Pool | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [settlements, setSettlements] = useState<Transaction[] | null>(null);
   const [editForm, setEditForm] = useState({
     name: "",
     users: [] as User[],
@@ -248,6 +249,21 @@ export default function PoolDetailsPage() {
     });
   };
 
+  const handleSettlePool = async () => {
+    if (!poolId) return;
+    
+    try {
+      const transactions = await poolService.settlePool(poolId);
+      if (pool) {
+        setPool({ ...pool, active: false, transactions });
+      }
+      setSettlements(transactions);
+    } catch (error) {
+      console.error("Error settling pool:", error);
+      alert("Failed to settle pool");
+    }
+  };
+
   if (!pool) {
     return (
       <div>
@@ -267,9 +283,18 @@ export default function PoolDetailsPage() {
           <h1>{isEditing ? "Edit Pool" : pool.name}</h1>
           <div className="header-actions">
             {!isEditing ? (
-              <button onClick={() => setIsEditing(true)} className="edit-btn">
-                <Edit size={20} /> Edit Pool
-              </button>
+              <>
+                {pool.active && (
+                  <>
+                    <button onClick={() => setIsEditing(true)} className="edit-btn">
+                      <Edit size={20} /> Edit Pool
+                    </button>
+                    <button onClick={handleSettlePool} className="settle-btn">
+                      Settle
+                    </button>
+                  </>
+                )}
+              </>
             ) : (
               <>
                 <button onClick={handleSave} className="save-btn">
@@ -353,117 +378,173 @@ export default function PoolDetailsPage() {
           </div>
         ) : (
           <>
-            {/* New Expense Form */}
-            <div className="expense-form">
-              <h2>Add New Expense</h2>
-              <div className="expense-inputs">
-                <div>
-                <label htmlFor="expenseName">Name: </label>
-                <input
-                    name="expenseName"
-                  type="text"
-                  placeholder="e.g: concert tickets"
-                  value={newExpense.name}
-                  onChange={(e) =>
-                    setNewExpense((prev) => ({ ...prev, name: e.target.value }))
-                  }
-                />
+            {settlements ? (
+              <div className="settlements-section">
+                <h2>Pool Settled</h2>
+                <p className="settled-message">This pool has been finalized and is now read-only.</p>
+                
+                <h3>Final Settlement</h3>
+                {settlements.length === 0 ? (
+                  <p>All expenses are already balanced. No transactions needed.</p>
+                ) : (
+                  <ul className="settlements-list">
+                    {settlements.map((transaction, index) => (
+                      <li key={index} className="settlement-item">
+                        <strong>{transaction.sender.name}</strong> pays{" "}
+                        <strong>{transaction.receiver.name}</strong>{" "}
+                        <span className="amount">${transaction.amount.toFixed(2)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                
+                <div className="participants-section">
+                  <h2>Participants ({pool.users.length})</h2>
+                  <ul>
+                    {pool.users.map((user) => (
+                      <li key={user.id}>{user.name}</li>
+                    ))}
+                  </ul>
                 </div>
-                <div>
-                <label htmlFor="expenseAmount">Amount</label>
-                <input
-                name="expenseAmount"
-                  type="number"
-                  placeholder="e.g: 1700"
-                  step="0.01"
-                  value={newExpense.amount}
-                  onChange={(e) =>
-                    setNewExpense((prev) => ({
-                      ...prev,
-                      amount: e.target.value,
-                    }))
-                  }
-                />
 
-                </div>
-              </div>
-
-              <div className="paid-by-section">
-                <label>Paid by:</label>
-                <select
-                  value={newExpense.paidById}
-                  onChange={(e) =>
-                    setNewExpense((prev) => ({
-                      ...prev,
-                      paidById: e.target.value,
-                    }))
-                  }
-                >
-                  <option value="">Select payer</option>
-                  {(isEditing ? editForm.users : pool.users).map((user) => (
-                    <option key={user.id} value={user.id}>
-                      {user.name}
-                    </option>
+                <div className="expenses-section">
+                  <h2>Expenses ({pool.expenses.length})</h2>
+                  {pool.expenses.map((expense) => (
+                    <div key={expense.id} className="expense-detail">
+                      <h3>{expense.name}</h3>
+                      <p>Amount: ${expense.amount.toFixed(2)}</p>
+                      <p>Paid by: {expense.paidBy.name}</p>
+                      <p>
+                        Participants:{" "}
+                        {expense.participants.map((p) => p.name).join(", ")}
+                      </p>
+                    </div>
                   ))}
-                </select>
-              </div>
-
-              <div className="participants-section">
-                <label>Split between:</label>
-                {(isEditing ? editForm.users : pool.users).map((user) => (
-                  <div key={user.id} className="participant-checkbox">
-                    <input
-                      type="checkbox"
-                      id={`participant-${user.id}`}
-                      checked={newExpense.participantIds.includes(user.id)}
-                      onChange={(e) => {
-                        e.stopPropagation();
-                        toggleParticipant(user.id);
-                      }}
-                    />
-                    <label htmlFor={`participant-${user.id}`}>
-                      {user.name}
-                    </label>
-                  </div>
-                ))}
-              </div>
-
-              <button onClick={addExpense} className="add-btn">
-                + Add Expense
-              </button>
-            </div>
-            <div className="participants-section">
-              <h2>Participants ({pool.users.length})</h2>
-              <ul>
-                {pool.users.map((user) => (
-                  <li key={user.id}>{user.name}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="expenses-section">
-              <h2>Expenses ({pool.expenses.length})</h2>
-              {pool.expenses.map((expense) => (
-                <div key={expense.id} className="expense-detail">
-                  <h3>{expense.name}</h3>
-                  <p>Amount: ${expense.amount.toFixed(2)}</p>
-                  <p>Paid by: {expense.paidBy.name}</p>
-                  <p>
-                    Participants:{" "}
-                    {expense.participants.map((p) => p.name).join(", ")}
-                  </p>
                 </div>
-              ))}
-            </div>
 
-            <div className="total-section">
-              <h2>
-                Total: $
-                {pool.expenses
-                  .reduce((sum, expense) => sum + expense.amount, 0)
-                  .toFixed(2)}
-              </h2>
-            </div>
+                <div className="total-section">
+                  <h2>
+                    Total: $
+                    {pool.expenses
+                      .reduce((sum, expense) => sum + expense.amount, 0)
+                      .toFixed(2)}
+                  </h2>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="expense-form">
+                  <h2>Add New Expense</h2>
+                  <div className="expense-inputs">
+                    <div>
+                      <label htmlFor="expenseName">Name: </label>
+                      <input
+                        name="expenseName"
+                        type="text"
+                        placeholder="e.g: concert tickets"
+                        value={newExpense.name}
+                        onChange={(e) =>
+                          setNewExpense((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="expenseAmount">Amount</label>
+                      <input
+                        name="expenseAmount"
+                        type="number"
+                        placeholder="e.g: 1700"
+                        step="0.01"
+                        value={newExpense.amount}
+                        onChange={(e) =>
+                          setNewExpense((prev) => ({
+                            ...prev,
+                            amount: e.target.value,
+                          }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="paid-by-section">
+                    <label>Paid by:</label>
+                    <select
+                      value={newExpense.paidById}
+                      onChange={(e) =>
+                        setNewExpense((prev) => ({
+                          ...prev,
+                          paidById: e.target.value,
+                        }))
+                      }
+                    >
+                      <option value="">Select payer</option>
+                      {(isEditing ? editForm.users : pool.users).map((user) => (
+                        <option key={user.id} value={user.id}>
+                          {user.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="participants-section">
+                    <label>Split between:</label>
+                    {(isEditing ? editForm.users : pool.users).map((user) => (
+                      <div key={user.id} className="participant-checkbox">
+                        <input
+                          type="checkbox"
+                          id={`participant-${user.id}`}
+                          checked={newExpense.participantIds.includes(user.id)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            toggleParticipant(user.id);
+                          }}
+                        />
+                        <label htmlFor={`participant-${user.id}`}>
+                          {user.name}
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button onClick={addExpense} className="add-btn">
+                    + Add Expense
+                  </button>
+                </div>
+                
+                <div className="participants-section">
+                  <h2>Participants ({pool.users.length})</h2>
+                  <ul>
+                    {pool.users.map((user) => (
+                      <li key={user.id}>{user.name}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="expenses-section">
+                  <h2>Expenses ({pool.expenses.length})</h2>
+                  {pool.expenses.map((expense) => (
+                    <div key={expense.id} className="expense-detail">
+                      <h3>{expense.name}</h3>
+                      <p>Amount: ${expense.amount.toFixed(2)}</p>
+                      <p>Paid by: {expense.paidBy.name}</p>
+                      <p>
+                        Participants:{" "}
+                        {expense.participants.map((p) => p.name).join(", ")}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="total-section">
+                  <h2>
+                    Total: $
+                    {pool.expenses
+                      .reduce((sum, expense) => sum + expense.amount, 0)
+                      .toFixed(2)}
+                  </h2>
+                </div>
+              </>
+            )}
           </>
         )}
       </div>

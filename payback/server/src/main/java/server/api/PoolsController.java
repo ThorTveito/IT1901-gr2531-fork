@@ -88,6 +88,8 @@ public class PoolsController {
           return ResponseEntity.notFound().build();
         }
 
+        pool.getTransactions().clear(); 
+        
         Settler settler = new Settler(pool);
         ArrayList<Transaction> settlements = settler.settle();
 
