@@ -103,11 +103,19 @@ export default function PoolDetailsPage() {
         }
       }
 
+      const userMap = new Map(editForm.users.map(u => [u.id, u]));
+
+      const updatedExpenses = editForm.expenses.map(expense => ({
+        ...expense,
+        paidBy: userMap.get(expense.paidBy.id) || expense.paidBy,
+        participants: expense.participants.map(p => userMap.get(p.id) || p)
+      }));
+
       const updatedPool = {
         ...pool,
         name: editForm.name,
         users: editForm.users,
-        expenses: editForm.expenses,
+        expenses: updatedExpenses,
       };
 
       try {
