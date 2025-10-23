@@ -7,8 +7,8 @@ import java.util.Objects;
  */
 public class User {
 
-  String name;
-  String id;
+  private String name;
+  private String id;
 
   /**
    * Constructor for creating a new User.

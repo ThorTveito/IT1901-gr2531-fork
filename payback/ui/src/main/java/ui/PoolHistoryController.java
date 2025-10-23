@@ -2,6 +2,7 @@ package ui;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import core.Expense;
 import core.Pool;
@@ -29,7 +30,8 @@ public class PoolHistoryController {
     private NavigationService navigationService;
 
     public void setNavigationService(NavigationService navigationService) {
-        this.navigationService = navigationService;
+         this.navigationService = Objects.requireNonNull(navigationService, 
+            "NavigationService cannot be null");
     }
 
     /** Loads pools and renders the inactive ones as history cards. */
