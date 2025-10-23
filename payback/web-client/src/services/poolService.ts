@@ -81,6 +81,26 @@ export const poolService = {
     }
 
     return response.json();
+  },
+
+   async settlePool(poolId: string): Promise<Transaction[]> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/pools/${poolId}/settle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        mode: 'cors',
+        credentials: 'omit'
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to settle pool: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error("Failed to settle pool:", error);
+      throw error;
+    }
   }
 };
 

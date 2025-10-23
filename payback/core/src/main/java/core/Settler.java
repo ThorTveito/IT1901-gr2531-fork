@@ -11,7 +11,8 @@ import java.util.Map;
  * who owes money to whom and generates transactions to settle all debts with
  * the minimum number of payments.
  * 
- * <p>The settlement algorithm works by:
+ * <p>
+ * The settlement algorithm works by:
  * <ul>
  * <li>Calculating net balances for each user (who owes vs who is owed)</li>
  * <li>Pairing the largest debtor with the largest creditor</li>
@@ -41,7 +42,8 @@ public class Settler {
   /**
    * Handles the logic of who should pay who to settle all expenses in the pool.
    * 
-   * <p>This method implements a greedy algorithm that minimizes the number of
+   * <p>
+   * This method implements a greedy algorithm that minimizes the number of
    * transactions by always pairing the user with the highest debt with the user
    * owed the most money. The algorithm continues until all debts are settled.
    *
@@ -49,34 +51,37 @@ public class Settler {
    */
   public ArrayList<Transaction> settle() {
     calculate();
-
+    
     while (!creditors.isEmpty() && !debtors.isEmpty()) {
+        User mostDebt = Collections.max(debtors.entrySet(), Map.Entry.comparingByValue()).getKey();
+        User mostCredit = Collections.max(creditors.entrySet(), Map.Entry.comparingByValue()).getKey();
 
-      User mostDebt = Collections.max(debtors.entrySet(), 
-          Map.Entry.comparingByValue()).getKey();
-      User mostCredit = Collections.min(creditors.entrySet(), 
-          Map.Entry.comparingByValue()).getKey();
+        double debtAmount = debtors.get(mostDebt);
+        double creditAmount = creditors.get(mostCredit);
 
-      double debtAmount = debtors.get(mostDebt);
-      double creditAmount = creditors.get(mostCredit);
+        double amount = Math.min(debtAmount, creditAmount);
 
-      double amount = Math.min(debtAmount, -creditAmount);
-      transactions.add(new Transaction(mostDebt, mostCredit, amount));
+        if (!mostDebt.getId().equals(mostCredit.getId())) {
+            transactions.add(new Transaction(mostDebt, mostCredit, amount));
+        }
 
-      debtors.put(mostDebt, debtAmount - amount);
-      creditors.put(mostCredit, creditAmount + amount);
+        double remainingDebt = debtAmount - amount;
+        double remainingCredit = creditAmount - amount;
 
-      if (debtors.get(mostDebt) == 0) {
-        debtors.remove(mostDebt);
-      }
+        if (Math.abs(remainingDebt) < 0.01) {
+            debtors.remove(mostDebt);
+        } else {
+            debtors.put(mostDebt, remainingDebt);
+        }
 
-      if (creditors.get(mostCredit) == 0) {
-        creditors.remove(mostCredit);
-      }
-
+        if (Math.abs(remainingCredit) < 0.01) {
+            creditors.remove(mostCredit);
+        } else {
+            creditors.put(mostCredit, remainingCredit);
+        }
     }
     return new ArrayList<>(transactions);
-  }
+}
 
   /**
    * Calculates the amount each user is owed or owes based on pool expenses.
@@ -93,33 +98,34 @@ public class Settler {
    * settle() method.
    */
   private void calculate() {
-    HashMap<User, Double> userOwns = new HashMap<>(); // Positive num = owes, Negative num = is owed
+    HashMap<User, Double> userBalances = new HashMap<>();
 
     for (Expense expense : poolToSettle.getExpenses()) {
+        List<User> participants = expense.getParticipants();
+        User paidBy = expense.getPaidBy();
+        double amount = expense.getAmount();
+        double sharePerPerson = amount / participants.size();
 
-      List<User> participants = expense.getParticipants();
-      User paidBy = expense.getPaidBy();
-      Double amount = expense.getAmount();
+        for (User participant : participants) {
+            userBalances.put(participant, userBalances.getOrDefault(participant, 0.0) - sharePerPerson);
+        }
 
-      userOwns.put(paidBy, userOwns.getOrDefault(paidBy, 0.0) - amount);
-
-      for (User participant : participants) {
-        userOwns.put(participant, userOwns.getOrDefault(participant, 0.0) 
-            + (amount / (participants.size())));
-      }
+        userBalances.put(paidBy, userBalances.getOrDefault(paidBy, 0.0) + amount);
     }
 
-    for (Map.Entry<User, Double> en : userOwns.entrySet()) {
-      User key = en.getKey();
-      Double val = en.getValue();
+    for (Map.Entry<User, Double> entry : userBalances.entrySet()) {
+        User user = entry.getKey();
+        double balance = entry.getValue();
 
-      if (val > 0) {
-        debtors.put(key, val); // If positive, user is in debt
-      }
+        if (Math.abs(balance) < 0.01) {
+            continue;
+        }
 
-      if (val < 0) {
-        creditors.put(key, val); // If negative, user is a creditor
-      }
+        if (balance > 0) {
+          creditors.put(user, balance);
+        } else {
+          debtors.put(user, -balance);
+        }
     }
   }
 }

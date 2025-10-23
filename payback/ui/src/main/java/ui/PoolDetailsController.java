@@ -420,7 +420,7 @@ public class PoolDetailsController {
         
         try {
             // Set the pool as inactive
-            currentPool.setIsActive(false);
+            currentPool.setActive(false);
             
             // Update the pool in persistence
             FileHandler.updatePool(currentPool);
