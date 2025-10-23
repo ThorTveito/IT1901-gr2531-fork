@@ -8,7 +8,7 @@ import {
   Transaction,
 } from "../services/poolService";
 import "../styles/pooldetails.css";
-import { Edit, Save, Trash2, X } from "lucide-react";
+import { Coins, Edit, Save, Trash2, X } from "lucide-react";
 import Header from "../components/Header";
 
 export default function PoolDetailsPage() {
@@ -286,11 +286,11 @@ export default function PoolDetailsPage() {
               <>
                 {pool.active && (
                   <>
+                    <button onClick={handleSettlePool} className="settle-btn">
+                      <Coins size={20} /> Settle
+                    </button>
                     <button onClick={() => setIsEditing(true)} className="edit-btn">
                       <Edit size={20} /> Edit Pool
-                    </button>
-                    <button onClick={handleSettlePool} className="settle-btn">
-                      Settle
                     </button>
                   </>
                 )}
@@ -380,10 +380,7 @@ export default function PoolDetailsPage() {
           <>
             {settlements ? (
               <div className="settlements-section">
-                <h2>Pool Settled</h2>
-                <p className="settled-message">This pool has been finalized and is now read-only.</p>
-                
-                <h3>Final Settlement</h3>
+                <h2>Final Settlement</h2>
                 {settlements.length === 0 ? (
                   <p>All expenses are already balanced. No transactions needed.</p>
                 ) : (
