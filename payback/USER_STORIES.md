@@ -2,31 +2,58 @@
 
 This document contains user stories that guided the development of the Payback expense sharing application.
 
-Note: The project UI has been migrated to React. These stories describe the users, flows and features the React app should surface. Use them when implementing components and API hooks.
+Note: The project UI has been migrated to React. These stories describe the users, flows and features the React app should have.
 
 ## Penny Price
 
-I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. For now we have meetings where we split the expenses after the fact, but we want an application to make it easier to make settlements in real time. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent. Using Payback, I can create a new expense pool with my roommates and select it from my active pools to edit the expenses. From there, I can add toilet paper and choose which roommates to split the expense with. I can also mark when I've been paid back and see the pool move to history once settled.
-![Create new pool](./docs/images/penny_create_pool.png)
-![Add toilet paper expense](./docs/images/penny_add_expense.png)
-![Expense added successfully](./docs/images/penny_add_expense2.png)
-![Active pools view](./docs/images/penny_active_pools.png)
+I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. Until now have had periodical meetings where we split the expenses after the fact, but we want an application to make it easier to settle in quickly. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent and fast. Using Payback, I can create a new expense pool with my roommates and select it from my list of active pools to edit the expenses. From there, I can add toilet paper and choose which roommates to split the expense with. Easy as that!
+![react_pen_1](docs/images/react_pen_1.png)
+*Penny creates a pool for the roomates.*
+
+![react_pen_2](docs/images/react_pen_2.png)
+*After pressing "create pool" penny goes to the active pools page to view the new pool.*
+
+![react_pen_3](docs/images/react_pen_3.png)
+*Penny adds the toiletpaper expense and chooses who should split the purchase.*
+
+![react_pen_4](docs/images/react_pen_4.png)
+*The expense has been added.*
+
+![react_pen_5](docs/images/react_pen_5.png)
+*Penny settles the pool. And views the transactions.*
 
 ## Chad Buckworth Jr
 
-Me and my buddies are regulars downtown. Unfortunately they keep "forgetting" their bank cards at home. Therefore, I often get stuck with the bill. They always say they will pay me back tomorrow, but the next day when the hangover hits it gets tricky remembering who owed what. To make sure they don't get no more free beers from me, I got this app. With Payback, I can easily add the most recent round of beers to the running expense pool, without having to worry about remembering anything tomorrow. I can tag who paid, who participated, and optionally attach a short note or receipt. When friends settle up, I see the pool balance decrease.
-![Adding tequila round](./docs/images/chad_add_expense.png)
-![Expense overview](./docs/images/chad_pools_overview.png)
+Me and my buddies are regulars downtown. Unfortunately they keep "forgetting" their bank cards at home. Therefore, I often get stuck with the bill. They always say they will pay me back tomorrow, but the next day when the hangover hits it gets tricky remembering who owed what. To make sure they don't get no more free beers from me, I got this app. With Payback, I can easily add the most recent round of beers to the running expense pool, without having to worry about remembering anything tomorrow. I can tag who paid (me) and who participated. Tomorrow they will be in for a rude awakening!
+![react_cha_1](docs/images/react_cha_1.png)
+*Chad creates an expense pool for the night out.*
+
+![react_cha_2](docs/images/react_cha_2.png)
+*A few hours in Chad adds a new expense.*
+
+![react_cha_3](docs/images/react_cha_3.png)
+*Before closing the pool, he takes a look at the expenses.*
+
+![react_cha_4](docs/images/react_cha_4.png)
+*The time has come for Chad to get his money back.*
 
 ## Mo Neiman
 
-I am a revisor in a firm. My job is to take a look at all spending activity in between my colleagues, and make sure everything is as it should. Since the amount of expenses can make for a chaotic overview, i use Payback to clarify the process. To keep track of all the expenses, my colleagues document what they spend with daily expense pools using Payback. When they are done for the day they settle their expenses. This closes the pool and moves it to pool history. From there, I can easily audit and keep all company internal expenses in order!
+I'm a revisor in a firm. My job is to keep an eye on internal spending (in between colleagues) and make sure everything is in order. The company is big, and as such the sheer amount of expenses makes this process very chaotic. To clean it all up, I use Payback. With Payback, my colleagues easily document what they spend in a daily expense pool. This is made easy and foolproof with Payback, so they can do it all themselves. When they are done for the day they pay up, and once the bell rings 17:00, I am readu to settle the pool. This closes the pool and moves it to pool history. From there, I can easily audit and keep all company internal expenses in order!
+![react_mo_1](docs/images/react_mo_1.png)
+*The workday is nearly over and Mo takes a look at the daily expense pool. Part 1*
 
+![react_mo_2](docs/images/react_mo_2.png)
+*Part 2*
 
+![react_mo_3](docs/images/react_mo_3.png)
+*Mo settles the pool.*
 
-TODO: GET IMAGES FOR THE "EXAMPLE FLOW" (and maybe describe it, image by image)
+![react_mo_4](docs/images/react_mo_4.png)
+*Using the Pool History page, Mo can view this today's pool, as well as the earlier pools.*
 
-
+![react_mo_5](docs/images/react_mo_5.png)
+*The history page gives a clear and easy overview of the expenses in a pool.*
 
 ## Use Case Analysis
 
