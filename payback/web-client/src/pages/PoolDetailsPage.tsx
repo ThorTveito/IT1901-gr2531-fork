@@ -103,11 +103,19 @@ export default function PoolDetailsPage() {
         }
       }
 
+      const userMap = new Map(editForm.users.map(u => [u.id, u]));
+
+      const updatedExpenses = editForm.expenses.map(expense => ({
+        ...expense,
+        paidBy: userMap.get(expense.paidBy.id) || expense.paidBy,
+        participants: expense.participants.map(p => userMap.get(p.id) || p)
+      }));
+
       const updatedPool = {
         ...pool,
         name: editForm.name,
         users: editForm.users,
-        expenses: editForm.expenses,
+        expenses: updatedExpenses,
       };
 
       try {
@@ -125,7 +133,7 @@ export default function PoolDetailsPage() {
   const addParticipant = () => {
     setEditForm((prev) => ({
       ...prev,
-      users: [...prev.users, { id: Date.now.toString(), name: "" }],
+      users: [...prev.users, { id: crypto.randomUUID(), name: "" }],
     }));
   };
 
@@ -491,10 +499,7 @@ export default function PoolDetailsPage() {
                           type="checkbox"
                           id={`participant-${user.id}`}
                           checked={newExpense.participantIds.includes(user.id)}
-                          onChange={(e) => {
-                            e.stopPropagation();
-                            toggleParticipant(user.id);
-                          }}
+                          onChange={() => toggleParticipant(user.id)}
                         />
                         <label htmlFor={`participant-${user.id}`}>
                           {user.name}
