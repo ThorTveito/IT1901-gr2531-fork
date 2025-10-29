@@ -39,7 +39,7 @@ Me and my buddies are regulars downtown. Unfortunately they keep "forgetting" th
 
 ## Mo Neiman
 
-I'm a revisor in a firm. My job is to keep an eye on internal spending (in between colleagues) and make sure everything is in order. The company is big, and as such the sheer amount of expenses makes this process very chaotic. To clean it all up, I use Payback. With Payback, my colleagues easily document what they spend in a daily expense pool. This is made easy and foolproof with Payback, so they can do it all themselves. When they are done for the day they pay up, and once the bell rings 17:00, I am readu to settle the pool. This closes the pool and moves it to pool history. From there, I can easily audit and keep all company internal expenses in order!
+I'm a revisor in a firm. My job is to keep an eye on internal spending in between colleagues and make sure everything is in order. The company is large, and as a result, the huge number of expenses makes this process quite chaotic. To clean it all up, I use Payback. With Payback, my colleagues easily document what they spend in a daily expense pool. This is made easy and foolproof with Payback, so they can do it all themselves. When they are done for the day they pay up, and once the bell rings 17:00, I am ready to settle the pool. This closes the pool and moves it to pool history. From there, I can easily audit and keep all company internal expenses in order!
 ![react_mo_1](docs/images/react_mo_1.png)
 *The workday is nearly over and Mo takes a look at the daily expense pool. Part 1*
 
