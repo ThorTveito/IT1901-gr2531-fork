@@ -6,7 +6,7 @@ Note: The project UI has been migrated to React. These stories describe the user
 
 ## Penny Price
 
-I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. Until now have had periodical meetings where we split the expenses after the fact, but we want an application to make it easier to settle in quickly. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent and fast. Using Payback, I can create a new expense pool with my roommates and select it from my list of active pools to edit the expenses. From there, I can add toilet paper and choose which roommates to split the expense with. Easy as that!
+I live in a collective with five other people. We have many joint expenses, and it often gets tricky keeping track of it all. Until now, we have had occasional meetings where we split the expenses afterwards, but we want an application to make it easier to settle up quickly. I usually buy toilet paper for the collective and this app would make the payback-process way more transparent and fast. Using Payback, I can create a new expense pool with my roommates and select it from my list of active pools to edit the expenses. From there, I can add toilet paper and choose which roommates to split the expense with. Easy as that!
 ![react_pen_1](docs/images/react_pen_1.png)
 *Penny creates a pool for the roomates.*
 
