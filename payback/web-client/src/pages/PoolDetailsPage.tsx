@@ -444,6 +444,7 @@ export default function PoolDetailsPage() {
                     <div>
                       <label htmlFor="expenseName">Name: </label>
                       <input
+                        id="expenseName"
                         name="expenseName"
                         type="text"
                         placeholder="e.g: concert tickets"
@@ -456,6 +457,7 @@ export default function PoolDetailsPage() {
                     <div>
                       <label htmlFor="expenseAmount">Amount</label>
                       <input
+                        id="expenseAmount"
                         name="expenseAmount"
                         type="number"
                         placeholder="e.g: 1700"
