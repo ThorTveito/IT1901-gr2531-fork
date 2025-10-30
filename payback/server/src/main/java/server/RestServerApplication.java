@@ -1,10 +1,12 @@
 
 /**
  * Entry point for the Payback REST server application.
- * <p>
- * This class bootstraps the Spring Boot application, enabling component scanning and auto-configuration.
+ *
+ * <p>This class bootstraps the Spring Boot application,
+ * enabling component scanning and auto-configuration.
  * The application will scan the {@code server} package and its subpackages for Spring components.
  */
+
 package server;
 
 import org.springframework.boot.SpringApplication;
