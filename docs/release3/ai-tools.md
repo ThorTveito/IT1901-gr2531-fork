@@ -3,27 +3,25 @@
 ## Table of Contents
 
 - [Overview of AI Usage](#overview-of-ai-usage)
-- [AI Tools for Development Efficiency](#ai-tools-for-development-efficiency)
-- [Test Generation with AI](#test-generation-with-ai)
-- [Balanced Approach to AI Assistance](#balanced-approach-to-ai-assistance)
-- [Collaborative Brainstorming](#collaborative-brainstorming)
-- [GitHub Copilot Integration](#github-copilot-integration)
-- [Documentation and Knowledge Management](#documentation-and-knowledge-management) <!-- NY -->
-- [Summary](#summary)
+  - [AI Tools for Development Efficiency](#ai-tools-for-development-efficiency)
+  - [Test Generation with AI](#test-generation-with-ai)
+  - [Balanced Approach to AI Assistance](#balanced-approach-to-ai-assistance)
+  - [Collaborative Brainstorming](#collaborative-brainstorming)
+  - [GitHub Copilot Integration](#github-copilot-integration)
+  - [Documentation and Knowledge Management](#documentation-and-knowledge-management)
+  - [Summary](#summary)
 
 ## Overview of AI Usage
 
 In recent years, artificial intelligence (AI) tools have greatly improved to aid developers. As a group, we use AI for bug spotting, error fixing, writing test classes, and as a sparring partner for ideas and project planning. However, we avoid letting AI write all our code since this is a learning-focused course at NTNU where understanding and skill development are essential.
 
+## AI as a personal tutor
 
-## Knowledge Management
-Another aspect of AI usage in our project is the use of AI for knowledge managdement. We use AI to help explain and summarize technical concepts to better understand the things we do. This ensures clarity and more effective work done when we know more details of the technical concepts. We find AI good at summarizing concepts to ensure that we fully comprehend the concepts. AI makes it easy to retain control over the things we do not understand so that we can keep working efficiently. We do not necessarily use AI to understand everything, but rather to confirm that what we know is correct or not.
-
-This use of AI allows us to work more efficiently and ensures that we do things the right way.
+We use AI to help explain and summarize technical concepts to better understand the things we do. This ensures clarity and more effective work done when we know more details of the technical concepts. We find AI good at summarizing concepts to ensure that we fully comprehend the concepts. AI makes it easy to retain control over the things we do not understand so that we can keep working efficiently. We do not necessarily use AI to understand everything, but rather to confirm that what we know is correct or not. Summarized, this use of AI allows us to work more efficiently and ensures that we do things the right way.
 
 ## AI Tools for Development Efficiency
 
-AI tools excel at handling redundant tasks and making development more efficient. They provide valuable prototype suggestions that make the planning process easier, helping us figure out how to implement ideas and determine appropriate data types for persistence (such as choosing between text or JSON formats). We find AI particularly useful for debugging complex issues, generating structured test cases, and getting alternative perspectives on architectural decisions.
+AI tools excel at handling redundant tasks and making development more efficient. They provide valuable prototype suggestions that make the planning process easier, helping us figure out how to implement ideas and determine appropriate data types for persistence (such as choosing between text or JSON formats in the first deliverable). We find AI particularly useful for debugging complex issues, generating structured test cases, and getting alternative perspectives on architectural decisions.
 
 ## Test Generation with AI
 
@@ -43,7 +41,7 @@ Furthermore, we find Github Copilot very useful with troubleshooting and finding
 
 ## ChatGPT
 
-In addition, we use ChatGPT mostly to ensure that the way we do things is reasonable. In other words, we use the AI to confirm that our knowledge is correct or not, and to help us understand certain technical terms and concepts.
+In addition, we use ChatGPT mostly to ensure that the way we do things is reasonable. In other words, we use the AI to confirm that our knowledge is correct or not, and to help us understand certain broader technical terms and concepts, as a supplement to the lectures.
 
 ## Summary
 
