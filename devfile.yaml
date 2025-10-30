@@ -29,6 +29,7 @@ components:
           name: 3000-tcp
           protocol: https
           targetPort: 3000
+
       mountSources: true
       command:
         - /bin/bash

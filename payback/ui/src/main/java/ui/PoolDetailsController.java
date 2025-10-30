@@ -7,6 +7,8 @@ import java.util.UUID;
 
 import core.Expense;
 import core.Pool;
+import core.Settler;
+import core.Transaction;
 import core.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -32,6 +34,9 @@ public class PoolDetailsController {
     @FXML private VBox expensesDisplay;
     @FXML private ScrollPane expensesScrollPane;
     @FXML private Button backButton;
+    @FXML private Button closePoolButton;
+    @FXML private VBox settlementDisplay;
+    @FXML private ScrollPane settlementScrollPane;
     
     // FXML Form elements
     @FXML private TextField participantNameField;
@@ -81,6 +86,9 @@ public class PoolDetailsController {
         
         // Update expenses display  
         updateExpensesDisplay();
+        
+        // Update settlement display
+        updateSettlementDisplay();
         
         // Update form dropdowns
         updateFormDropdowns();
@@ -147,6 +155,53 @@ public class PoolDetailsController {
             Label totalLabel = new Label(String.format("Total: $%.2f", totalAmount));
             totalLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0 0 20; -fx-text-fill: #FF0000");
             expensesDisplay.getChildren().add(totalLabel);
+        }
+    }
+    
+    /**
+     * Updates the settlement display section using the Settler class.
+     */
+    private void updateSettlementDisplay() {
+        settlementDisplay.getChildren().clear();
+        
+        if (currentPool.getExpenses().isEmpty()) {
+            Label noSettlementLabel = new Label("No settlements needed - no expenses recorded yet.");
+            noSettlementLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #666666; -fx-padding: 0 0 0 20;");
+            settlementDisplay.getChildren().add(noSettlementLabel);
+            return;
+        }
+        
+        try {
+            Settler settler = new Settler(currentPool);
+            ArrayList<Transaction> transactions = settler.settle();
+            
+            if (transactions.isEmpty()) {
+                Label noSettlementLabel = new Label("No settlements needed - all expenses are already balanced!");
+                noSettlementLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #388e3c; -fx-padding: 0 0 0 20;");
+                settlementDisplay.getChildren().add(noSettlementLabel);
+            } else {
+                Label settlementHeaderLabel = new Label("Settlement Transactions:");
+                settlementHeaderLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 20; -fx-text-fill: #000000;");
+                settlementDisplay.getChildren().add(settlementHeaderLabel);
+                
+                for (Transaction transaction : transactions) {
+                    Label transactionLabel = new Label(String.format("• %s owes %s: $%.2f", 
+                        transaction.getSender().getName(), 
+                        transaction.getReceiver().getName(), 
+                        transaction.getAmount()));
+                    transactionLabel.setStyle("-fx-font-size: 14px; -fx-padding: 0 0 5 20; -fx-text-fill: #000000;");
+                    settlementDisplay.getChildren().add(transactionLabel);
+                }
+                
+                Label summaryLabel = new Label(String.format("Total transactions needed: %d", transactions.size()));
+                summaryLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666; -fx-padding: 10 0 0 20;");
+                settlementDisplay.getChildren().add(summaryLabel);
+            }
+            
+        } catch (Exception e) {
+            Label errorLabel = new Label("Error calculating settlements: " + e.getMessage());
+            errorLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #d32f2f; -fx-padding: 0 0 0 20;");
+            settlementDisplay.getChildren().add(errorLabel);
         }
     }
     
@@ -351,5 +406,33 @@ public class PoolDetailsController {
     @FXML
     private void handleBackButton() {
         navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
+    }
+    
+    /**
+     * Handles the close pool button action.
+     * Closes the current pool by setting its active status to false.
+     */
+    @FXML
+    private void handleClosePoolButton() {
+        if (currentPool == null) {
+            return;
+        }
+        
+        try {
+            // Set the pool as inactive
+            currentPool.setActive(false);
+            
+            // Update the pool in persistence
+            FileHandler.updatePool(currentPool);
+            
+            // Navigate back to active pools view
+            navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
+            
+        } catch (IOException e) {
+            // Handle error - could show a dialog or error message
+            System.err.println("Failed to close pool: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Error closing pool: " + e.getMessage());
+        }
     }
 }

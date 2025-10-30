@@ -43,3 +43,6 @@ replay_pid*
 
 # Payback application data
 data/
+
+node_modules
+node

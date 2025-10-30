@@ -2,7 +2,6 @@
 
 The purpose of this app is to split expenses among a group. When using Payback, you can create a settlement (also called a pool), add users, and enter expenses. Later on, you will be able to calculate how much each person owes the others in the group and carry out the payment.
 
-
 ## Architecture and Design
 
 - [System Architecture](../docs/release2/arcitechture-diagram.png) - Complete class structure and relationships
@@ -26,8 +25,13 @@ The purpose of this app is to split expenses among a group. When using Payback, 
 ### Current Interface Features
 
 The application provides a modern JavaFX interface with:
+
 - **Pool Management**: Create, view, and manage expense pools
+  
 - **User Management**: Add and manage participants in pools
+  
 - **Expense Tracking**: Record and categorize shared expenses
+  
 - **Settlement Calculation**: Automatic calculation of who owes whom
+  
 - **Data Persistence**: Automatic saving and loading of pool data
