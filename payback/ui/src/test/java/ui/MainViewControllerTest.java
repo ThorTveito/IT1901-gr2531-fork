@@ -3,12 +3,12 @@
  * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
  * robust testing coverage and proper UI component verification.
  */
+
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
@@ -90,15 +90,14 @@ public class MainViewControllerTest extends ApplicationTest {
     
     @Test
     void testButtonsAreClickable() {
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         // Test that buttons respond to clicks (they should not be disabled)
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertTrue(!newPoolButton.isDisabled(), "Create New Pool button should be enabled");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertTrue(!activePoolButton.isDisabled(), "View Active Pools button should be enabled");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertTrue(!appInfoButton.isDisabled(), "App Info button should be enabled");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertTrue(!poolHistoryButton.isDisabled(), "Pool History button should be enabled");
     }
     
@@ -112,7 +111,7 @@ public class MainViewControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUILayout() {
+    void testUiLayout() {
         // Test that all expected UI components are present
         assertNotNull(lookup("Create New Pool").query(), "Create New Pool button should be present");
         assertNotNull(lookup("View Active Pools").query(), "View Active Pools button should be present");
@@ -138,15 +137,14 @@ public class MainViewControllerTest extends ApplicationTest {
         
         // Test that controller methods can be called (testing the navigation logic)
         // We're not actually clicking to avoid navigation, but testing the setup
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         // Verify all buttons are accessible after navigation service setup
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertNotNull(newPoolButton, "New Pool button should be accessible");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertNotNull(activePoolButton, "Active Pool button should be accessible");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertNotNull(appInfoButton, "App Info button should be accessible");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertNotNull(poolHistoryButton, "Pool History button should be accessible");
     }
     
@@ -169,19 +167,17 @@ public class MainViewControllerTest extends ApplicationTest {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
-
         assertNotNull(controller, "Controller should be accessible");
         
         // Verify buttons are clickable which would trigger the navigation methods
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-      
         // These buttons should be ready for interaction
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertTrue(!newPoolButton.isDisabled(), "New Pool button should be enabled");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertTrue(!activePoolButton.isDisabled(), "Active Pool button should be enabled");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertTrue(!appInfoButton.isDisabled(), "App Info button should be enabled");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertTrue(!poolHistoryButton.isDisabled(), "Pool History button should be enabled");
     }
     
@@ -192,13 +188,12 @@ public class MainViewControllerTest extends ApplicationTest {
         controller.setNavigationService(service);
         
         Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         assertTrue(newPoolButton.isFocusTraversable(), "New Pool button should be focusable");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertTrue(activePoolButton.isFocusTraversable(), "Active Pool button should be focusable");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertTrue(appInfoButton.isFocusTraversable(), "App Info button should be focusable");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertTrue(poolHistoryButton.isFocusTraversable(), "Pool History button should be focusable");
         
         assertNotNull(newPoolButton.getOnAction(), "New Pool button should have action handler");
@@ -280,9 +275,9 @@ public class MainViewControllerTest extends ApplicationTest {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         
         // Click the button (this will print to console but not navigate)
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         clickOn(poolHistoryButton);
         WaitForAsyncUtils.waitForFxEvents();
         
@@ -295,13 +290,13 @@ public class MainViewControllerTest extends ApplicationTest {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         
         // Test button accessibility without clicking to avoid navigation issues
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertNotNull(newPoolButton, "New Pool button should exist");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertNotNull(activePoolButton, "Active Pool button should exist");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertNotNull(appInfoButton, "App Info button should exist");
         
         // All buttons should be functional
@@ -315,15 +310,14 @@ public class MainViewControllerTest extends ApplicationTest {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         // Verify all buttons have action handlers
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertNotNull(newPoolButton.getOnAction(), "New Pool button should have action handler");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertNotNull(activePoolButton.getOnAction(), "Active Pool button should have action handler");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertNotNull(appInfoButton.getOnAction(), "App Info button should have action handler");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertNotNull(poolHistoryButton.getOnAction(), "Pool History button should have action handler");
     }
     
@@ -351,15 +345,15 @@ public class MainViewControllerTest extends ApplicationTest {
     
     @Test
     void testButtonVisibilityAndEnabling() {
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         
         // Test initial state
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertTrue(newPoolButton.isVisible(), "New Pool button should be visible");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertTrue(activePoolButton.isVisible(), "Active Pool button should be visible");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertTrue(appInfoButton.isVisible(), "App Info button should be visible");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertTrue(poolHistoryButton.isVisible(), "Pool History button should be visible");
         
         assertTrue(!newPoolButton.isDisabled(), "New Pool button should be enabled");
@@ -372,13 +366,12 @@ public class MainViewControllerTest extends ApplicationTest {
     void testControllerWithoutNavigationService() {
         // Test buttons exist even without navigation service set
         Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         assertNotNull(newPoolButton, "New Pool button should exist");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertNotNull(activePoolButton, "Active Pool button should exist");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertNotNull(appInfoButton, "App Info button should exist");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertNotNull(poolHistoryButton, "Pool History button should exist");
         
         // Buttons should be visible but may not function without service
@@ -387,15 +380,14 @@ public class MainViewControllerTest extends ApplicationTest {
     
     @Test
     void testButtonFocusability() {
-        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
-        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
-        Button appInfoButton = lookup("App Info").queryAs(Button.class);
-        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
-        
         // Test that buttons can receive focus
+        Button newPoolButton = lookup("Create New Pool").queryAs(Button.class);
         assertTrue(newPoolButton.isFocusTraversable(), "New Pool button should be focusable");
+        Button activePoolButton = lookup("View Active Pools").queryAs(Button.class);
         assertTrue(activePoolButton.isFocusTraversable(), "Active Pool button should be focusable");
+        Button appInfoButton = lookup("App Info").queryAs(Button.class);
         assertTrue(appInfoButton.isFocusTraversable(), "App Info button should be focusable");
+        Button poolHistoryButton = lookup("#poolHistoryButton").queryAs(Button.class);
         assertTrue(poolHistoryButton.isFocusTraversable(), "Pool History button should be focusable");
     }
     

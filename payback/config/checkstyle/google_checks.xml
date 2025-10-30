@@ -23,7 +23,13 @@
     <property name="fileNamePattern" value="module\-info\.java$"/>
   </module>
 
+
   <module name="SuppressWarningsFilter"/>
+
+  <!-- Exempt test classes from LineLength check -->
+  <module name="SuppressionFilter">
+    <property name="file" value="config/checkstyle/suppressions.xml"/>
+  </module>
 
   <!-- https://checkstyle.org/filters/suppressionfilter.html -->
   <module name="SuppressionFilter">
