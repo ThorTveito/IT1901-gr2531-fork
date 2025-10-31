@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import core.Pool;
 import core.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,10 +12,16 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-// REMOVE this: import persistence.FileHandler;
 import ui.services.NavigationService;
-import ui.services.api.PoolClient;   // <-- NEW
+import ui.services.api.PoolClient;
 
+/**
+ * Controller for the "Create New Pool" view in the Payback app.
+ *
+ * <p>Handles user input for pool name and participants, manages the participant list,
+ * and communicates with the backend via a {@link ui.services.api.PoolClient} to create new pools.
+ * Supports form clearing, navigation, and success feedback.
+ */
 public class NewPoolController {
 
     private final List<User> participants = new ArrayList<>();
@@ -30,19 +35,30 @@ public class NewPoolController {
     @FXML private Label successLabel;
 
     private NavigationService navigationService;
-
-    // <-- NEW: injected REST client
     private PoolClient poolClient;
 
+    /**
+     * Sets the navigation service for this controller.
+     *
+     * @param navigationService the navigation service instance
+     */
     public void setNavigationService(NavigationService navigationService) {
         this.navigationService = navigationService;
     }
 
-    // <-- NEW: setter for REST client
+    /**
+     * Sets the pool client used to communicate with the backend.
+     *
+     * @param poolClient the pool client instance
+     */
     public void setPoolClient(PoolClient poolClient) {
         this.poolClient = poolClient;
     }
 
+    /**
+     * Initializes the controller after FXML loading.
+     * Clears and hides the success label if present.
+     */
     @FXML
     private void initialize() {
         if (successLabel != null) {
@@ -52,10 +68,16 @@ public class NewPoolController {
         }
     }
 
+    /**
+     * Handles the action of adding a participant to the pool.
+     * Adds the participant to the list and updates the UI.
+     */
     @FXML
     private void handleAddParticipant() {
         String name = participantNameField.getText().trim();
-        if (name.isEmpty()) return;
+        if (name.isEmpty()) {
+            return;
+        }
 
         User newUser = new User(UUID.randomUUID().toString(), name);
         participants.add(newUser);
@@ -75,6 +97,10 @@ public class NewPoolController {
         participantNameField.clear();
     }
 
+    /**
+     * Handles the action of creating a new pool.
+     * Validates input, sends the create request to the backend, and shows feedback.
+     */
     @FXML
     private void handleCreatePool() {
         String poolName = poolNameField.getText().trim();
@@ -84,7 +110,6 @@ public class NewPoolController {
         }
 
         try {
-            // --- CALL REST SERVER instead of FileHandler.savePool ---
             List<String> participantNames = participants.stream()
                     .map(User::getName)
                     .toList();
@@ -92,8 +117,10 @@ public class NewPoolController {
             poolClient.createPool(poolName, participantNames);
 
 
-            System.out.println("Created pool via server: " + poolName +
-                " with " + participants.size() + " participants.");
+            System.out.println("Created pool via server: "
+                + poolName
+                + " with "
+                + participants.size() + " participants.");
 
             cleanForm();
 
@@ -109,12 +136,19 @@ public class NewPoolController {
         }
     }
 
+    /**
+     * Handles the action of the back button.
+     * Clears the form and navigates back to the main view.
+     */
     @FXML
     private void handleBackButton() {
         cleanForm();
         navigationService.navigateTo(NavigationService.MAIN_VIEW);
     }
 
+    /**
+     * Clears all form fields and participant list in the UI.
+     */
     public void cleanForm() {
         poolNameField.clear();
         participantNameField.clear();

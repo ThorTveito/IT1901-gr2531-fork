@@ -68,7 +68,7 @@ public class PoolHistoryController {
     card.setPrefWidth(300);
     card.setMaxWidth(300);
 
-        // Header
+    // Header
     VBox header = new VBox(4);
     header.setStyle("-fx-padding: 0 0 8 0; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;");
         Label title = new Label(pool.getName());
@@ -76,7 +76,6 @@ public class PoolHistoryController {
         header.getChildren().add(title);
 
         // Participants section (expandable)
-        VBox participantsSection = new VBox(6);
         Label participantsHeader = new Label("▶ Participants (" + pool.getUsers().size() + ")");
         participantsHeader.getStyleClass().add("expandable-header");
         VBox participantsContent = new VBox(4);
@@ -89,14 +88,14 @@ public class PoolHistoryController {
             participantsContent.getChildren().add(l);
         }
         participantsHeader.setOnMouseClicked(e -> toggle(participantsHeader, participantsContent));
+        VBox participantsSection = new VBox(6);
         participantsSection.getChildren().addAll(participantsHeader, participantsContent);
 
         // Expenses section (expandable)
-        VBox expensesSection = new VBox(6);
         Label expensesHeader = new Label("▶ Expenses (" + pool.getExpenses().size() + ")");
         expensesHeader.getStyleClass().add("expandable-header");
         VBox expensesContent = new VBox(8);
-    expensesContent.setPadding(new Insets(0, 0, 0, 0));
+        expensesContent.setPadding(new Insets(0, 0, 0, 0));
         expensesContent.setVisible(false);
         expensesContent.setManaged(false);
         for (Expense ex : pool.getExpenses()) {
@@ -107,6 +106,7 @@ public class PoolHistoryController {
             expensesContent.getChildren().add(item);
         }
         expensesHeader.setOnMouseClicked(e -> toggle(expensesHeader, expensesContent));
+        VBox expensesSection = new VBox(6);
         expensesSection.getChildren().addAll(expensesHeader, expensesContent);
 
         // Total section

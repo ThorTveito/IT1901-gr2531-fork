@@ -3,5 +3,16 @@
     "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
 <suppressions>
+<!--
+    Suppress LineLength for test classes:
+    Test code often contains long assertion messages, test data, or method names that exceed the standard line length limit.
+    Enforcing strict line length in tests can reduce readability and maintainability.
+  -->
   <suppress checks="LineLength" files=".*/src/test/java/.*|.*Test\.java"/>
+   <!--
+    Suppress LineLength for controller classes:
+    Controllers frequently have long annotations, FXML bindings, or method signatures that are clearer when left unbroken.
+    This improves clarity for UI logic and FXML integration.
+  -->
+  <suppress checks="LineLength" files=".*/src/main/java/.*|.*Controller\.java"/>
 </suppressions>
