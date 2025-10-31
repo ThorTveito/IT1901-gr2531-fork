@@ -10,9 +10,8 @@ import java.util.Map;
  * Settler class handles the settlement logic for expense pools. It calculates
  * who owes money to whom and generates transactions to settle all debts with
  * the minimum number of payments.
- * 
- * <p>
- * The settlement algorithm works by:
+ *
+ * <p>The settlement algorithm works by:
  * <ul>
  * <li>Calculating net balances for each user (who owes vs who is owed)</li>
  * <li>Pairing the largest debtor with the largest creditor</li>
@@ -41,9 +40,8 @@ public class Settler {
 
   /**
    * Handles the logic of who should pay who to settle all expenses in the pool.
-   * 
-   * <p>
-   * This method implements a greedy algorithm that minimizes the number of
+   *
+   * <p>This method implements a greedy algorithm that minimizes the number of
    * transactions by always pairing the user with the highest debt with the user
    * owed the most money. The algorithm continues until all debts are settled.
    *
@@ -53,8 +51,13 @@ public class Settler {
     calculate();
     
     while (!creditors.isEmpty() && !debtors.isEmpty()) {
-        User mostDebt = Collections.max(debtors.entrySet(), Map.Entry.comparingByValue()).getKey();
-        User mostCredit = Collections.max(creditors.entrySet(), Map.Entry.comparingByValue()).getKey();
+        User mostDebt = Collections
+            .max(debtors.entrySet(), Map.Entry.comparingByValue())
+            .getKey();
+
+        User mostCredit = Collections
+            .max(creditors.entrySet(), Map.Entry.comparingByValue())
+            .getKey();
 
         double debtAmount = debtors.get(mostDebt);
         double creditAmount = creditors.get(mostCredit);
@@ -107,7 +110,8 @@ public class Settler {
         double sharePerPerson = amount / participants.size();
 
         for (User participant : participants) {
-            userBalances.put(participant, userBalances.getOrDefault(participant, 0.0) - sharePerPerson);
+            userBalances
+            .put(participant, userBalances.getOrDefault(participant, 0.0) - sharePerPerson);
         }
 
         userBalances.put(paidBy, userBalances.getOrDefault(paidBy, 0.0) + amount);
