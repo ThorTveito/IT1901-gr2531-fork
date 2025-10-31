@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for test generation.
  * Quality control: Code reviewed and all tests verified to pass.
  */
+
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -11,6 +12,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Transaction} class.
+ *
+ * <p>Verifies correct construction, validation, and accessor methods for Transaction objects.
+ * Covers edge cases such as zero/negative amounts and invalid sender/receiver.
+ */
 public class TranscationTest {
   
   private User user1;

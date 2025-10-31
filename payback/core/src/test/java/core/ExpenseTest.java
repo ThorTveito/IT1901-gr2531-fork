@@ -3,6 +3,7 @@
  * AI: Claude Sonnet 3.5 used for comprehensive test generation.
  * Quality control: Code reviewed and all tests verified to pass.
  */
+
 package core;
 
 import java.util.ArrayList;
@@ -17,6 +18,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Expense} class.
+ *
+ * <p>Verifies correct construction, validation, and participant logic for Expense objects.
+ * Covers edge cases for invalid input, participant management, and amount handling.
+ */
 public class ExpenseTest {
 
   private User user1;

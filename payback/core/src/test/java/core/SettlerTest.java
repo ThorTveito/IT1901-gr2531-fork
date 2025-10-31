@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for complex settlement calculation tests.
  * Quality control: Code reviewed and tests verified to pass.
  */
+
 package core;
 
 import java.util.Arrays;
@@ -15,6 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Settler} class.
+ *
+ * <p>Verifies settlement calculation logic, transaction balancing, and edge cases for group expenses.
+ * Covers scenarios with multiple users, expenses, and complex settlements.
+ */
 public class SettlerTest {
 
     private User vilde;
@@ -35,20 +42,20 @@ public class SettlerTest {
     pool = new Pool("pool1", "Test Pool", users);
   }
 
-    // Helper method to create expenses
+      // Helper method to create expenses
       private Expense createExpense(String id, String name, double amount, User paidBy,
           User... participants) {
           return new Expense(id, name, amount, paidBy, Arrays.asList(participants));
   }
 
-    // Helper method to verify transaction amounts sum to zero
+      // Helper method to verify transaction amounts sum to zero
       private void verifyTransactionBalance(List<Transaction> transactions) {
           double totalSent = transactions.stream().mapToDouble(Transaction::getAmount).sum();
           double totalReceived = transactions.stream().mapToDouble(Transaction::getAmount).sum();
           assertEquals(totalSent, totalReceived, 0.01, "Total sent should equal total received");
   }
 
-    // Helper method to find transaction between two users
+      // Helper method to find transaction between two users
       private Transaction findTransaction(List<Transaction> transactions, User sender,
           User receiver) {
           return transactions.stream()

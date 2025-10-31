@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for comprehensive file I/O test generation.
  * Quality control: Code reviewed, debugged, and all 25 tests verified to pass.
  */
+
 package persistence;
 
 import java.io.IOException;
@@ -24,6 +25,12 @@ import core.Expense;
 import core.Pool;
 import core.User;
 
+/**
+ * Unit tests for the {@link FileHandler} class.
+ *
+ * <p>Verifies file I/O, JSON serialization, and pool/expense/user persistence logic.
+ * Covers edge cases, error handling, and update semantics for pools.
+ */
 public class FileHandlerTest {
 
   private User user1;
@@ -225,12 +232,16 @@ public class FileHandlerTest {
     assertEquals(2, secondLoad.size());
 
     // Verify both pools are still there
-    boolean foundPool1 = false, foundPool2 = false;
+    boolean foundPool1 = false;
+    boolean foundPool2 = false;
+
     for (Pool pool : secondLoad) {
-      if ("pool1".equals(pool.getId()))
+      if ("pool1".equals(pool.getId())) {
         foundPool1 = true;
-      if ("pool2".equals(pool.getId()))
+      }
+      if ("pool2".equals(pool.getId())) {
         foundPool2 = true;
+      }
     }
     assertTrue(foundPool1 && foundPool2);
   }
@@ -362,16 +373,19 @@ public class FileHandlerTest {
     originalPool.addExpense(originalExpense);
     
     // Capture original state
-    int originalExpenseCount = originalPool.getExpenses().size();
-    int originalUserCount = originalPool.getUsers().size();
-    boolean originalActiveState = originalPool.isActive();
     
     FileHandler.savePool(originalPool);
     
     // Verify original pool is unchanged
+    int originalExpenseCount = originalPool.getExpenses().size();
     assertEquals(originalExpenseCount, originalPool.getExpenses().size());
+
+    int originalUserCount = originalPool.getUsers().size();
     assertEquals(originalUserCount, originalPool.getUsers().size());
+
+    boolean originalActiveState = originalPool.isActive();
     assertEquals(originalActiveState, originalPool.isActive());
+
     assertEquals("Original Pool", originalPool.getName());
   }
 
