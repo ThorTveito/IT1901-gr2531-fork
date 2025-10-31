@@ -66,27 +66,64 @@ The application will open at [http://localhost:3000](http://localhost:3000)
 ## Repository Structure
 
 ```text
-├── .github/                # GitHub workflows
-├── .vscode/                # Editor/IDE settings for team consistency
-├── docs/                   # Documentation (release notes, ai-tools.md, etc.)
-│   └── release1/               # First release docs
+├── .github/                    # GitHub workflows
+├── .vscode/                    # Editor/IDE settings
+├── CONTRIBUTING.md             # Collaboration guidelines
+├── devfile.yaml                # Eclipse Che configuration
+├── docs/                       # Documentation
+│   ├── release1/               # First release docs
 │   └── release2/               # Second release docs
-├── payback/                # Main project source code
-│   ├── core/                   # Core logic module
-│   │   ├── src/main/java/core/     # Business logic and entities
-│   │   └── src/test/java/          # Unit tests
-│   ├── ui/                     # Old JavaFx App
-│   │   ├── src/main/java/ui/       # JavaFX controllers
-│   │   ├── src/main/resources/     # FXML files and resources
-│   │   └── src/test/java/          # UI tests
+│   └── release3/               # Third release docs
+├── payback/                    # Main project source code
 │   ├── config/                 # Configuration files
-│   │   ├── checkstyle/             # Checkstyle configuration
-│   │   └── spotbugs/               # SpotBugs configuration
-│   └── pom.xml                 # Main Maven configuration
-├── .gitignore
-├── CONTRIBUTING.md           # Collaboration guidelines
-├── devfile.yaml              # Eclipse Che configuration
-└── README.md                 # Root-level README (project overview, structure, setup)
+│   │   ├── checkstyle/         # Checkstyle configuration
+│   │   └── spotbugs/           # SpotBugs configuration
+│   ├── core/                   # Core logic module
+│   │   ├── pom.xml
+│   │   ├── README.md
+│   │   └── src/
+│   │       ├── main/java/core/     # Business logic and entities
+│   │       └── test/java/          # Unit tests
+│   ├── coverage/               # Coverage reports
+│   │   ├── pom.xml
+│   │   └── target/
+│   ├── docs/                   # Module-specific documentation
+│   │   └── images/
+│   ├── persistence/            # Persistence module
+│   │   ├── pom.xml
+│   │   ├── README.md
+│   │   └── src/
+│   ├── server/                 # Backend server module
+│   │   ├── data/
+│   │   ├── pom.xml
+│   │   └── src/
+│   ├── ui/                     # Old JavaFX App
+│   │   ├── pom.xml
+│   │   ├── README.md
+│   │   └── src/
+│   │       ├── main/java/ui/       # JavaFX controllers
+│   │       ├── main/resources/     # FXML files and resources
+│   │       └── test/java/          # UI tests
+│   ├── web-client/             # React web client
+│   │   ├── node/               # Node binaries
+│   │   ├── node_modules/
+│   │   ├── package.json
+│   │   ├── pom.xml
+│   │   ├── public/
+│   │   ├── README.md
+│   │   ├── src/
+│   │   │   ├── App.tsx
+│   │   │   ├── components/
+│   │   │   ├── hooks/
+│   │   │   ├── pages/
+│   │   │   ├── services/
+│   │   │   └── styles/
+│   │   └── tsconfig.json
+│   ├── pom.xml                 # Main Maven configuration
+│   ├── README.md
+│   └── USER_STORIES.md
+├── README.md                   # Root-level README
+└── .gitignore
 ```
 ## Documentation
 
