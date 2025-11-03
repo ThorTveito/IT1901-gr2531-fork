@@ -65,9 +65,9 @@ public class TranscationTest {
     User sender = new User("1", "Alice");
     User receiver = new User("1", "Alice");
     
-    // Since User class doesn't override equals(), these are different object instances
-    // So this should NOT throw an exception (they are different objects in memory)
-    assertDoesNotThrow(() -> new Transaction(sender, receiver, 50.0));
+    assertThrows(IllegalArgumentException.class, 
+    () -> new Transaction(sender, receiver, 50.0),
+    "Expected exception when sender and receiver have same ID");
   }
   
   @Test
@@ -75,9 +75,9 @@ public class TranscationTest {
     User sender = new User("1", "Alice");
     User receiver = new User("1", "Bob"); // Same ID, different name
     
-    // Since User class doesn't override equals(), these are different object instances
-    // So this should NOT throw an exception
-    assertDoesNotThrow(() -> new Transaction(sender, receiver, 50.0));
+    assertThrows(IllegalArgumentException.class, 
+      () -> new Transaction(sender, receiver, 50.0),
+      "Expected exception when sender and receiver have same ID, even if names differ");
   }
   
   @Test
