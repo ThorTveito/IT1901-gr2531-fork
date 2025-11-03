@@ -1,46 +1,142 @@
-# Getting Started with Create React App
+# Payback Web Client
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based web application for managing shared expenses and settlements. This web client provides an interface for creating expense pools, tracking spending, and calculating settlements among group members.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Pool Management**: Create and manage expense pools with multiple participants
+- **Active Pools**: View and interact with ongoing expense pools
+- **Pool History**: Browse previously settled pools
+- **Expense Tracking**: Add and categorize expenses within pools
+- **Settlement Calculation**: Automatically calculate who owes whom
 
-### `npm start`
+## Technology Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 19.2.0** - UI framework
+- **TypeScript 4.9.5** - Type-safe JavaScript
+- **React Router DOM 7.9.4** - Client-side routing
+- **Lucide React** - Icon library
+- **React Scripts 5.0.1** - Build tooling (Create React App)
+- **Testing Library** - Comprehensive testing utilities
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+web-client/
+├── public/              # Static assets
+│   ├── index.html      # HTML template
+│   ├── manifest.json   # PWA manifest
+│   └── robots.txt      # Search engine configuration
+├── src/
+│   ├── components/     # Reusable UI components
+│   │   ├── ActivePoolCard.tsx
+│   │   ├── Header.tsx
+│   │   ├── MainCard.tsx
+│   │   └── PoolHistoryCard.tsx
+│   ├── pages/          # Page components
+│   │   ├── HomePage.tsx
+│   │   ├── ActivePoolsPage.tsx
+│   │   ├── NewPoolPage.tsx
+│   │   ├── PoolHistoryPage.tsx
+│   │   └── PoolDetailsPage.tsx
+│   ├── services/       # API service layer
+│   │   └── poolService.ts
+│   ├── styles/         # CSS styling
+│   ├── hooks/          # Custom React hooks
+│   ├── assets/         # Images and static resources
+│   ├── App.tsx         # Main application component
+│   ├── App.css         # Application styles
+│   └── index.tsx       # Application entry point
+├── package.json        # Project dependencies
+├── tsconfig.json       # TypeScript configuration
+└── pom.xml            # Maven configuration (for integration)
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v16 or higher)
+- npm or yarn package manager
+- Payback REST API server running (default: `http://localhost:8080`)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Navigate to the web-client directory:
+```bash
+cd payback/web-client
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Running the Application
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Start the development server:
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The application will open in your default browser at [http://localhost:3000](http://localhost:3000).
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Available Scripts
 
-## Learn More
+- **`npm start`** - Runs the app in development mode
+- **`npm test`** - Launches the test runner in interactive watch mode
+- **`npm run build`** - Builds the app for production to the `build` folder
+- **`npm run eject`** - Ejects from Create React App (one-way operation)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## API Configuration
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The web client communicates with the Payback REST API server. The API base URL is automatically configured:
+
+- **Local Development**: `http://localhost:8080/api`
+- **Production**: Uses `REACT_APP_API_BASE_URL` environment variable
+
+### Environment Variables
+
+Create a `.env` file in the web-client root directory for custom configuration:
+
+```env
+REACT_APP_API_BASE_URL=http://your-api-server-url
+```
+
+## API Service
+
+The `poolService` provides methods for interacting with the backend:
+
+- `getAllPools()` - Fetch all expense pools
+- `getPoolById(id)` - Fetch a specific pool by ID
+- `createPool(name, participants)` - Create a new pool
+- `updatePool(pool)` - Update an existing pool
+- `settlePool(poolId)` - Calculate and settle a pool
+
+## Testing
+
+Run the test suite:
+```bash
+npm test
+```
+
+Tests are written using:
+- Jest (test runner)
+- React Testing Library (component testing)
+- @testing-library/user-event (user interaction simulation)
+
+## Integration with Backend
+
+This web client is designed to work with the Payback REST API server. Ensure the server is running before starting the web client:
+
+1. Start the REST API server (port 8080)
+2. Start the web client (port 3000)
+3. The web client will automatically connect to the API
+
+
+## Related Documentation
+
+- [Main Payback Documentation](../README.md)
+- [User Stories](../USER_STORIES.md)
+- [REST API Server](../server/README.md)
+
