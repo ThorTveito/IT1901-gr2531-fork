@@ -37,7 +37,8 @@ export default function PoolHistoryCard({ pool }: PoolHistoryCardProps) {
 
     const [expandedSections, setExpandedSections] = useState({
         participants: false,
-        expenses: false
+        expenses: false,
+        transactions: false
     });
 
     const total = pool.expenses.reduce((sum, expense) => sum + expense.amount, 0);
@@ -89,6 +90,31 @@ export default function PoolHistoryCard({ pool }: PoolHistoryCardProps) {
                                 <span>${expense.amount.toFixed(2)} ({expense.name} paid by {expense.paidBy.name})</span>
                             </div>
                         ))}
+                    </div>
+                )}
+            </div>
+
+            <div className="box-transactions">
+                <h3 onClick={() => toggleSection('transactions')}
+                    className="expandable-header">
+                    <span className="toggle-icon">
+                        {expandedSections.transactions ? '▼' : '▶'}
+                    </span>
+                    Transactions ({pool.transactions.length})
+                </h3>
+                {expandedSections.transactions && (
+                    <div className="expandable-content">
+                        {pool.transactions.length > 0 ? (
+                            pool.transactions.map((transaction, index) => (
+                                <div key={index} className="transaction-item">
+                                    <span>
+                                        {transaction.sender.name} → {transaction.receiver.name}: ${transaction.amount.toFixed(2)}
+                                    </span>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="no-items">No settlements yet</p>
+                        )}
                     </div>
                 )}
             </div>
