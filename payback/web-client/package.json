@@ -1,5 +1,6 @@
 {
   "name": "web-client",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -26,12 +27,6 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
   "browserslist": {
     "production": [
       ">0.2%",
@@ -45,6 +40,7 @@
     ]
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@typescript-eslint/eslint-plugin": "^5.59.0",
     "@typescript-eslint/parser": "^5.59.0",
     "eslint": "^8.57.0",
