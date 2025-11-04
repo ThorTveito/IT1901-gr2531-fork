@@ -3,6 +3,7 @@
  * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
  * robust testing coverage and proper UI component verification.
  */
+
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,7 +47,7 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIComponentsExist() {
+    void testUiComponentsExist() {
         // Check that essential UI components are present
         ScrollPane scrollPane = lookup("#poolsScrollPane").query();
         assertNotNull(scrollPane, "Pools scroll pane should exist");
@@ -193,7 +194,7 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIElementsAfterLoad() {
+    void testUiElementsAfterLoad() {
         // Load pools and verify UI elements are still accessible
         Platform.runLater(() -> {
             controller.loadAndDisplayActivePools();
@@ -327,7 +328,7 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIConsistencyAfterOperations() {
+    void testUiConsistencyAfterOperations() {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
@@ -350,7 +351,6 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     
     @Test
     void testPoolContainerClearing() {
-        VBox poolsContainer = lookup("#poolsContainer").query();
         
         // Load pools multiple times to test clearing
         Platform.runLater(() -> {
@@ -364,6 +364,7 @@ public class ActivePoolsControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         
         // Container should handle clearing properly
+        VBox poolsContainer = lookup("#poolsContainer").query();
         assertNotNull(poolsContainer, "Container should remain accessible");
         assertTrue(poolsContainer.isVisible(), "Container should remain visible");
     }
@@ -407,23 +408,21 @@ public class ActivePoolsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIElementProperties() {
-        // Test detailed properties of UI elements
-        Button backButton = lookup("#backButton").query();
-        VBox poolsContainer = lookup("#poolsContainer").query();
-        ScrollPane scrollPane = lookup("#poolsScrollPane").query();
-        
+    void testUiElementProperties() {
         // Back button properties
+        Button backButton = lookup("#backButton").query();
         assertTrue(backButton.isVisible(), "Back button should be visible");
         assertTrue(backButton.isManaged(), "Back button should be managed");
         assertFalse(backButton.isDisabled(), "Back button should be enabled");
         assertTrue(backButton.isFocusTraversable(), "Back button should be focusable");
         
         // Container properties
+        VBox poolsContainer = lookup("#poolsContainer").query();
         assertTrue(poolsContainer.isVisible(), "Container should be visible");
         assertTrue(poolsContainer.isManaged(), "Container should be managed");
         
         // Scroll pane properties
+        ScrollPane scrollPane = lookup("#poolsScrollPane").query();
         assertTrue(scrollPane.isVisible(), "Scroll pane should be visible");
         assertTrue(scrollPane.isManaged(), "Scroll pane should be managed");
         assertNotNull(scrollPane.getContent(), "Scroll pane should have content");
@@ -454,8 +453,6 @@ public class ActivePoolsControllerTest extends ApplicationTest {
         controller.setNavigationService(service);
         
         // Test interaction states
-        Button backButton = lookup("#backButton").query();
-        VBox poolsContainer = lookup("#poolsContainer").query();
         
         // Load pools
         Platform.runLater(() -> {
@@ -464,7 +461,9 @@ public class ActivePoolsControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         
         // Test that components can be interacted with
+        Button backButton = lookup("#backButton").query();
         assertTrue(backButton.isFocusTraversable(), "Back button should accept focus");
+        VBox poolsContainer = lookup("#poolsContainer").query();
         assertTrue(poolsContainer.isVisible(), "Container should be visible for interaction");
         
         // Test focus on back button

@@ -56,6 +56,7 @@ public class PoolDetailsController {
     
     /**
      * Sets the navigation service for this controller.
+     *
      * @param navigationService the navigation service to set
      */
     public void setNavigationService(NavigationService navigationService) {
@@ -77,7 +78,9 @@ public class PoolDetailsController {
      * Displays detailed information about the current pool.
      */
     private void displayPoolDetails() {
-        if (currentPool == null) return;
+        if (currentPool == null) {
+            return;
+        }
         
         poolDetailsTitle.setText(currentPool.getName());
         
@@ -272,23 +275,22 @@ public class PoolDetailsController {
      */
     @FXML
     private void handleAddExpense() {
-        String expenseName = expenseNameField.getText().trim();
-        String amountStr = expenseAmountField.getText().trim();
-        String paidByName = paidByComboBox.getValue();
-        
         expenseFeedbackLabel.setText("");
         
         // Validation
+        String expenseName = expenseNameField.getText().trim();
         if (expenseName.isEmpty()) {
             showExpenseFeedback("Please enter an expense name.", true);
             return;
         }
         
+        String amountStr = expenseAmountField.getText().trim();
         if (amountStr.isEmpty()) {
             showExpenseFeedback("Please enter an amount.", true);
             return;
         }
         
+        String paidByName = paidByComboBox.getValue();
         if (paidByName == null || paidByName.isEmpty()) {
             showExpenseFeedback("Please select who paid for this expense.", true);
             return;
@@ -372,7 +374,7 @@ public class PoolDetailsController {
     
     /**
      * Shows feedback message for expense operations.
-     * 
+     *
      * @param message the message to display
      * @param isError whether this is an error message
      */
@@ -387,7 +389,7 @@ public class PoolDetailsController {
     
     /**
      * Shows feedback message to the user.
-     * 
+     *
      * @param message the message to display
      * @param isError whether this is an error message
      */

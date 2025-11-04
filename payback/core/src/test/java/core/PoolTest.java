@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for test generation.
  * Quality control: Code reviewed and tests verified to pass.
  */
+
 package core;
 
 import java.util.ArrayList;
@@ -15,6 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Pool} class.
+ *
+ * <p>Verifies correct construction, user/expense management, and pool state logic.
+ * Covers edge cases for adding/removing users and expenses, and pool activation status.
+ */
 public class PoolTest {
 
   private Pool pool;

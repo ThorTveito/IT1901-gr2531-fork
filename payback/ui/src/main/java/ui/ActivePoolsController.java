@@ -79,9 +79,9 @@ public class ActivePoolsController {
      */
     private VBox createPoolCard(Pool pool) {
         VBox card = new VBox(10);
-        card.setStyle("-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; " +
-                     "-fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; " +
-                     "-fx-padding: 15;");
+        card.setStyle("-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; " 
+                    + "-fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; " 
+                    + "-fx-padding: 15;");
         card.setPrefWidth(300);
         card.setMaxWidth(300);
         
@@ -93,7 +93,9 @@ public class ActivePoolsController {
         List<User> users = pool.getUsers(); // We go through every user linked to the pool and add them to the string.
         for (int i = 0; i < users.size(); i++) {
             participantsText.append(users.get(i).getName());
-            if (i < users.size() - 1) participantsText.append(", ");
+            if (i < users.size() - 1) {
+               participantsText.append(", "); 
+            } 
         }
         Label participants = new Label(participantsText.toString());
         participants.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666;");
