@@ -9,7 +9,7 @@ jest.mock('../hooks/usePoolData');
 jest.mock('../components/Header', () => () => <header>Header</header>);
 jest.mock('../components/ActivePoolCard', () => ({ pool }: any) => <div data-testid={`pool-card-${pool.id}`}>{pool.name}</div>);
 
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import ActivePoolsPage from './ActivePoolsPage';
 import { usePoolData } from '../hooks/usePoolData';
 
@@ -121,7 +121,7 @@ describe('ActivePoolsPage', () => {
         '404 Not Found'
       ];
       
-      testCases.forEach(errorMessage => {
+      for (const errorMessage of testCases) {
         const refetch = jest.fn();
         (usePoolData as jest.Mock).mockReturnValue({ 
           isLoading: false, 
@@ -133,7 +133,7 @@ describe('ActivePoolsPage', () => {
         const { unmount } = render(<ActivePoolsPage />);
         expect(screen.getByText(new RegExp(`error: ${errorMessage}`, 'i'))).toBeInTheDocument();
         unmount();
-      });
+      }
     });
   });
 

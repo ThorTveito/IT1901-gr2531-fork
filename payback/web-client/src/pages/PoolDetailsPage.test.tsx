@@ -4,9 +4,18 @@
  * robust testing coverage and proper UI component verification.
  */
 
-// Mock poolService and Header
+// Mock poolService, Header, and react-router-dom
 jest.mock('../services/poolService');
 jest.mock('../components/Header', () => () => <header>Header</header>);
+
+// Mock react-router-dom
+const mockNavigate = jest.fn();
+const mockUseParams = jest.fn();
+
+jest.mock('react-router-dom', () => ({
+  useParams: () => mockUseParams(),
+  useNavigate: () => mockNavigate,
+}));
 
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import PoolDetailsPage from './PoolDetailsPage';
@@ -24,6 +33,9 @@ const samplePool = {
 describe('PoolDetailsPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    // Set default mock values
+    mockUseParams.mockReturnValue({ poolId: '1' });
+    mockNavigate.mockClear();
   });
 
   describe('Component Initialization and Loading', () => {
@@ -115,9 +127,6 @@ describe('PoolDetailsPage', () => {
     it('handles save errors gracefully', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockRejectedValue(new Error('Save failed'));
-      
-      // Mock alert to prevent actual alert dialogs in tests
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -125,9 +134,7 @@ describe('PoolDetailsPage', () => {
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/save/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('Failed to save pool changes'));
-      
-      alertSpy.mockRestore();
+      await waitFor(() => expect(screen.getByText('Failed to save pool changes')).toBeInTheDocument());
     });
   });
 
@@ -162,7 +169,6 @@ describe('PoolDetailsPage', () => {
 
     it('validates empty participant names on save', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -171,16 +177,13 @@ describe('PoolDetailsPage', () => {
       fireEvent.click(screen.getByText(/add participant/i));
       fireEvent.click(screen.getByText(/save/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith(
+      await waitFor(() => expect(screen.getByText(
         'User names cannot be empty. Please provide a name for all participants.'
-      ));
-      
-      alertSpy.mockRestore();
+      )).toBeInTheDocument());
     });
 
     it('validates duplicate participant names on save', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -190,11 +193,9 @@ describe('PoolDetailsPage', () => {
       fireEvent.change(participantInputs[1], { target: { value: 'Alice' } }); // Duplicate Alice
       fireEvent.click(screen.getByText(/save/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith(
+      await waitFor(() => expect(screen.getByText(
         'Duplicate user name found: "Alice". All user names must be unique.'
-      ));
-      
-      alertSpy.mockRestore();
+      )).toBeInTheDocument());
     });
   });
 
@@ -212,21 +213,17 @@ describe('PoolDetailsPage', () => {
 
     it('validates expense name is required', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       
       fireEvent.click(screen.getByText(/add expense/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('Expense name cannot be empty'));
-      
-      alertSpy.mockRestore();
+      await waitFor(() => expect(screen.getByText('Expense name cannot be empty')).toBeInTheDocument());
     });
 
     it('validates expense amount is greater than 0', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -235,16 +232,13 @@ describe('PoolDetailsPage', () => {
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.click(screen.getByText(/add expense/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith(
+      await waitFor(() => expect(screen.getByText(
         'Please enter a valid amount greater than 0'
-      ));
-      
-      alertSpy.mockRestore();
+      )).toBeInTheDocument());
     });
 
     it('validates payer is selected', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -255,16 +249,13 @@ describe('PoolDetailsPage', () => {
       fireEvent.change(amountInput, { target: { value: '50' } });
       fireEvent.click(screen.getByText(/add expense/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith(
+      await waitFor(() => expect(screen.getByText(
         'Please select who paid for this expense'
-      ));
-      
-      alertSpy.mockRestore();
+      )).toBeInTheDocument());
     });
 
     it('validates at least one participant is selected', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
@@ -278,11 +269,9 @@ describe('PoolDetailsPage', () => {
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
       fireEvent.click(screen.getByText(/add expense/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith(
+      await waitFor(() => expect(screen.getByText(
         'Please select at least one participant for this expense'
-      ));
-      
-      alertSpy.mockRestore();
+      )).toBeInTheDocument());
     });
   });
 
@@ -337,24 +326,20 @@ describe('PoolDetailsPage', () => {
     it('handles settlement errors gracefully', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.settlePool as jest.Mock).mockRejectedValue(new Error('Settlement failed'));
-      const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
 
       fireEvent.click(screen.getByText(/settle/i));
 
-      await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('Failed to settle pool'));
-      
-      alertSpy.mockRestore();
+      await waitFor(() => expect(screen.getByText('Failed to settle pool')).toBeInTheDocument());
     });
   });
 
   describe('Edge Cases and Error Handling', () => {
     it('handles missing poolId parameter', async () => {
       // Mock useParams to return undefined poolId  
-      const { useParams } = require('react-router-dom');
-      useParams.mockReturnValue({ poolId: undefined });
+      mockUseParams.mockReturnValue({ poolId: undefined });
       
       render(<PoolDetailsPage />);
       

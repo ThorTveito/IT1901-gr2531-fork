@@ -1,0 +1,456 @@
+import { renderHook, waitFor } from '@testing-library/react';
+import { usePoolData } from './usePoolData';
+import { poolService } from '../services/poolService';
+
+// Mock the poolService
+jest.mock('../services/poolService', () => ({
+  poolService: {
+    getAllPools: jest.fn(),
+  },
+}));
+
+const mockPoolService = poolService as jest.Mocked<typeof poolService>;
+
+// Sample test data
+const samplePools = [
+  {
+    id: 'pool-1',
+    name: 'Active Pool 1',
+    active: true,
+    users: [
+      { id: 'user-1', name: 'Alice' },
+      { id: 'user-2', name: 'Bob' }
+    ],
+    expenses: [
+      {
+        id: 'expense-1',
+        name: 'Dinner',
+        amount: 50,
+        paidBy: { id: 'user-1', name: 'Alice' },
+        participants: [
+          { id: 'user-1', name: 'Alice' },
+          { id: 'user-2', name: 'Bob' }
+        ]
+      }
+    ],
+    transactions: []
+  },
+  {
+    id: 'pool-2',
+    name: 'Active Pool 2',
+    active: true,
+    users: [
+      { id: 'user-3', name: 'Charlie' }
+    ],
+    expenses: [],
+    transactions: []
+  },
+  {
+    id: 'pool-3',
+    name: 'Inactive Pool 1',
+    active: false,
+    users: [
+      { id: 'user-1', name: 'Alice' },
+      { id: 'user-4', name: 'David' }
+    ],
+    expenses: [
+      {
+        id: 'expense-2',
+        name: 'Hotel',
+        amount: 200,
+        paidBy: { id: 'user-1', name: 'Alice' },
+        participants: [
+          { id: 'user-1', name: 'Alice' },
+          { id: 'user-4', name: 'David' }
+        ]
+      }
+    ],
+    transactions: [
+      {
+        sender: { id: 'user-4', name: 'David' },
+        receiver: { id: 'user-1', name: 'Alice' },
+        amount: 100
+      }
+    ]
+  }
+];
+
+describe('usePoolData', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    // Mock console.error to avoid test output noise
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  describe('Initial State', () => {
+    it('should initialize with correct default values', async () => {
+      mockPoolService.getAllPools.mockResolvedValue([]);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      // Initial state should be loading
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.error).toBe(null);
+      expect(result.current.pools).toEqual([]);
+      expect(result.current.activePools).toEqual([]);
+      expect(result.current.inactivePools).toEqual([]);
+      expect(typeof result.current.refetch).toBe('function');
+    });
+  });
+
+  describe('Successful Data Loading', () => {
+    it('should load pools successfully', async () => {
+      mockPoolService.getAllPools.mockResolvedValue(samplePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.pools).toEqual(samplePools);
+      expect(result.current.error).toBe(null);
+      expect(mockPoolService.getAllPools).toHaveBeenCalledTimes(1);
+    });
+
+    it('should separate active and inactive pools correctly', async () => {
+      mockPoolService.getAllPools.mockResolvedValue(samplePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.activePools).toHaveLength(2);
+      expect(result.current.inactivePools).toHaveLength(1);
+      
+      expect(result.current.activePools[0].name).toBe('Active Pool 1');
+      expect(result.current.activePools[1].name).toBe('Active Pool 2');
+      expect(result.current.inactivePools[0].name).toBe('Inactive Pool 1');
+    });
+
+    it('should handle empty pool data', async () => {
+      mockPoolService.getAllPools.mockResolvedValue([]);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.pools).toEqual([]);
+      expect(result.current.activePools).toEqual([]);
+      expect(result.current.inactivePools).toEqual([]);
+      expect(result.current.error).toBe(null);
+    });
+
+    it('should handle pools with only active pools', async () => {
+      const onlyActivePools = samplePools.filter(pool => pool.active);
+      mockPoolService.getAllPools.mockResolvedValue(onlyActivePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.activePools).toHaveLength(2);
+      expect(result.current.inactivePools).toHaveLength(0);
+    });
+
+    it('should handle pools with only inactive pools', async () => {
+      const onlyInactivePools = samplePools.filter(pool => !pool.active);
+      mockPoolService.getAllPools.mockResolvedValue(onlyInactivePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.activePools).toHaveLength(0);
+      expect(result.current.inactivePools).toHaveLength(1);
+    });
+  });
+
+  describe('Error Handling', () => {
+    it('should handle API errors with Error objects', async () => {
+      const errorMessage = 'Network connection failed';
+      mockPoolService.getAllPools.mockRejectedValue(new Error(errorMessage));
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.error).toBe(errorMessage);
+      expect(result.current.pools).toEqual([]);
+      expect(result.current.activePools).toEqual([]);
+      expect(result.current.inactivePools).toEqual([]);
+      expect(console.error).toHaveBeenCalledWith('Error loading pools:', expect.any(Error));
+    });
+
+    it('should handle API errors with non-Error objects', async () => {
+      const errorMessage = 'Something went wrong';
+      mockPoolService.getAllPools.mockRejectedValue(errorMessage);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.error).toBe('Failed to load pool');
+      expect(result.current.pools).toEqual([]);
+      expect(console.error).toHaveBeenCalledWith('Error loading pools:', errorMessage);
+    });
+
+    it('should handle network timeout errors', async () => {
+      const timeoutError = new Error('Request timeout');
+      timeoutError.name = 'TimeoutError';
+      mockPoolService.getAllPools.mockRejectedValue(timeoutError);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.error).toBe('Request timeout');
+      expect(result.current.pools).toEqual([]);
+    });
+
+    it('should handle server errors (500, 404, etc.)', async () => {
+      const serverError = new Error('Server returned 500');
+      mockPoolService.getAllPools.mockRejectedValue(serverError);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.error).toBe('Server returned 500');
+    });
+  });
+
+  describe('Refetch Functionality', () => {
+    it('should refetch data when refetch is called', async () => {
+      // Initial load
+      mockPoolService.getAllPools.mockResolvedValueOnce([]);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.pools).toEqual([]);
+      expect(mockPoolService.getAllPools).toHaveBeenCalledTimes(1);
+      
+      // Refetch with new data
+      mockPoolService.getAllPools.mockResolvedValueOnce(samplePools);
+      
+      result.current.refetch();
+      
+      await waitFor(() => {
+        expect(result.current.pools).toEqual(samplePools);
+      });
+      
+      expect(mockPoolService.getAllPools).toHaveBeenCalledTimes(2);
+    });
+
+    it('should set loading state during refetch', async () => {
+      mockPoolService.getAllPools.mockResolvedValue([]);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      // Start refetch with delay
+      mockPoolService.getAllPools.mockResolvedValue([]);
+      
+      result.current.refetch();
+      
+      // Should be loading during refetch
+      expect(result.current.isLoading).toBe(true);
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+    });
+
+    it('should clear previous error when refetching', async () => {
+      // Initial error
+      mockPoolService.getAllPools.mockRejectedValueOnce(new Error('Initial error'));
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.error).toBe('Initial error');
+      });
+      
+      // Successful refetch
+      mockPoolService.getAllPools.mockResolvedValueOnce(samplePools);
+      
+      result.current.refetch();
+      
+      await waitFor(() => {
+        expect(result.current.error).toBe(null);
+        expect(result.current.pools).toEqual(samplePools);
+      });
+    });
+
+    it('should handle refetch errors correctly', async () => {
+      // Initial successful load
+      mockPoolService.getAllPools.mockResolvedValueOnce(samplePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.pools).toEqual(samplePools);
+      });
+      
+      // Refetch with error
+      mockPoolService.getAllPools.mockRejectedValueOnce(new Error('Refetch failed'));
+      
+      result.current.refetch();
+      
+      await waitFor(() => {
+        expect(result.current.error).toBe('Refetch failed');
+        expect(result.current.isLoading).toBe(false);
+      });
+    });
+  });
+
+  describe('Loading States', () => {
+    it('should manage loading state correctly during initial load', async () => {
+      let resolvePromise: (value: any[]) => void;
+      const promise = new Promise<any[]>(resolve => {
+        resolvePromise = resolve;
+      });
+      
+      mockPoolService.getAllPools.mockReturnValue(promise);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      // Should be loading initially
+      expect(result.current.isLoading).toBe(true);
+      
+      // Resolve the promise
+      resolvePromise!(samplePools);
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.pools).toEqual(samplePools);
+    });
+
+    it('should set loading to false even when error occurs', async () => {
+      mockPoolService.getAllPools.mockRejectedValue(new Error('Load failed'));
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.error).toBe('Load failed');
+    });
+  });
+
+  describe('Data Filtering Logic', () => {
+    it('should correctly filter mixed active/inactive pools', async () => {
+      const mixedPools = [
+        { ...samplePools[0], active: true },
+        { ...samplePools[1], active: false },
+        { ...samplePools[2], active: true }
+      ];
+      
+      mockPoolService.getAllPools.mockResolvedValue(mixedPools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.activePools).toHaveLength(2);
+      expect(result.current.inactivePools).toHaveLength(1);
+      expect(result.current.activePools[0].active).toBe(true);
+      expect(result.current.activePools[1].active).toBe(true);
+      expect(result.current.inactivePools[0].active).toBe(false);
+    });
+
+    it('should maintain reference equality when pools data changes', async () => {
+      mockPoolService.getAllPools.mockResolvedValue(samplePools);
+      
+      const { result, rerender } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      const firstActivePools = result.current.activePools;
+      const firstInactivePools = result.current.inactivePools;
+      
+      // Rerender should not change references if data hasn't changed
+      rerender();
+      
+      expect(result.current.activePools).toBe(firstActivePools);
+      expect(result.current.inactivePools).toBe(firstInactivePools);
+    });
+  });
+
+  describe('Edge Cases', () => {
+    it('should handle pools with undefined active property', async () => {
+      const poolsWithUndefinedActive = [
+        { ...samplePools[0], active: undefined as any }
+      ];
+      
+      mockPoolService.getAllPools.mockResolvedValue(poolsWithUndefinedActive);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      // undefined should be treated as falsy, so pool goes to inactive
+      expect(result.current.activePools).toHaveLength(0);
+      expect(result.current.inactivePools).toHaveLength(1);
+    });
+
+    it('should handle large datasets efficiently', async () => {
+      const largePools = Array.from({ length: 1000 }, (_, i) => ({
+        id: `pool-${i}`,
+        name: `Pool ${i}`,
+        active: i % 2 === 0,
+        users: [],
+        expenses: [],
+        transactions: []
+      }));
+      
+      mockPoolService.getAllPools.mockResolvedValue(largePools);
+      
+      const { result } = renderHook(() => usePoolData());
+      
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+      });
+      
+      expect(result.current.pools).toHaveLength(1000);
+      expect(result.current.activePools).toHaveLength(500);
+      expect(result.current.inactivePools).toHaveLength(500);
+    });
+  });
+});
