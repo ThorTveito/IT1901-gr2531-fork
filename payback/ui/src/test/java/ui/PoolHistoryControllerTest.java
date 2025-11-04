@@ -2,7 +2,6 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
@@ -25,7 +24,9 @@ public class PoolHistoryControllerTest extends ApplicationTest {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/views/PoolHistoryView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass()
+        .getResource("/ui/views/PoolHistoryView.fxml"));
+
         Parent root = loader.load();
         controller = loader.getController();
 
@@ -50,7 +51,7 @@ public class PoolHistoryControllerTest extends ApplicationTest {
     }
 
     @Test
-    void testUIComponentsExist() {
+    void testUiComponentsExist() {
         // Back button
         Button backButton = lookup("Back").queryAs(Button.class);
         assertNotNull(backButton, "Back button should exist");

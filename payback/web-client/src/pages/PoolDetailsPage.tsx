@@ -28,6 +28,13 @@ export default function PoolDetailsPage() {
     paidById: "",
     participantIds: [] as string[],
   });
+  const [editErrors, setEditErrors] = useState({
+    poolName: "",
+    users: "",
+    expenses: "",
+  });
+  const [addExpenseError, setAddExpenseError] = useState("");
+  const [settleError, setSettleError] = useState("");
 
   useEffect(() => {
     if (poolId) {
@@ -52,20 +59,33 @@ export default function PoolDetailsPage() {
 
   const handleSave = async () => {
     if (pool) {
+      setEditErrors({ poolName: "", users: "", expenses: "" });
+
+      // Validate pool name
+      if (!editForm.name.trim()) {
+        setEditErrors((prev) => ({
+          ...prev,
+          poolName: "Pool name cannot be empty",
+        }));
+        return;
+      }
+
       // Validate users: no empty names, all unique
       const userNames = new Set<string>();
       for (const user of editForm.users) {
         const trimmedName = user.name.trim();
         if (!trimmedName) {
-          alert(
-            "User names cannot be empty. Please provide a name for all participants."
-          );
+          setEditErrors((prev) => ({
+            ...prev,
+            users: "User names cannot be empty. Please provide a name for all participants.",
+          }));
           return;
         }
         if (userNames.has(trimmedName)) {
-          alert(
-            `Duplicate user name found: "${trimmedName}". All user names must be unique.`
-          );
+          setEditErrors((prev) => ({
+            ...prev,
+            users: `Duplicate user name found: "${trimmedName}". All user names must be unique.`,
+          }));
           return;
         }
         userNames.add(trimmedName);
@@ -76,29 +96,40 @@ export default function PoolDetailsPage() {
       for (const expense of editForm.expenses) {
         const trimmedName = expense.name.trim();
         if (!trimmedName) {
-          alert(
-            "Expense names cannot be empty. Please provide a name for all expenses."
-          );
+          setEditErrors((prev) => ({
+            ...prev,
+            expenses: "Expense names cannot be empty. Please provide a name for all expenses.",
+          }));
           return;
         }
         if (expenseNames.has(trimmedName)) {
-          alert(
-            `Duplicate expense name found: "${trimmedName}". All expense names must be unique.`
-          );
+          setEditErrors((prev) => ({
+            ...prev,
+            expenses: `Duplicate expense name found: "${trimmedName}". All expense names must be unique.`,
+          }));
           return;
         }
         expenseNames.add(trimmedName);
 
         if (expense.amount <= 0) {
-          alert(`Expense "${trimmedName}" must have an amount greater than 0.`);
+          setEditErrors((prev) => ({
+            ...prev,
+            expenses: `Expense "${trimmedName}" must have an amount greater than 0.`,
+          }));
           return;
         }
         if (!expense.paidBy) {
-          alert(`Expense "${trimmedName}" must have a payer.`);
+          setEditErrors((prev) => ({
+            ...prev,
+            expenses: `Expense "${trimmedName}" must have a payer.`,
+          }));
           return;
         }
         if (!expense.participants || expense.participants.length === 0) {
-          alert(`Expense "${trimmedName}" must have at least one participant.`);
+          setEditErrors((prev) => ({
+            ...prev,
+            expenses: `Expense "${trimmedName}" must have at least one participant.`,
+          }));
           return;
         }
       }
@@ -125,7 +156,10 @@ export default function PoolDetailsPage() {
         console.log("Pool saved successfully:", updatedPool);
       } catch (error) {
         console.error("Failed to save pool:", error);
-        alert("Failed to save pool changes");
+        setEditErrors((prev) => ({
+          ...prev,
+          expenses: "Failed to save pool changes",
+        }));
       }
     }
   };
@@ -144,6 +178,9 @@ export default function PoolDetailsPage() {
         i === index ? { ...user, name } : user
       ),
     }));
+    if (editErrors.users) {
+      setEditErrors((prev) => ({ ...prev, users: "" }));
+    }
   };
 
   const removeParticipant = (index: number) => {
@@ -154,21 +191,23 @@ export default function PoolDetailsPage() {
   };
 
   const addExpense = async () => {
+    setAddExpenseError("");
+
     const trimmedName = newExpense.name.trim();
     if (!trimmedName) {
-      alert("Expense name cannot be empty");
+      setAddExpenseError("Expense name cannot be empty");
       return;
     }
     if (!newExpense.amount || parseFloat(newExpense.amount) <= 0) {
-      alert("Please enter a valid amount greater than 0");
+      setAddExpenseError("Please enter a valid amount greater than 0");
       return;
     }
     if (!newExpense.paidById) {
-      alert("Please select who paid for this expense");
+      setAddExpenseError("Please select who paid for this expense");
       return;
     }
     if (newExpense.participantIds.length === 0) {
-      alert("Please select at least one participant for this expense");
+      setAddExpenseError("Please select at least one participant for this expense");
       return;
     }
 
@@ -181,7 +220,7 @@ export default function PoolDetailsPage() {
       currentExpenses.map((e) => e.name.trim())
     );
     if (existingExpenseNames.has(trimmedName)) {
-      alert(
+      setAddExpenseError(
         `An expense named "${trimmedName}" already exists. Please use a unique name.`
       );
       return;
@@ -193,7 +232,7 @@ export default function PoolDetailsPage() {
       newExpense.participantIds.includes(u.id)
     );
     if (!paidByUser) {
-      alert("Invalid payer selected");
+      setAddExpenseError("Invalid payer selected");
       return;
     }
 
@@ -223,7 +262,7 @@ export default function PoolDetailsPage() {
           expenses: [...prev.expenses, expense],
         }));
       } catch (error) {
-        alert("Failed to save expense");
+        setAddExpenseError("Failed to save expense");
         return;
       }
     }
@@ -260,6 +299,8 @@ export default function PoolDetailsPage() {
   const handleSettlePool = async () => {
     if (!poolId) return;
     
+    setSettleError("");
+    
     try {
       const transactions = await poolService.settlePool(poolId);
       if (pool) {
@@ -268,7 +309,7 @@ export default function PoolDetailsPage() {
       setSettlements(transactions);
     } catch (error) {
       console.error("Error settling pool:", error);
-      alert("Failed to settle pool");
+      setSettleError("Failed to settle pool");
     }
   };
 
@@ -318,6 +359,9 @@ export default function PoolDetailsPage() {
             )}
           </div>
         </div>
+        {settleError && (
+          <div className="error-message">{settleError}</div>
+        )}
       </div>
 
       <div className="pool-content">
@@ -329,10 +373,16 @@ export default function PoolDetailsPage() {
               <input
                 type="text"
                 value={editForm.name}
-                onChange={(e) =>
-                  setEditForm((prev) => ({ ...prev, name: e.target.value }))
-                }
+                onChange={(e) => {
+                  setEditForm((prev) => ({ ...prev, name: e.target.value }));
+                  if (editErrors.poolName) {
+                    setEditErrors((prev) => ({ ...prev, poolName: "" }));
+                  }
+                }}
               />
+              {editErrors.poolName && (
+                <div className="error-message">{editErrors.poolName}</div>
+              )}
             </div>
 
             <div className="form-section">
@@ -342,6 +392,9 @@ export default function PoolDetailsPage() {
                   + Add Participant
                 </button>
               </div>
+              {editErrors.users && (
+                <div className="error-message">{editErrors.users}</div>
+              )}
               {editForm.users.map((user, index) => (
                 <div key={user.id} className="participant-edit">
                   <input
@@ -361,6 +414,9 @@ export default function PoolDetailsPage() {
               <div className="section-header">
                 <h2>Expenses ({editForm.expenses.length})</h2>
               </div>
+              {editErrors.expenses && (
+                <div className="error-message">{editErrors.expenses}</div>
+              )}
 
               {/* Existing Expenses List */}
               {editForm.expenses.map((expense) => (
@@ -440,6 +496,9 @@ export default function PoolDetailsPage() {
               <>
                 <div className="expense-form">
                   <h2>Add New Expense</h2>
+                  {addExpenseError && (
+                    <div className="error-message">{addExpenseError}</div>
+                  )}
                   <div className="expense-inputs">
                     <div>
                       <label htmlFor="expenseName">Name: </label>
@@ -449,9 +508,10 @@ export default function PoolDetailsPage() {
                         type="text"
                         placeholder="e.g: concert tickets"
                         value={newExpense.name}
-                        onChange={(e) =>
-                          setNewExpense((prev) => ({ ...prev, name: e.target.value }))
-                        }
+                        onChange={(e) => {
+                          setNewExpense((prev) => ({ ...prev, name: e.target.value }));
+                          if (addExpenseError) setAddExpenseError("");
+                        }}
                       />
                     </div>
                     <div>
@@ -463,12 +523,13 @@ export default function PoolDetailsPage() {
                         placeholder="e.g: 1700"
                         step="0.01"
                         value={newExpense.amount}
-                        onChange={(e) =>
+                        onChange={(e) => {
                           setNewExpense((prev) => ({
                             ...prev,
                             amount: e.target.value,
-                          }))
-                        }
+                          }));
+                          if (addExpenseError) setAddExpenseError("");
+                        }}
                       />
                     </div>
                   </div>
@@ -477,12 +538,13 @@ export default function PoolDetailsPage() {
                     <label>Paid by:</label>
                     <select
                       value={newExpense.paidById}
-                      onChange={(e) =>
+                      onChange={(e) => {
                         setNewExpense((prev) => ({
                           ...prev,
                           paidById: e.target.value,
-                        }))
-                      }
+                        }));
+                        if (addExpenseError) setAddExpenseError("");
+                      }}
                     >
                       <option value="">Select payer</option>
                       {(isEditing ? editForm.users : pool.users).map((user) => (

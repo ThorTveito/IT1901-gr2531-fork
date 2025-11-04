@@ -3,6 +3,7 @@
  * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
  * robust testing coverage and proper UI component verification.
  */
+
 package ui;
 
 import java.util.ArrayList;
@@ -91,7 +92,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIComponentsExist() {
+    void testUiComponentsExist() {
         // Test that all main UI components exist
         assertNotNull(lookup("#poolDetailsTitle").query(), "Pool details title should exist");
         assertNotNull(lookup("#backButton").query(), "Back button should exist");
@@ -166,17 +167,17 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testExpenseFormInteraction() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         
         // Fill in expense form
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         clickOn(expenseNameField);
         write("Lunch");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("25.50");
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         
         WaitForAsyncUtils.waitForFxEvents();
@@ -294,23 +295,22 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testExpenseFormCompleteSubmission() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        ComboBox<?> paidByComboBox = lookup("#paidByComboBox").queryAs(ComboBox.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
-        
         // Fill complete expense form
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         clickOn(expenseNameField);
         write("Test Dinner");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("25.50");
         
         // Select first available option in combo box (should be populated with participants)
+        ComboBox<?> paidByComboBox = lookup("#paidByComboBox").queryAs(ComboBox.class);
         clickOn(paidByComboBox);
         // The combo box should have participants from the test pool
         WaitForAsyncUtils.waitForFxEvents();
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         WaitForAsyncUtils.waitForFxEvents();
         
@@ -321,17 +321,17 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testExpenseAmountValidation() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         
         // Test invalid amount
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         clickOn(expenseNameField);
         write("Test Expense");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("invalid_amount");
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         WaitForAsyncUtils.waitForFxEvents();
         
@@ -342,17 +342,16 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testNegativeExpenseAmountValidation() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
-        
         // Test negative amount
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         clickOn(expenseNameField);
         write("Test Expense");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("-10.00");
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         WaitForAsyncUtils.waitForFxEvents();
         
@@ -363,17 +362,17 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testZeroExpenseAmountValidation() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         
         // Test zero amount
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         clickOn(expenseNameField);
         write("Test Expense");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("0.00");
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         WaitForAsyncUtils.waitForFxEvents();
         
@@ -384,18 +383,18 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     @Test
     void testExpenseNameValidation() {
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         
         // Test empty expense name
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("25.00");
         
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         WaitForAsyncUtils.waitForFxEvents();
         
         // Form should handle empty name validation
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         assertTrue(expenseNameField.getText().isEmpty(),
                   "Empty expense name should be handled by validation");
     }
@@ -475,9 +474,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     @Test
     void testFormFieldInteractions() {
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
-        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        
+    
         // Test that all fields accept input by setting text directly
         Platform.runLater(() -> {
             participantNameField.setText("Test");
@@ -485,12 +482,14 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         assertEquals("Test", participantNameField.getText(), "Participant field should accept input");
         
+        TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
         Platform.runLater(() -> {
             expenseNameField.setText("Expense");
         });
         WaitForAsyncUtils.waitForFxEvents();
         assertEquals("Expense", expenseNameField.getText(), "Expense name field should accept input");
         
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         Platform.runLater(() -> {
             expenseAmountField.setText("100");
         });
@@ -511,8 +510,8 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         
         // Should handle whitespace-only input
-        assertTrue(participantNameField.getText().trim().isEmpty() || 
-                  participantNameField.getText().equals("   "),
+        assertTrue(participantNameField.getText().trim().isEmpty() 
+                || participantNameField.getText().equals("   "),
                   "Whitespace-only participant input should be handled");
     }
     
@@ -520,7 +519,6 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     void testAddDuplicateParticipant() {
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
         Button addParticipantButton = lookup("#addParticipantButton").queryAs(Button.class);
-        Label feedbackLabel = lookup("#participantFeedbackLabel").queryAs(Label.class);
         
         // Try to add a participant with same name as existing user (case insensitive)
         clickOn(participantNameField);
@@ -530,6 +528,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents();
         
         // Should show error feedback
+        Label feedbackLabel = lookup("#participantFeedbackLabel").queryAs(Label.class);
         assertNotNull(feedbackLabel, "Feedback label should exist");
     }
     
@@ -663,14 +662,14 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     @Test
     void testAddExpenseWithoutPayer() {
         TextField expenseNameField = lookup("#expenseNameField").queryAs(TextField.class);
-        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
-        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
-        
-        // Test without selecting payer
         clickOn(expenseNameField);
         write("Dinner");
+        
+        TextField expenseAmountField = lookup("#expenseAmountField").queryAs(TextField.class);
         clickOn(expenseAmountField);
         write("50.00");
+
+        Button addExpenseButton = lookup("#addExpenseButton").queryAs(Button.class);
         clickOn(addExpenseButton);
         
         WaitForAsyncUtils.waitForFxEvents();
@@ -771,7 +770,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIComponentVisibility() {
+    void testUiComponentVisibility() {
         // Test all major UI components are visible
         assertTrue(lookup("#poolDetailsTitle").query().isVisible(), "Pool title should be visible");
         assertTrue(lookup("#participantsDisplay").query().isVisible(), "Participants display should be visible");

@@ -7,7 +7,7 @@ import java.util.List;
  * Represents an expense that can be shared among multiple users in a pool.
  * An expense has an amount that was paid by one user but can be split among participants.
  */
-public class Expense{
+public class Expense {
   private String id;
   private String name;
   private double amount;
@@ -16,7 +16,7 @@ public class Expense{
   
   /**
    * Creates a new expense with the specified details.
-   * 
+   *
    * @param id unique identifier for the expense
    * @param name descriptive name of the expense
    * @param amount the total amount of the expense
@@ -62,22 +62,26 @@ public class Expense{
   public String getId() {
     return id;
   }
+
   public String getName() {
     return name;
   }
+
   public double getAmount() {
     return amount;
   }
+
   public User getPaidBy() {
     return paidBy;
   }
+
   public List<User> getParticipants() {
     return new ArrayList<>(participants);
   }
 
   /**
    * Sets the id of this expense.
-   * 
+   *
    * @param id the new expense id
    */
   public void setId(String id) {
@@ -86,7 +90,7 @@ public class Expense{
 
   /**
    * Sets the name/description of this expense.
-   * 
+   *
    * @param name the new expense name
    * @throws IllegalArgumentException if name is null or blank
    */
@@ -99,7 +103,7 @@ public class Expense{
 
   /**
    * Sets the total amount of this expense.
-   * 
+   *
    * @param amount the new expense amount
    * @throws IllegalArgumentException if amount is negative
    */
@@ -112,7 +116,7 @@ public class Expense{
 
   /**
    * Sets the user who paid for this expense.
-   * 
+   *
    * @param paidBy the user who paid
    * @throws IllegalArgumentException if paidBy is null
    */
@@ -125,7 +129,7 @@ public class Expense{
 
   /**
    * Sets the list of users participating in this expense.
-   * 
+   *
    * @param participants the new list of participants
    * @throws IllegalArgumentException if participants is null or empty
    */
@@ -141,7 +145,7 @@ public class Expense{
 
   /**
    * Adds a user to the participants list if not already present.
-   * 
+   *
    * @param user the user to add as a participant
    * @throws IllegalArgumentException if user is null
    */
@@ -149,7 +153,7 @@ public class Expense{
     if (user == null) {
       throw new IllegalArgumentException("User cannot be null");
     }
-    if(!participants.contains(user)) {
+    if (!participants.contains(user)) {
       participants.add(user);
     }
   }
@@ -157,7 +161,7 @@ public class Expense{
   /**
    * Removes a user from the participants list if present.
    * At least one participant must remain in the expense.
-   * 
+   *
    * @param user the user to remove from participants
    * @throws IllegalArgumentException if user is null or if removing would leave no participants
    */
@@ -166,9 +170,9 @@ public class Expense{
       throw new IllegalArgumentException("User cannot be null");
     }
     if (participants.size() <= 1) {
-      throw new IllegalArgumentException("Cannot remove participant - at least one participant must remain");
+      throw new IllegalArgumentException("At least one participant required");
     }
-    if(participants.contains(user)) {
+    if (participants.contains(user)) {
       participants.remove(user);
     }
   }

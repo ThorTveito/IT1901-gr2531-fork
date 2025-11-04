@@ -74,7 +74,7 @@ public class Pool {
 
   /**
    * Sets the unique identifier for this pool.
-   * 
+   *
    * @param id the new pool ID
    * @throws IllegalArgumentException if id is null or blank
    */
@@ -87,7 +87,7 @@ public class Pool {
 
   /**
    * Sets the name of this pool.
-   * 
+   *
    * @param name the new pool name
    * @throws IllegalArgumentException if name is null or blank
    */
@@ -134,7 +134,7 @@ public class Pool {
 
   /**
    * Sets the list of users in this pool.
-   * 
+   *
    * @param users the new list of users
    * @throws IllegalArgumentException if users is null
    */
@@ -147,7 +147,7 @@ public class Pool {
 
   /**
    * Sets the list of expenses in this pool.
-   * 
+   *
    * @param expenses the new list of expenses
    * @throws IllegalArgumentException if expenses is null
    */
@@ -160,7 +160,7 @@ public class Pool {
 
   /**
    * Sets the list of transactions in this pool.
-   * 
+   *
    * @param transactions the new list of transactions
    * @throws IllegalArgumentException if transactions is null
    */

@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 4 used for test generation.
  * Comprehensive test coverage for AppInfoController UI functionality.
  */
+
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -116,7 +117,7 @@ public class AppInfoControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIComponentAccess() {
+    void testUiComponentAccess() {
         // Test that all UI components are accessible
         Button backButton = lookup("#backButton").query();
         assertNotNull(backButton, "Back button should be accessible");
@@ -249,7 +250,7 @@ public class AppInfoControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUIElementStability() {
+    void testUiElementStability() {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         
@@ -303,7 +304,7 @@ public class AppInfoControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testUILayoutStability() {
+    void testUiLayoutStability() {
         NavigationService service = NavigationService.getInstance();
         controller.setNavigationService(service);
         

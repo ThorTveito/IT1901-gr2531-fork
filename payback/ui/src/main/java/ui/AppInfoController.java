@@ -17,7 +17,8 @@ public class AppInfoController {
     private NavigationService navigationService;
     
     /**
-     * Sets the navigation service for this controller
+     * Sets the navigation service for this controller.
+     *
      * @param navigationService the navigation service to set
      */
     public void setNavigationService(NavigationService navigationService) {

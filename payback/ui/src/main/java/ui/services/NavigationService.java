@@ -18,8 +18,10 @@ import ui.PoolHistoryController;
 import ui.services.api.RestPoolClient;
 
 /**
- * Centralized navigation service for managing view transitions.
- * Handles loading FXML files, initializing controllers, and managing data flow between views.
+ * Service for managing navigation and view transitions in the Payback app.
+ *
+ * <p>Handles loading FXML files, initializing controllers, injecting dependencies,
+ * and passing data between views. Implements a singleton pattern for consistent navigation.
  */
 public class NavigationService {
     
@@ -43,6 +45,11 @@ public class NavigationService {
     
     private NavigationService() {}
     
+    /**
+     * Returns the singleton instance of the NavigationService.
+     *
+     * @return the singleton NavigationService instance
+     */
     public static synchronized NavigationService getInstance() {
         if (instance == null) {
             instance = new NavigationService();
@@ -52,6 +59,9 @@ public class NavigationService {
     
     /**
      * Initializes the navigation service with the primary stage.
+     * Sets up the main scene if not already present and sets the application title.
+     *
+     * @param primaryStage the primary JavaFX stage for the application
      */
     public void initialize(Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -66,14 +76,19 @@ public class NavigationService {
     }
     
     /**
-     * Navigates to the specified view.
+     * Navigates to the specified view by name.
+     *
+     * @param viewName the name of the view to navigate to
      */
     public void navigateTo(String viewName) {
         navigateTo(viewName, null);
     }
     
     /**
-     * Navigates to the specified view with data.
+     * Navigates to the specified view by name, optionally passing data to the controller.
+     *
+     * @param viewName the name of the view to navigate to
+     * @param data     optional data to pass to the view's controller
      */
     public void navigateTo(String viewName, Object data) {
         try {
@@ -160,7 +175,8 @@ public class NavigationService {
                 break;
             default:
                 // Unknown view name - no initialization needed
-                System.err.println("Warning: Unknown view name for controller initialization: " + viewName);
+                System.err.println("Warning: Unknown view name for controller initialization: " 
+                                    + viewName);
                 break;
         }
     }
@@ -195,6 +211,11 @@ public class NavigationService {
         }
     }
     
+    /**
+     * Returns the primary JavaFX stage used by the navigation service.
+     *
+     * @return the primary Stage
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }

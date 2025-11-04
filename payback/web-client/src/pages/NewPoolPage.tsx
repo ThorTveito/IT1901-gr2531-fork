@@ -16,12 +16,12 @@ export default function NewPoolPage() {
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (poolName.trim() == ""){
+    if (poolName.trim() === ""){
       setFeedback("Name of pool cannot be blank")
       return;
     }
 
-    if(participants.length == 0) {
+    if(participants.length === 0) {
       setFeedback("Add at least one participant")
       return;
     }
@@ -40,7 +40,7 @@ export default function NewPoolPage() {
   };
 
   const handleAddParticipant = () => {
-    if (participantInput.trim() == "") {
+    if (participantInput.trim() === "") {
       setFeedback("Name cannot be blank");
       return;
     }

@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for test generation.
  * Quality control: Code reviewed and all tests verified to pass.
  */
+
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -11,6 +12,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Transaction} class.
+ *
+ * <p>Verifies correct construction, validation, and accessor methods for Transaction objects.
+ * Covers edge cases such as zero/negative amounts and invalid sender/receiver.
+ */
 public class TranscationTest {
   
   private User user1;
@@ -65,9 +72,9 @@ public class TranscationTest {
     User sender = new User("1", "Alice");
     User receiver = new User("1", "Alice");
     
-    // Since User class doesn't override equals(), these are different object instances
-    // So this should NOT throw an exception (they are different objects in memory)
-    assertDoesNotThrow(() -> new Transaction(sender, receiver, 50.0));
+    assertThrows(IllegalArgumentException.class, 
+    () -> new Transaction(sender, receiver, 50.0),
+    "Expected exception when sender and receiver have same ID");
   }
   
   @Test
@@ -75,9 +82,9 @@ public class TranscationTest {
     User sender = new User("1", "Alice");
     User receiver = new User("1", "Bob"); // Same ID, different name
     
-    // Since User class doesn't override equals(), these are different object instances
-    // So this should NOT throw an exception
-    assertDoesNotThrow(() -> new Transaction(sender, receiver, 50.0));
+    assertThrows(IllegalArgumentException.class, 
+      () -> new Transaction(sender, receiver, 50.0),
+      "Expected exception when sender and receiver have same ID, even if names differ");
   }
   
   @Test
