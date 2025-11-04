@@ -1,0 +1,17 @@
+@startuml sequenceDiagram
+actor User
+participant "web-client (RestPoolClient)" as UI
+participant "Server (PoolsController)" as Server
+participant "Service (PoolService)" as Service
+participant "Persistence (FileHandler)" as Persistence
+
+User -> UI: Create Pool (name, participants)
+UI -> Server: POST /api/pools
+Server -> Service: create(name, participants)
+Service -> Persistence: savePool(pool)
+Persistence -> Persistence: Write pool to JSON file
+Persistence --> Service: Return success
+Service --> Server: Return created pool
+Server --> UI: HTTP 201 Created (pool details)
+UI --> User: Display success message
+@enduml
