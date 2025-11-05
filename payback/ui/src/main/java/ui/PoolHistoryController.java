@@ -14,7 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import persistence.FileHandler;
+import ui.services.api.PoolClient;
 import ui.services.NavigationService;
 
 /**
@@ -28,21 +28,32 @@ public class PoolHistoryController {
     @FXML private Button backButton;
 
     private NavigationService navigationService;
+    private PoolClient poolClient;
 
     public void setNavigationService(NavigationService navigationService) {
          this.navigationService = Objects.requireNonNull(navigationService, 
             "NavigationService cannot be null");
     }
 
+    public void setPoolClient(PoolClient poolClient) {
+        this.poolClient = Objects.requireNonNull(poolClient, "PoolClient cannot be null");
+    }
+
     /** Loads pools and renders the inactive ones as history cards. */
     public void loadAndDisplayHistory() {
+        if (poolClient == null) {
+        System.err.println("PoolHistoryController: PoolClient not set (injection missing).");
+        historyContainer.getChildren().setAll(new Label("Unable to load history (client not ready)."));
+        return;
+    }
         try {
-            List<Pool> allPools = FileHandler.loadPools();
+            List<Pool> allPools = poolClient.getPools();
             List<Pool> inactive = allPools.stream().filter(p -> !p.isActive()).toList();
             render(inactive);
-        } catch (IOException e) {
+        } catch (IOException | InterruptedException e) {
             historyContainer.getChildren().setAll(new Label("Failed to load pool history"));
             System.err.println("Error loading pools: " + e.getMessage());
+            Thread.currentThread().interrupt(); // safe if it was an InterruptedException
         }
     }
 

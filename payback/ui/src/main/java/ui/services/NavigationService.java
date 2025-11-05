@@ -172,8 +172,9 @@ public class NavigationService {
                 }
                 break;
             case POOL_HISTORY_VIEW:
-                if (controller instanceof PoolHistoryController) {
-                    ((PoolHistoryController) controller).setNavigationService(this);
+                if (controller instanceof PoolHistoryController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(new ui.services.api.RestPoolClient(apiBaseUrl));
                 }
                 break;
             default:
