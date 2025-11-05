@@ -1,6 +1,6 @@
 @startuml sequenceDiagram
 actor User
-participant "web-client (RestPoolClient)" as UI
+participant "web-client (poolService)" as UI
 participant "Server (PoolsController)" as Server
 participant "Service (PoolService)" as Service
 participant "Persistence (FileHandler)" as Persistence
