@@ -2,7 +2,19 @@
 
 ## Are Nikolai Pedersen
 
-avsnitt (maks 200 ord)
+- Persistence
+- JavaFX
+  - controller
+  - fxml
+- Tests
+  - JavaFX
+  - react (jest) w/ philgo
+- some yaml & pom & JSON shit file fixes in accordance to the other roles
+- A little documentation
+  - user stories
+  - AI-tools w/ philgo
+  - teamwork.md
+  - class diagram?
 
 ## Asgeir Jacobsen
 
