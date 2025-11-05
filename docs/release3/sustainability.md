@@ -1,4 +1,5 @@
 # Sustainability Reflection
+
 Although our app might seem like a small-scale financial tool that only touches the financial issues, it also touches on several broader sustainability aspects. These sustainability aspects are amoung other things social, environmental aned economic.
 
 ## Social Sustainability
@@ -19,7 +20,6 @@ When it comes to the economic part of sustainability, our app definitely support
 
 Our plan for the app is to make it a low-cost use for everyone so that most people can use the app and reduse the environmental emissions cumulative. By avoiding excessive data collection and other expences such as advertisement, we can hold the cost of running the app as low as possible.
 
----
 ## Summary
 
 To sum up, our app contributes to a sustainability with both social, environmental and economic apects. By making the users more aware of their spendings, and making the settlements fair, we both reduse potensial conflicts in groups and the total spending which leads to less environmental emissions. Everyone can use the app, which includes more people and therefore the cumulative environmental comissions redused becomes more.
