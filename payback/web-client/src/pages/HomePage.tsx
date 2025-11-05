@@ -1,6 +1,6 @@
-import "../styles/home.css";
-import paybackLogo from "../assets/logo.png";
-import MainCard from "../components/MainCard";
+import '../styles/home.css';
+import paybackLogo from '../assets/logo.png';
+import MainCard from '../components/MainCard';
 
 export default function HomePage() {
   return (

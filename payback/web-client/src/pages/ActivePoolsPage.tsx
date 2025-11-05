@@ -1,10 +1,12 @@
-import "../styles/poolhistory.css";
-import ActivePoolCard from "../components/ActivePoolCard";
-import { usePoolData } from "../hooks/usePoolData";
-import Header from "../components/Header";
+import '../styles/poolhistory.css';
+import ActivePoolCard from '../components/ActivePoolCard';
+import usePoolData from '../hooks/usePoolData';
+import Header from '../components/Header';
 
 export default function ActivePoolsPage() {
-  const { activePools, isLoading, error, refetch } = usePoolData();
+  const {
+    activePools, isLoading, error, refetch,
+  } = usePoolData();
 
   if (isLoading) {
     return (
@@ -18,8 +20,12 @@ export default function ActivePoolsPage() {
     return (
       <div className="page-container">
         <div className="error">
-          <p> Error: {error}</p>
-          <button onClick={refetch}>Try Again</button>
+          <p>
+            {' '}
+            Error:
+            {error}
+          </p>
+          <button type="button" onClick={refetch}>Try Again</button>
         </div>
       </div>
     );
@@ -30,8 +36,13 @@ export default function ActivePoolsPage() {
       <Header />
       <div className="page-container">
         <div>
-          <p>Active Pools Page ({activePools.length} pools)</p>
-          <button onClick={refetch}>Refresh</button>
+          <p>
+            Active Pools Page (
+            {activePools.length}
+            {' '}
+            pools)
+          </p>
+          <button type="button" onClick={refetch}>Refresh</button>
         </div>
         <div>
           {activePools.length === 0 ? (

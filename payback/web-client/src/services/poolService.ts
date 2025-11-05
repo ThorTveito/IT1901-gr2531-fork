@@ -26,21 +26,21 @@ interface Pool {
   active: boolean;
 }
 
-const API_BASE_URL = window.location.hostname.includes('che.stud.ntnu.no') ? `${process.env.REACT_APP_API_BASE_URL}/api` : "http://localhost:8080/api"
+const API_BASE_URL = window.location.hostname.includes('che.stud.ntnu.no') ? `${process.env.REACT_APP_API_BASE_URL}/api` : 'http://localhost:8080/api';
 
 export const poolService = {
   async getAllPools(): Promise<Pool[]> {
     try {
       const response = await fetch(`${API_BASE_URL}/pools`, {
-        mode: 'cors',          
-        credentials: 'omit'     
+        mode: 'cors',
+        credentials: 'omit',
       });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
       return await response.json();
     } catch (error) {
-      console.error("Failed to fetch pools:", error);
+      console.error('Failed to fetch pools:', error);
       throw error;
     }
   },
@@ -50,16 +50,16 @@ export const poolService = {
       const pools = await this.getAllPools();
       return pools.find((pool) => pool.id === id) || null;
     } catch (error) {
-      console.error("Failed to fetch pool by ID:", error);
+      console.error('Failed to fetch pool by ID:', error);
       throw error;
     }
   },
 
   async createPool(name: string, participants: string[]) {
     const response = await fetch(`${API_BASE_URL}/pools`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, participants: participants }),
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, participants }),
     });
 
     if (!response.ok) {
@@ -71,25 +71,25 @@ export const poolService = {
 
   async updatePool(pool: Pool) {
     const response = await fetch(`${API_BASE_URL}/pools/${pool.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(pool)
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(pool),
     });
 
-    if(!response.ok) {
+    if (!response.ok) {
       throw new Error(`Failed to update pool: ${response.status}`);
     }
 
     return response.json();
   },
 
-   async settlePool(poolId: string): Promise<Transaction[]> {
+  async settlePool(poolId: string): Promise<Transaction[]> {
     try {
       const response = await fetch(`${API_BASE_URL}/pools/${poolId}/settle`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         mode: 'cors',
-        credentials: 'omit'
+        credentials: 'omit',
       });
 
       if (!response.ok) {
@@ -98,11 +98,12 @@ export const poolService = {
 
       return await response.json();
     } catch (error) {
-      console.error("Failed to settle pool:", error);
+      console.error('Failed to settle pool:', error);
       throw error;
     }
-  }
+  },
 };
 
-
-export type { Pool, User, Expense, Transaction };
+export type {
+  Pool, User, Expense, Transaction,
+};
