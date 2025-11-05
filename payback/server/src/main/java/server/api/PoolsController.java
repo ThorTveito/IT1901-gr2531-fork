@@ -150,15 +150,15 @@ public class PoolsController {
           return ResponseEntity.notFound().build();
         }
 
-        pool.getTransactions().clear(); 
-        
+        pool.getTransactions().clear();
+
         Settler settler = new Settler(pool);
         ArrayList<Transaction> settlements = settler.settle();
 
         pool.setActive(false);
-        pool.setTransactions(settlements);
+        pool.getTransactions().addAll(settlements);
         poolService.update(pool);
-        
+
         return ResponseEntity.ok(settlements);
       } catch (IOException e) {
         throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,

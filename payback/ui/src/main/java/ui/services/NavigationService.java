@@ -15,6 +15,7 @@ import ui.MainViewController;
 import ui.NewPoolController;
 import ui.PoolDetailsController;
 import ui.PoolHistoryController;
+import ui.services.api.PoolClient;
 import ui.services.api.RestPoolClient;
 
 /**
@@ -33,7 +34,8 @@ public class NavigationService {
     
     // API Configuration
     private static final String apiBaseUrl = "http://localhost:8080";
-    
+    private final PoolClient poolClient = new RestPoolClient(apiBaseUrl);
+
     // View constants
     public static final String MAIN_VIEW = "MainView";
     public static final String NEW_POOL_VIEW = "NewPoolView";
@@ -150,12 +152,13 @@ public class NavigationService {
             case NEW_POOL_VIEW:
                 if (controller instanceof NewPoolController c) {
                     c.setNavigationService(this);
-                    c.setPoolClient(new RestPoolClient(apiBaseUrl)); // <-- inject REST client
+                    c.setPoolClient(poolClient);
                 }
                 break;
             case ACTIVE_POOLS_VIEW:
-                if (controller instanceof ActivePoolsController) {
-                    ((ActivePoolsController) controller).setNavigationService(this);
+                if (controller instanceof ActivePoolsController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(poolClient);
                 }
                 break;
             case POOL_DETAILS_VIEW:
