@@ -1,0 +1,52 @@
+@startuml
+
+title PackageDiagram
+
+package payback {
+
+    package domain {
+        package model
+        package services
+        package repository
+    }
+
+    package app {
+        package api
+        package dto
+        package services
+    }
+
+    package ui {
+        package controllers
+        package views
+        package services
+        package apiClients
+    }
+
+    package web-client {
+        package components
+        package pages
+        package services
+        package hooks
+    }
+
+    package common {
+        package util
+        package config
+    }
+
+    package database {
+        package entities
+        package repositoryImpl
+        package migrations
+    }
+
+    %% Relations
+    app --> domain
+    ui --> app
+    web-client --> app
+    database --> domain
+    app --> database
+}
+
+@enduml
