@@ -1,28 +1,27 @@
-# Reflection on the Group Work
+# Planning and coordination
 
 ## Table of Contents
-- [Workflow Reflection](#workflow-reflection)
-- [Communication and Distribution](#communication-and-distribution)
-- [Task Prioritization](#task-prioritization)
-- [Learning Assistant Consultation](#learning-assistant-consultation)
-- [Improvements for Future Submissions](#improvements-for-future-submissions)
 
-## Workflow Reflection
+- [Planning and coordination](#planning-and-coordination)
+  - [Table of Contents](#table-of-contents)
+  - [Weekly meetings](#weekly-meetings)
+  - [Communication](#communication)
+  - [Consultating peers](#consultating-peers)
+  - [Earlier deadlines](#earlier-deadlines)
 
-In relation to the first submission, we reflected on how the group collaboration functioned and how we could improve our process moving forward. For each submission, we begin with a planning meeting where we go through the assignment text, identify the required tasks, and create issues in GitHub. This early structure helps us ensure that all members know what needs to be done and what the priorities should be. We aim to distribute the workload evenly, taking personal schedules and strengths into account. This planning phase has proven important for avoiding confusion later in the process.
+## Weekly meetings
 
-## Communication and Distribution
+As before we begin each submission with a meeting to map tasks and assign issues. The issues are then distributed across the group to balance the workload given schedules and strengths. We have weekly meetings where, in order to improve adaptability and redundancy according to ATEM, we reflect on the workloads of each member and exchange issues or help if needed.
 
-During the first submission, we realized that communication throughout the work period, not only at the beginning, needed to improve. To address this, we now make a greater effort to keep each other updated through Messenger and GitHub. We try to share progress regularly and mention blockers early, so tasks can be reassigned if someone gets stuck. This has helped us maintain better flow and more equal workload distribution. We also recognized the importance of updating the issue board frequently, which has improved our ability to track remaining tasks.
+## Communication
 
-## Task Prioritization
+To improve communication, we have made a greater effort to keep each other updated through GitHub, as well as a  messanger chat, outside of the weekly meetings. We aim to share progress and problems regularly so tasks can be reassigned if someone gets stuck, according to redundancy and adaptability in ATEM. This has improved workflow and workload distribution.
+We also recognize the importance of updating the issue board frequently, to simplify the project overview and coordination.
 
-Some tasks naturally depend on others being completed first. For example, during the development of the PayBack system, we prioritized the core domain classes (User, Pool, Expense) because the UI controllers and services relied on these being in place. Identifying such dependencies early has helped us avoid bottlenecks and increased the efficiency of our workflow.
+## Consultating peers
 
-## Learning Assistant Consultation
+We wanted to improve on the peer feedback and shared leadership points from ATEM. As such we now use the reviewer function in pull requests more seriously. This has led to greater coordination in the team. At the same time we can improve even further by rotating reviewers more frequently. As we often result to assigning the ones who know the most about the given problem. Switching it up has shown be beneficial, forcing the reviewer to take ownership and understanding more of different portions of the project.
 
-Before the first submission, we consulted the learning assistant to clarify several technical questions. The conversation focused on our choice to use JSON persistence instead of a database and how to implement proper file handling with Jackson. This guidance helped us adjust our implementation strategy and avoid issues later on. Reflecting on this, we realized the value of seeking help early rather than waiting until the end of the submission period.
+## Earlier deadlines
 
-## Improvements for Future Submissions
-
-For future work, we plan to set internal deadlines one day or more before the official submission date. This gives us time to test, debug, and resolve last-minute issues—something we struggled with during the first submission when TestFX configuration caused delays. Additionally, we aim to improve communication throughout the entire process and maintain a more up-to-date issue board. These adjustments should help us work more efficiently, reduce stress near deadlines, and improve overall coordination within the team.
+To avoid stress, cramming and support an efficient workflow, we have decided to move our internal deadline 3 days before the submission deadline. We did this after excperiencing much last-minute stress trying to fix unexpected issues such as TestFX configuration at the earlier submissions.
