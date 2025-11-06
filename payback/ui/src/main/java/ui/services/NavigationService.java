@@ -162,8 +162,9 @@ public class NavigationService {
                 }
                 break;
             case POOL_DETAILS_VIEW:
-                if (controller instanceof PoolDetailsController) {
-                    ((PoolDetailsController) controller).setNavigationService(this);
+                if (controller instanceof PoolDetailsController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(new ui.services.api.RestPoolClient(apiBaseUrl));
                 }
                 break;
             case APP_INFO_VIEW:

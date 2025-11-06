@@ -77,6 +77,20 @@ public class RestPoolClient implements PoolClient {
                 new com.fasterxml.jackson.core.type.TypeReference<List<core.Pool>>() {}
         );
     }
+
+    @Override
+    public void updatePool(core.Pool pool) throws IOException, InterruptedException {
+        String json = mapper.writeValueAsString(pool);
+        var req = HttpRequest.newBuilder()
+                .uri(URI.create(baseUrl + "/" + pool.getId()))
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        var resp = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() / 100 != 2) {
+            throw new IOException("Failed to update pool: HTTP " + resp.statusCode() + " - " + resp.body());
+        }
+    }
     
     /**
      * Request body for creating a pool.

@@ -19,7 +19,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import persistence.FileHandler;
+import ui.services.api.PoolClient;
 import ui.services.NavigationService;
 
 /**
@@ -49,8 +49,9 @@ public class PoolDetailsController {
     @FXML private Button addExpenseButton;
     @FXML private Label expenseFeedbackLabel;
     
-    // Navigation service
+    // Navigation service and server client
     private NavigationService navigationService;
+    private PoolClient poolClient;
     
     private Pool currentPool;
     
@@ -65,7 +66,14 @@ public class PoolDetailsController {
         }
         this.navigationService = navigationService;
     }
-    
+
+    /**
+     * Sets the pool client for this controller
+     */
+    public void setPoolClient(PoolClient poolClient) {
+        this.poolClient = poolClient;
+    }
+
     /**
      * Sets the current pool and displays its details.
      */
@@ -255,7 +263,7 @@ public class PoolDetailsController {
 
             currentPool.addUser(newUser);
 
-            FileHandler.updatePool(currentPool);
+            poolClient.updatePool(currentPool);
         
             participantNameField.clear();
         
@@ -265,6 +273,9 @@ public class PoolDetailsController {
             
         } catch (IOException e) {
             showFeedback("Failed to save participant: " + e.getMessage(), true);
+        } catch (InterruptedException e) {                      // <-- ADD
+            Thread.currentThread().interrupt();
+            showFeedback("Save interrupted.", true);
         } catch (Exception e) {
             showFeedback("Error adding participant: " + e.getMessage(), true);
         }
@@ -350,7 +361,7 @@ public class PoolDetailsController {
             
             currentPool.addExpense(expense);
             
-            FileHandler.updatePool(currentPool);
+            poolClient.updatePool(currentPool);
 
             expenseNameField.clear();
             expenseAmountField.clear();
@@ -367,6 +378,9 @@ public class PoolDetailsController {
             
         } catch (IOException e) {
             showExpenseFeedback("Failed to save expense: " + e.getMessage(), true);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            showExpenseFeedback("Save interrupted.", true);
         } catch (Exception e) {
             showExpenseFeedback("Error adding expense: " + e.getMessage(), true);
         }
@@ -424,8 +438,8 @@ public class PoolDetailsController {
             // Set the pool as inactive
             currentPool.setActive(false);
             
-            // Update the pool in persistence
-            FileHandler.updatePool(currentPool);
+            // Update the pool through server
+            poolClient.updatePool(currentPool);
             
             // Navigate back to active pools view
             navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
@@ -433,6 +447,9 @@ public class PoolDetailsController {
         } catch (IOException e) {
             // Handle error - could show a dialog or error message
             System.err.println("Failed to close pool: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Close interrupted");
         } catch (Exception e) {
             System.err.println("Error closing pool: " + e.getMessage());
         }

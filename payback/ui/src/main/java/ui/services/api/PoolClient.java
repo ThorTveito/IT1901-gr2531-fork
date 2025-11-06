@@ -29,4 +29,7 @@ public interface PoolClient {
      * @throws InterruptedException if the request is interrupted
      */
     List<Pool> getPools() throws IOException, InterruptedException;
+
+    void updatePool(core.Pool pool)
+        throws IOException, InterruptedException;
 }
