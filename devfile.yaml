@@ -11,6 +11,8 @@ components:
           value: ":0"
         - name: VNC_RESOLUTION
           value: "1024x768"
+        - name: VNC_PASSWORD
+          value: "vncpassword"
       endpoints:
         - exposure: public
           name: desktop-ui-6080
@@ -27,7 +29,6 @@ components:
           name: 3000-tcp
           protocol: https
           targetPort: 3000
-
       mountSources: true
       command:
         - /bin/bash
@@ -35,38 +36,35 @@ components:
         - exec tail -f /dev/null
 events:
   postStart:
-    - install-tools
+    - install-node
     - start-vnc
 commands:
-  - id: install-tools
+  - id: install-node
     exec:
-      label: "Install Maven, Node.js and VNC tools"
+      label: "Install Node.js and npm"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         sudo apt-get update -y
-        sudo apt-get install -y curl wget maven
-        curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
-        sudo apt-get install -y nodejs novnc websockify x11vnc xvfb fluxbox
-        echo "✅ Java version: $(java -version 2>&1 | head -1)"
-        echo "✅ Maven version: $(mvn -version | head -1)"
-        echo "✅ Node version: $(node --version)"
-        echo "✅ npm version: $(npm --version)"
+        sudo apt-get install -y nodejs npm
+        sudo ln -sf /usr/bin/nodejs /usr/bin/node
+        echo "Node version: $(node --version)"
+        echo "npm version: $(npm --version)"
+        echo "Node and npm installed!"
   - id: start-vnc
     exec:
-      label: "Start full VNC + noVNC stack"
+      label: "Start VNC Server"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
+        sudo apt-get update -y
+        sudo apt-get install -y novnc websockify
         export DISPLAY=:0
         Xvfb :0 -screen 0 1024x768x16 &
-        sleep 2
-        x11vnc -display :0 -nopw -forever -rfbport 5900 -shared &
-        sleep 2
+        x11vnc -display :0 -nopw -forever -rfbport 5900 &
         fluxbox &
-        sleep 2
         websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
-        echo "✅ noVNC ready on /vnc.html (port 6080)"
+        echo "noVNC available at /vnc.html"
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
