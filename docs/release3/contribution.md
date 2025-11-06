@@ -22,7 +22,13 @@ Asgeir contributed unit tests for backend logic and frontend components, and res
 
 ## Philip Ørnlund Godager
 
-avsnitt (maks 200 ord)
+Philip’s contributions focused on improving documentation quality, and clarifying the team’s workflow and use of AI tools. He revised and expanded several key documents, ensuring accuracy, consistency, and clear communication of the project’s design and functionality. His work helped align written documentation with the implemented system and improved overall readability.
+
+Philip also conducted identifying issues, and updating the documents and things that needed to be updated between every release. The main focus was readability through both eassy to read documentation and code. Philip also looked at solving challenges the group had throughout the work, such as checkstyle errors and tests.
+
+In addition, Philip authored detailed descriptions of the team’s workflow and development practices, as well as the project’s approach to AI-assisted work. He created diagrams illustrating architecture, which helped the team develop a shared understanding of system structure and decision-making.
+
+Overall, Philip strengthened the project’s clarity, consistency, and maintainability through thoughtful documentation, review, and process refinement.
 
 ## Thor Tveito
 
