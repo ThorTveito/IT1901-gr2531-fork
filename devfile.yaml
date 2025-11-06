@@ -57,9 +57,11 @@ commands:
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        export DISPLAY=:0
-        fluxbox &
-        echo "VNC ready!"
+       export DISPLAY=:0
+       Xvfb :0 -screen 0 1024x768x16 &
+       x11vnc -display :0 -nopw -forever &
+       fluxbox &
+       echo "VNC server running!"
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
