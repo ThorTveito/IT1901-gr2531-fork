@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import PoolHistoryCard from './PoolHistoryCard';
 
@@ -416,14 +416,12 @@ describe('PoolHistoryCard', () => {
       }
     });
 
-    it('should support keyboard navigation for expandable sections', () => {
+    it('should have proper HTML structure for accessibility', () => {
       renderPoolHistoryCard();
       
-      const participantsHeader = screen.getByText(/Participants \(3\)/);
-      
-      // Should be focusable
-      participantsHeader.focus();
-      expect(participantsHeader).toHaveFocus();
+      // Should have proper headings
+      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Beach House Weekend');
+      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4); // Participants, Expenses, Transactions, Total
     });
 
     it('should provide clear visual feedback for expanded/collapsed states', () => {

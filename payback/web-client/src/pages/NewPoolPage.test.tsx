@@ -309,6 +309,24 @@ describe('NewPoolPage', () => {
         expect(screen.getByText('Charlie')).toBeInTheDocument();
       });
     });
+
+    it('should add participant when pressing Enter in input field', async () => {
+      render(<NewPoolPage />);
+
+      const participantInput = screen.getByLabelText(/add participant/i);
+
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: 'Alice' } });
+        fireEvent.keyDown(participantInput, { key: 'Enter' });
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('Alice')).toBeInTheDocument();
+      });
+
+      // Input should be cleared after adding
+      expect(participantInput).toHaveValue('');
+    });
   });
 
   describe('Form Submission - Success Cases', () => {

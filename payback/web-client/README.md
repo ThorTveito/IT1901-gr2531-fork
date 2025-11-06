@@ -115,15 +115,70 @@ The `poolService` provides methods for interacting with the backend:
 
 ## Testing
 
-Run the test suite:
+### Setup Testing Dependencies
+
+If you encounter missing testing dependencies, install them:
 ```bash
-npm test
+npm install --save-dev @testing-library/react @testing-library/jest-dom @testing-library/user-event
 ```
 
-Tests are written using:
-- Jest (test runner)
-- React Testing Library (component testing)
-- @testing-library/user-event (user interaction simulation)
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage report
+npm test -- --coverage --watchAll=false
+
+# Run specific test file
+npm test -- --testPathPattern=ComponentName.test.tsx --watchAll=false
+
+# Run tests in CI mode (non-interactive)
+npm test -- --watchAll=false
+```
+
+### Test Coverage
+
+The project maintains comprehensive test coverage across:
+- **Components**: ActivePoolCard, PoolHistoryCard, Header, MainCard
+- **Pages**: PoolDetailsPage, HomePage, ActivePoolsPage, etc.
+- **Services**: poolService API layer
+- **Custom Hooks**: usePoolData and other utilities
+
+### Testing Technologies
+
+- **Jest** - Test runner and assertion library
+- **React Testing Library** - Component testing utilities
+- **@testing-library/user-event** - User interaction simulation
+- **@testing-library/jest-dom** - Custom Jest matchers for DOM testing
+
+### Troubleshooting Tests
+
+**Common Issues:**
+
+1. **"Cannot find module '@testing-library/react'"**
+   ```bash
+   npm install --save-dev @testing-library/react @testing-library/jest-dom @testing-library/user-event
+   ```
+
+2. **"Cannot find module 'react-router-dom'"**
+   ```bash
+   npm cache clean --force
+   rm -rf node_modules
+   npm install
+   ```
+
+3. **PowerShell execution policy errors (Windows)**
+   - Use Command Prompt (cmd) instead of PowerShell
+   - Or run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+**Clean Install:**
+```bash
+npm cache clean --force
+rm -rf node_modules
+npm install
+```
 
 ## Integration with Backend
 

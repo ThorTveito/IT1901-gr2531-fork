@@ -839,5 +839,30 @@ describe('PoolDetailsPage', () => {
       // The form should now have the expense form available in edit mode
       expect(screen.getByText(/edit pool/i)).toBeInTheDocument();
     });
+
+    it('should show validation error when adding expense without payer', async () => {
+      (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
+      render(<PoolDetailsPage />);
+
+      await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
+
+      // Don't enter edit mode - stay in normal mode where the expense form is visible
+      // Fill out expense name and amount but leave payer empty  
+      const nameInput = screen.getByLabelText('Name:');
+      const amountInput = screen.getByLabelText('Amount');
+      
+      fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
+      fireEvent.change(amountInput, { target: { value: '50' } });
+      
+      // Try to add expense without selecting payer - this covers validation error lines
+      fireEvent.click(screen.getByText(/add expense/i));
+
+      await waitFor(() => {
+        // The actual error message as shown in the DOM
+        expect(screen.getByText('Please select who paid for this expense')).toBeInTheDocument();
+      });
+    });
+
+
   });
 });
