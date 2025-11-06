@@ -30,6 +30,17 @@ public interface PoolClient {
      */
     List<Pool> getPools() throws IOException, InterruptedException;
 
+    /**
+     * Updates an existing pool on the backend with new data.
+     *
+     * <p>This method sends the updated pool object to the server,
+     * replacing the stored version with the new one. The pool must
+     * already exist on the server (matched by its ID).
+     *
+     * @param pool the updated Pool object to save
+     * @throws IOException if the request fails or the server returns an error
+     * @throws InterruptedException if the request is interrupted
+     */
     void updatePool(core.Pool pool)
         throws IOException, InterruptedException;
 }

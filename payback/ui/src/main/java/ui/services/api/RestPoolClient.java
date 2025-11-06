@@ -88,7 +88,7 @@ public class RestPoolClient implements PoolClient {
                 .build();
         var resp = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());
         if (resp.statusCode() / 100 != 2) {
-            throw new IOException("Failed to update pool: HTTP " + resp.statusCode() + " - " + resp.body());
+            throw new IOException("Failed pool update: HTTP " + resp.statusCode() + " - " + resp.body());
         }
     }
     

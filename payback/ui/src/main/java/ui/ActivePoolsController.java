@@ -42,7 +42,7 @@ public class ActivePoolsController {
      * Loads and displays all active pools from the file.
      */
     public void loadAndDisplayActivePools() {
-        try{    
+        try {
             if (poolClient == null) {
                 System.err.println("PoolClient not injected — cannot load pools.");
                 return;

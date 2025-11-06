@@ -68,7 +68,7 @@ public class PoolDetailsController {
     }
 
     /**
-     * Sets the pool client for this controller
+     * Sets the pool client for this controller.
      */
     public void setPoolClient(PoolClient poolClient) {
         this.poolClient = poolClient;
