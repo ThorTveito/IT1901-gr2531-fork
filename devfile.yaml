@@ -58,13 +58,17 @@ commands:
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         sudo apt-get update -y
-        sudo apt-get install -y novnc websockify
+        sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
         export DISPLAY=:0
-        Xvfb :0 -screen 0 1024x768x16 &
-        x11vnc -display :0 -nopw -forever -rfbport 5900 &
-        fluxbox &
-        websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
-        echo "noVNC available at /vnc.html"
+        nohup Xvfb :0 -screen 0 1024x768x16 > /tmp/xvfb.log 2>&1 &
+        sleep 1
+        nohup x11vnc -display :0 -nopw -forever -rfbport 5900 > /tmp/x11vnc.log 2>&1 &
+        sleep 1
+        nohup fluxbox > /tmp/fluxbox.log 2>&1 &
+        sleep 1
+        nohup websockify --web=/usr/share/novnc/ 6080 localhost:5900 > /tmp/websockify.log 2>&1 &
+        sleep 1
+        echo "✅ noVNC available at /vnc.html"
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
