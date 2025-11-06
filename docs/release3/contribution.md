@@ -6,7 +6,14 @@ avsnitt (maks 200 ord)
 
 ## Asgeir Jacobsen
 
-avsnitt (maks 200 ord)
+Asgeir has contributed to both backend and frontend development, as well as testing and documentation. His work has focused on making the application more stable, maintainable, and easier to extend.
+
+Asgeir implemented core functionality for settling pools and managing participants. He refactored central classes such as Pool, Transaction, and Expense to improve validation and internal consistency. As part of this work, he introduced clearer method responsibilities and added updated documentation comments. He also created the updatePool method for modifying existing data and integrated the Settler class so that settlement logic could run consistently across different pool states.
+
+On the React client, Asgeir developed several main pages. He also created reusable components such as MainCard, BackButton, and Header.  He configured ESLint with the Airbnb style guide to support consistent code formatting.
+
+Asgeir contributed unit tests for backend logic and frontend components, and resolved numerous Checkstyle and SpotBugs warnings. He also wrote and revised documentation, including persistence notes, architecture explanations, and project challenges.
+
 
 ## Philip Ørnlund Godager
 
