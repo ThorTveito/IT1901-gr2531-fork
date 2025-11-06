@@ -2,30 +2,13 @@
 
 ## Are Nikolai Pedersen
 
-- Persistence
-- JavaFX
-  - controller
-  - fxml
+Are's contributions start with the name and logo of the application itself. From the beginning he's been focused on continuous development of the application and its quality and test coverage, through contributions in persistence, UI, react and documentation.
 
-Are's contributions can be traced back to the name and logo of the application itself. From then, his contribution have been both backend and frontend. Most notably, he led the development of the persistence and UI module, working with the rest of the team and doing the vast majority of both.
+In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped all "pages", both controller and fxml, and has further finalized these with the help of other team members.
 
-- Tests
-  - JavaFX
-  - react (jest) w/ philgo
+Spearheading progress of the persistence and UI layers, Are also worked on their testing, coordinating with team members for help. Furthermore, he developed the react test suite. All the project's test suites was created with the help of AI. Therefore, he focused on moderating and quality testing, ensuring robust test suites with good coverage, devoid of hallucinations and "false" tests, created to wrongly improve coverage.
 
-As well as working on the code for these modules, Are was in charge of creating the tests for these, mainly in the UI module. More recently he also created the tests for the react portion of the project,achieving above 90% coverage of the web-client  with a little help from AI.
-
-- some yaml & pom & JSON shit file fixes in accordance to the other roles
-
-The development of the ui and persistence, as well some testing, demanded some tweaks in pom and yaml files, which Are also took care of.
-
-- A little documentation
-  - user stories
-  - AI-tools w/ philgo
-  - teamwork.md
-  - class diagram?
-
-Finally, Are contributed contributed and revised documentations such as the user stories, root READMEs, teamwork , AI-tools, and some of the root READMEs. He has improved the overall integrity of the documentation, updating key information and making the application and the team choices approachible for the user.
+Finally, Are contributed helped create and revise documentation such as the user stories, root READMEs, teamwork, AI-tools, and some of the root READMEs. He has improved the overall integrity of the documentation, adding key information about versions, application usage, team choices and -reflections.
 
 ## Asgeir Jacobsen
 
