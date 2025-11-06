@@ -11,6 +11,8 @@ import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import core.Pool;
+
 /**
  * REST client for managing pools via HTTP API.
  *
@@ -55,6 +57,41 @@ public class RestPoolClient implements PoolClient {
         }
     }
 
+    @Override
+    public List<Pool> getPools() throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create(baseUrl)) // baseUrl already ends with /api/pools
+                .GET()
+                .build();
+
+        HttpResponse<String> resp = HttpClient.newHttpClient()
+                .send(req, HttpResponse.BodyHandlers.ofString());
+
+        if (resp.statusCode() / 100 != 2) {
+            throw new IOException("GET /api/pools failed: HTTP " 
+                    + resp.statusCode() + " - " + resp.body());
+        }
+
+        return mapper.readValue(
+                resp.body(),
+                new com.fasterxml.jackson.core.type.TypeReference<List<core.Pool>>() {}
+        );
+    }
+
+    @Override
+    public void updatePool(core.Pool pool) throws IOException, InterruptedException {
+        String json = mapper.writeValueAsString(pool);
+        var req = HttpRequest.newBuilder()
+                .uri(URI.create(baseUrl + "/" + pool.getId()))
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        var resp = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() / 100 != 2) {
+            throw new IOException("Failed pool update: HTTP " + resp.statusCode() + " - " + resp.body());
+        }
+    }
+    
     /**
      * Request body for creating a pool.
      */
