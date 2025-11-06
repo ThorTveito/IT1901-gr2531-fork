@@ -53,18 +53,18 @@ commands:
         echo "Node and npm installed!"
   - id: start-vnc
     exec:
-      label: "Start VNC Server"
+      label: "Start full VNC + noVNC stack"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         sudo apt-get update -y
-        sudo apt-get install -y novnc websockify
+        sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
         export DISPLAY=:0
         Xvfb :0 -screen 0 1024x768x16 &
-        x11vnc -display :0 -nopw -forever -rfbport 5900 &
+        x11vnc -display :0 -nopw -forever -rfbport 5900 -shared &
         fluxbox &
         websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
-        echo "noVNC available at /vnc.html"
+        echo "✅ noVNC ready on /vnc.html (port 6080)"
   - id: test-javafx
     exec:
       label: "Run PayBack JavaFX Tests with Display"
