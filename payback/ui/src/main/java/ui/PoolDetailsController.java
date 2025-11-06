@@ -19,8 +19,8 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import ui.services.api.PoolClient;
 import ui.services.NavigationService;
+import ui.services.api.PoolClient;
 
 /**
  * Controller for displaying detailed information about a specific pool.
@@ -427,6 +427,7 @@ public class PoolDetailsController {
     /**
      * Handles the close pool button action.
      * Closes the current pool by setting its active status to false.
+     * Calculates and stores settlement transactions before closing.
      */
     @FXML
     private void handleClosePoolButton() {
@@ -435,6 +436,13 @@ public class PoolDetailsController {
         }
         
         try {
+            // Calculate settlement transactions
+            Settler settler = new Settler(currentPool);
+            ArrayList<Transaction> transactions = settler.settle();
+            
+            // Store the transactions in the pool
+            currentPool.setTransactions(transactions);
+            
             // Set the pool as inactive
             currentPool.setActive(false);
             

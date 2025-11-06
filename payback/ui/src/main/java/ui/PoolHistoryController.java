@@ -14,8 +14,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import ui.services.api.PoolClient;
 import ui.services.NavigationService;
+import ui.services.api.PoolClient;
 
 /**
  * Displays a list of completed (inactive) pools with expandable cards
@@ -120,6 +120,33 @@ public class PoolHistoryController {
         VBox expensesSection = new VBox(6);
         expensesSection.getChildren().addAll(expensesHeader, expensesContent);
 
+        // Transactions section (expandable)
+        Label transactionsHeader = new Label("▶ Transactions (" + pool.getTransactions().size() + ")");
+        transactionsHeader.getStyleClass().add("expandable-header");
+        VBox transactionsContent = new VBox(8);
+        transactionsContent.setPadding(new Insets(0, 0, 0, 0));
+        transactionsContent.setVisible(false);
+        transactionsContent.setManaged(false);
+        if (pool.getTransactions().isEmpty()) {
+            Label noTransactions = new Label("No transactions recorded");
+            noTransactions.setStyle("-fx-font-size: 11px; -fx-text-fill: #888888;");
+            transactionsContent.getChildren().add(noTransactions);
+        } else {
+            for (core.Transaction tx : pool.getTransactions()) {
+                HBox item = new HBox(6);
+                Label txLabel = new Label(String.format("• %s owes %s: $%.2f", 
+                    tx.getSender().getName(), 
+                    tx.getReceiver().getName(), 
+                    tx.getAmount()));
+                txLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #888888;");
+                item.getChildren().add(txLabel);
+                transactionsContent.getChildren().add(item);
+            }
+        }
+        transactionsHeader.setOnMouseClicked(e -> toggle(transactionsHeader, transactionsContent));
+        VBox transactionsSection = new VBox(6);
+        transactionsSection.getChildren().addAll(transactionsHeader, transactionsContent);
+
         // Total section
         double total = pool.getExpenses().stream().mapToDouble(Expense::getAmount).sum();
     VBox totalBox = new VBox(6);
@@ -130,7 +157,7 @@ public class PoolHistoryController {
     totalValue.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666;");
         totalBox.getChildren().addAll(totalTitle, totalValue);
 
-        card.getChildren().addAll(header, participantsSection, expensesSection, totalBox);
+        card.getChildren().addAll(header, participantsSection, expensesSection, transactionsSection, totalBox);
     // Hover effect similar to Active Pools
     card.setOnMouseEntered(e -> card.setStyle(card.getStyle() + "; -fx-background-color: #e8e8e8;"));
     card.setOnMouseExited(e -> card.setStyle(card.getStyle().replace("; -fx-background-color: #e8e8e8;", "")));
