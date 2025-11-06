@@ -29,6 +29,7 @@ components:
           name: 3000-tcp
           protocol: https
           targetPort: 3000
+
       mountSources: true
       command:
         - /bin/bash
@@ -57,12 +58,14 @@ commands:
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        sudo apt-get update -y
         sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
         export DISPLAY=:0
         Xvfb :0 -screen 0 1024x768x16 &
+        sleep 2
         x11vnc -display :0 -nopw -forever -rfbport 5900 -shared &
+        sleep 2
         fluxbox &
+        sleep 2
         websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
         echo "✅ noVNC ready on /vnc.html (port 6080)"
   - id: test-javafx
