@@ -4,7 +4,7 @@ metadata:
 components:
   - name: payback-app
     container:
-      image: eclipse-temurin:21-jdk
+      image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
       env:
         - name: DISPLAY
@@ -44,10 +44,10 @@ commands:
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        apt-get update -y
-        apt-get install -y curl wget sudo maven
-        curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
-        apt-get install -y nodejs novnc websockify x11vnc xvfb fluxbox
+        sudo apt-get update -y
+        sudo apt-get install -y curl wget maven
+        curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+        sudo apt-get install -y nodejs novnc websockify x11vnc xvfb fluxbox
         echo "✅ Java version: $(java -version 2>&1 | head -1)"
         echo "✅ Maven version: $(mvn -version | head -1)"
         echo "✅ Node version: $(node --version)"
