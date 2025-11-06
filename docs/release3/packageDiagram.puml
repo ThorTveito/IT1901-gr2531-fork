@@ -1,6 +1,5 @@
 @startuml
-
-title PackageDiagram
+title Payback - Package Diagram
 
 package payback {
 
@@ -23,7 +22,7 @@ package payback {
         package apiClients
     }
 
-    package web-client {
+    package webclient {
         package components
         package pages
         package services
@@ -40,13 +39,12 @@ package payback {
         package repositoryImpl
         package migrations
     }
-
-    %% Relations
-    app --> domain
-    ui --> app
-    web-client --> app
-    database --> domain
-    app --> database
 }
+
+app --> domain
+ui --> app
+webclient --> app
+database --> domain
+app --> database
 
 @enduml
