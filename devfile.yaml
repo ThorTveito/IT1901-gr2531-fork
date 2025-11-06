@@ -4,15 +4,13 @@ metadata:
 components:
   - name: payback-app
     container:
-      image: adrianstoica/it1901:latest
+      image: eclipse-temurin:21-jdk
       memoryLimit: 3Gi
       env:
         - name: DISPLAY
           value: ":0"
         - name: VNC_RESOLUTION
           value: "1024x768"
-        - name: VNC_PASSWORD
-          value: "vncpassword"
       endpoints:
         - exposure: public
           name: desktop-ui-6080
@@ -37,28 +35,29 @@ components:
         - exec tail -f /dev/null
 events:
   postStart:
-    - install-node
+    - install-tools
     - start-vnc
 commands:
-  - id: install-node
+  - id: install-tools
     exec:
-      label: "Install Node.js and npm"
+      label: "Install Maven, Node.js and VNC tools"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        sudo apt-get update -y
-        sudo apt-get install -y nodejs npm
-        sudo ln -sf /usr/bin/nodejs /usr/bin/node
-        echo "Node version: $(node --version)"
-        echo "npm version: $(npm --version)"
-        echo "Node and npm installed!"
+        apt-get update -y
+        apt-get install -y curl wget sudo maven
+        curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+        apt-get install -y nodejs novnc websockify x11vnc xvfb fluxbox
+        echo "✅ Java version: $(java -version 2>&1 | head -1)"
+        echo "✅ Maven version: $(mvn -version | head -1)"
+        echo "✅ Node version: $(node --version)"
+        echo "✅ npm version: $(npm --version)"
   - id: start-vnc
     exec:
       label: "Start full VNC + noVNC stack"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
         export DISPLAY=:0
         Xvfb :0 -screen 0 1024x768x16 &
         sleep 2
