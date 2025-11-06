@@ -29,4 +29,10 @@ avsnitt (maks 200 ord)
 
 ## Joel Tom Erlandsson
 
-avsnitt (du kan skrive så mange ord du vil)
+Joel developed and documented the REST endpoints in the Spring Boot backend, ensuring clear structure and consistent error handling across all routes. On the client side, he created the RestPoolClient class, which handles all HTTP communication with the server using Java’s HttpClient API.
+
+Joel refactored multiple UI controllers (NewPoolController, ActivePoolsController, PoolHistoryController, and PoolDetailsController) to replace local file-based persistence with real-time communication through the REST API. This allowed for dynamic data loading, creation, and updates of pools and participants directly from the backend. He also updated the NavigationService to handle dependency injection for the REST client, ensuring smooth transitions between views and consistent backend connectivity.
+
+In addition to integrating the REST communication layer, Joel configured and tested the Spring Boot server, resolving serialization and access issues between the client and backend modules. He verified endpoints using both manual testing and UI validation to ensure end-to-end functionality. Joel also created and maintained automated UI tests to verify critical workflows and detect integration issues early in development.
+
+Through these contributions, Joel ensured that the Payback application transitioned from local storage to a fully networked client–server architecture with robust communication, automated testing, and clear API documentation.
