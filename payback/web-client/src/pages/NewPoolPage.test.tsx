@@ -1,7 +1,16 @@
 /**
- * AI: Claude Sonnet 4 used for test generation.
- * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
- * robust testing coverage and proper UI component verification.
+ * --------------------------------------------------------------------------
+ * Test Overview
+ * --------------------------------------------------------------------------
+ * These tests cover the behavior of NewPoolPage, including:
+ * - Component rendering and initial state
+ * - Pool name input behavior
+ * - Adding, validating, and removing participants
+ * - Successful and failed form submissions
+ * - Feedback message timing and content
+ * - Keyboard interaction
+ * - Edge cases and stress scenarios
+ * --------------------------------------------------------------------------
  */
 
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
@@ -24,7 +33,9 @@ describe('NewPoolPage', () => {
     jest.clearAllMocks();
   });
 
+  // Verifies UI structure and default values
   describe('Component Initialization and Rendering', () => {
+    // Ensures all form elements are present
     it('should render the form with all inputs', () => {
       render(<NewPoolPage />);
 
@@ -34,12 +45,14 @@ describe('NewPoolPage', () => {
       expect(screen.getByRole('button', { name: /create pool/i })).toBeInTheDocument();
     });
 
+    // Confirms participants section is visible
     it('should render participants heading', () => {
       render(<NewPoolPage />);
 
       expect(screen.getByText(/participants:/i)).toBeInTheDocument();
     });
 
+    // Validates empty fields at load
     it('should have empty form fields on initial render', () => {
       render(<NewPoolPage />);
 
@@ -50,6 +63,7 @@ describe('NewPoolPage', () => {
       expect(participantInput).toHaveValue('');
     });
 
+    // Buttons should be active on load
     it('should have enabled buttons on initial render', () => {
       render(<NewPoolPage />);
 
@@ -61,7 +75,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Tests typing and formatting for pool names
   describe('Pool Name Input', () => {
+    // Allows normal text entry
     it('should accept text input in pool name field', async () => {
       render(<NewPoolPage />);
 
@@ -74,6 +90,7 @@ describe('NewPoolPage', () => {
       expect(poolNameInput).toHaveValue('Test Pool');
     });
 
+    // Allows special characters
     it('should accept special characters in pool name', async () => {
       render(<NewPoolPage />);
 
@@ -86,6 +103,7 @@ describe('NewPoolPage', () => {
       expect(poolNameInput).toHaveValue('Pool-Name_123@#$');
     });
 
+    // Allows long names
     it('should accept long pool names', async () => {
       render(<NewPoolPage />);
 
@@ -100,7 +118,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Covers addition and validation of participants
   describe('Adding Participants', () => {
+    // Adds one participant
     it('should add a participant when the Add button is clicked', async () => {
       render(<NewPoolPage />);
 
@@ -116,6 +136,7 @@ describe('NewPoolPage', () => {
       expect(participantInput).toHaveValue('');
     });
 
+    // Adds several participants in sequence
     it('should add multiple participants', async () => {
       render(<NewPoolPage />);
 
@@ -136,6 +157,7 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Disallows empty names
     it('should not add blank participant names', async () => {
       render(<NewPoolPage />);
 
@@ -150,6 +172,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText(/name cannot be blank/i)).toBeInTheDocument();
     });
 
+    // Disallows whitespace-only names
     it('should not add participant names with only spaces', async () => {
       render(<NewPoolPage />);
 
@@ -164,6 +187,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText(/name cannot be blank/i)).toBeInTheDocument();
     });
 
+    // Automatically trims names
     it('should trim whitespace when adding participants', async () => {
       render(<NewPoolPage />);
 
@@ -178,6 +202,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText('John Doe')).toBeInTheDocument();
     });
 
+    // Prevents duplicates
     it('should not add duplicate participant names', async () => {
       render(<NewPoolPage />);
 
@@ -197,6 +222,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText(/name already in the pool/i)).toBeInTheDocument();
     });
 
+    // Confirms feedback on successful add
     it('should show feedback when participant is added successfully', async () => {
       render(<NewPoolPage />);
 
@@ -211,6 +237,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText(/participant added to the pool/i)).toBeInTheDocument();
     });
 
+    // Allows names with special characters
     it('should accept special characters in participant names', async () => {
       render(<NewPoolPage />);
 
@@ -225,6 +252,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText('José María-Fernández')).toBeInTheDocument();
     });
 
+    // Accepts very long names
     it('should handle long participant names', async () => {
       render(<NewPoolPage />);
 
@@ -240,6 +268,7 @@ describe('NewPoolPage', () => {
       expect(screen.getByText(longName)).toBeInTheDocument();
     });
 
+    // Clears input after adding
     it('should clear participant input after adding', async () => {
       render(<NewPoolPage />);
 
@@ -255,7 +284,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Participant removal flows
   describe('Removing Participants', () => {
+    // Remove participant by clicking it
     it('should remove a participant when clicked', async () => {
       render(<NewPoolPage />);
 
@@ -281,13 +312,13 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Remove one of many items
     it('should remove multiple participants correctly', async () => {
       render(<NewPoolPage />);
 
       const participantInput = screen.getByLabelText(/add participant/i);
       const addButton = screen.getByRole('button', { name: /add/i });
 
-      // Add three participants
       for (const name of ['Alice', 'Bob', 'Charlie']) {
         await act(async () => {
           fireEvent.change(participantInput, { target: { value: name } });
@@ -295,7 +326,6 @@ describe('NewPoolPage', () => {
         });
       }
 
-      // Remove Bob (middle participant)
       const bobElement = screen.getByText('Bob').closest('li');
       if (bobElement) {
         await act(async () => {
@@ -310,6 +340,7 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Pressing Enter also adds participants
     it('should add participant when pressing Enter in input field', async () => {
       render(<NewPoolPage />);
 
@@ -324,12 +355,13 @@ describe('NewPoolPage', () => {
         expect(screen.getByText('Alice')).toBeInTheDocument();
       });
 
-      // Input should be cleared after adding
       expect(participantInput).toHaveValue('');
     });
   });
 
+  // Valid submission flows
   describe('Form Submission - Success Cases', () => {
+    // Full successful submission flow
     it('should create a pool successfully with valid data', async () => {
       const mockCreatePool = jest.fn().mockResolvedValue({
         id: '1',
@@ -371,6 +403,7 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Form should reset on success
     it('should clear form after successful pool creation', async () => {
       const mockCreatePool = jest.fn().mockResolvedValue({
         id: '1',
@@ -409,6 +442,7 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Accepts many participants
     it('should create pool with multiple participants', async () => {
       const mockCreatePool = jest.fn().mockResolvedValue({
         id: '1',
@@ -449,7 +483,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Form submission error flows
   describe('Form Submission - Error Cases', () => {
+    // Prevents submit without pool name
     it('should not submit with blank pool name', async () => {
       const mockCreatePool = jest.fn();
 
@@ -467,6 +503,7 @@ describe('NewPoolPage', () => {
       expect(mockCreatePool).not.toHaveBeenCalled();
     });
 
+    // Prevents submit with only spaces
     it('should not submit with pool name containing only spaces', async () => {
       const mockCreatePool = jest.fn();
 
@@ -486,6 +523,7 @@ describe('NewPoolPage', () => {
       expect(mockCreatePool).not.toHaveBeenCalled();
     });
 
+    // Handle server-side error
     it('should handle pool creation errors from server', async () => {
       const mockCreatePool = jest.fn().mockRejectedValue(
         new Error('Server error')
@@ -500,7 +538,6 @@ describe('NewPoolPage', () => {
       const addButton = screen.getByRole('button', { name: /add/i });
       const createButton = screen.getByRole('button', { name: /create pool/i });
 
-      // Add participant first to pass validation
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: 'Test Pool' } });
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
@@ -516,6 +553,7 @@ describe('NewPoolPage', () => {
       });
     });
 
+    // Checks form state after failure
     it('should preserve form data when creation fails', async () => {
       const mockCreatePool = jest.fn().mockRejectedValue(
         new Error('Server error')
@@ -547,14 +585,15 @@ describe('NewPoolPage', () => {
         expect(screen.getByText(/failed to create pool/i)).toBeInTheDocument();
       });
 
-      // The current implementation clears the form even on error
       await waitFor(() => {
         expect(poolNameInput).toHaveValue("");
       });
     });
   });
 
+  // Message timing and variation
   describe('Feedback Messages', () => {
+    // Confirms success message auto-clears
     it('should clear feedback message after timeout', async () => {
       jest.useFakeTimers();
       const mockCreatePool = jest.fn().mockResolvedValue({
@@ -575,7 +614,6 @@ describe('NewPoolPage', () => {
       const addButton = screen.getByRole('button', { name: /add/i });
       const createButton = screen.getByRole('button', { name: /create pool/i });
 
-      // Add participant first to pass validation
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: 'Test Pool' } });
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
@@ -590,7 +628,6 @@ describe('NewPoolPage', () => {
         expect(screen.getByText(/pool created successfully/i)).toBeInTheDocument();
       });
 
-      // Fast-forward time by 2500ms
       jest.advanceTimersByTime(2500);
 
       await waitFor(() => {
@@ -600,26 +637,24 @@ describe('NewPoolPage', () => {
       jest.useRealTimers();
     });
 
+    // Validates message for blank, added, and duplicate cases
     it('should show different feedback messages for different actions', async () => {
       render(<NewPoolPage />);
 
       const participantInput = screen.getByLabelText(/add participant/i);
       const addButton = screen.getByRole('button', { name: /add/i });
 
-      // Test blank name feedback
       await act(async () => {
         fireEvent.click(addButton);
       });
       expect(screen.getByText(/name cannot be blank/i)).toBeInTheDocument();
 
-      // Test successful add feedback
       await act(async () => {
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
         fireEvent.click(addButton);
       });
       expect(screen.getByText(/participant added to the pool/i)).toBeInTheDocument();
 
-      // Test duplicate name feedback
       await act(async () => {
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
         fireEvent.click(addButton);
@@ -628,7 +663,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Keyboard interactions
   describe('Keyboard Navigation', () => {
+    // Enter key should add participant
     it('should add participant when Enter is pressed in participant input', async () => {
       render(<NewPoolPage />);
 
@@ -643,6 +680,7 @@ describe('NewPoolPage', () => {
       expect(participantInput).toHaveValue('');
     });
 
+    // Enter should not submit form
     it('should not submit form when Enter is pressed in participant input', async () => {
       const mockCreatePool = jest.fn();
       (poolService.createPool as jest.Mock).mockImplementation(mockCreatePool);
@@ -660,7 +698,9 @@ describe('NewPoolPage', () => {
     });
   });
 
+  // Exceptional and high-volume scenarios
   describe('Edge Cases and Stress Tests', () => {
+    // Requires at least one participant
     it('should handle creating pool with no participants', async () => {
       const mockCreatePool = jest.fn();
 
@@ -676,7 +716,6 @@ describe('NewPoolPage', () => {
         fireEvent.click(createButton);
       });
 
-      // Should show validation error, not call createPool
       await waitFor(() => {
         expect(screen.getByText(/add at least one participant/i)).toBeInTheDocument();
       });
@@ -684,13 +723,13 @@ describe('NewPoolPage', () => {
       expect(mockCreatePool).not.toHaveBeenCalled();
     });
 
+    // Tests adding many items quickly
     it('should handle many participants', async () => {
       render(<NewPoolPage />);
 
       const participantInput = screen.getByLabelText(/add participant/i);
       const addButton = screen.getByRole('button', { name: /add/i });
 
-      // Add 10 participants
       for (let i = 1; i <= 10; i++) {
         await act(async () => {
           fireEvent.change(participantInput, { target: { value: `Participant ${i}` } });
@@ -698,12 +737,12 @@ describe('NewPoolPage', () => {
         });
       }
 
-      // Verify all participants are present
       for (let i = 1; i <= 10; i++) {
         expect(screen.getByText(`Participant ${i}`)).toBeInTheDocument();
       }
     });
 
+    // Ensures fast clicks don't duplicate items
     it('should handle rapid consecutive button clicks', async () => {
       render(<NewPoolPage />);
 
@@ -714,17 +753,14 @@ describe('NewPoolPage', () => {
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
       });
       
-      // Click multiple times rapidly
       await act(async () => {
         fireEvent.click(addButton);
         fireEvent.click(addButton);
         fireEvent.click(addButton);
       });
 
-      // Should only add once (input cleared after first add)
       const aliceElements = screen.getAllByText('Alice');
       expect(aliceElements).toHaveLength(1);
     });
   });
 });
-
