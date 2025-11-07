@@ -1,18 +1,23 @@
 /**
+ * ---------------------------------------------------------------------------
  * ActivePoolCard Component Test Suite
  * 
  * This file contains comprehensive tests for the ActivePoolCard component,
  * which displays active pool information with expandable details and navigation.
- * 
- * Test Coverage: 39 tests covering:
+ * ---------------------------------------------------------------------------
+ * Test Coverage: 27 tests covering:
  * - Component rendering and display
  * - Pool information presentation (name, participants, expenses, total)
  * - Expandable/collapsible functionality
  * - Navigation to pool details
  * - Responsive behavior and styling
  * - Edge cases and error conditions
- * 
- * Created with assistance from Claude Sonnet 3.5
+ * - Accessibility features
+ * --------------------------------------------------------------------------
+ * Created with assistance from Claude Sonnet 4.0
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * robust testing coverage and proper UI component verification.
+ * --------------------------------------------------------------------------
  */
 
 // IMPORTS 

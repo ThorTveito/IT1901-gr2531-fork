@@ -1,12 +1,10 @@
 /**
- * AI: Claude Sonnet 4 used for test generation.
- * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
- * robust testing coverage and proper API surface verification.
- *
  * --------------------------------------------------------------------------
- * Test Overview
+ * Pool Data Hook Test Suite
+ * 
+ * The usePoolData hook does data fetching and state management for pool-related data.
  * --------------------------------------------------------------------------
- * These tests exercise usePoolData hook including:
+ * Contains 20 tests for usePoolData hook covering:
  * - Initial state and default values
  * - Successful data loading and separation of active/inactive pools
  * - Handling empty responses and single-category datasets (only active / only inactive)
@@ -17,6 +15,10 @@
  * - Data filtering logic and behavior on rerender
  * - Edge cases: undefined active property treated as falsy, large datasets performance
  * --------------------------------------------------------------------------
+ * AI: Claude Sonnet 4 used for test generation.
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
+ * robust testing coverage and proper API surface verification.
+ * ---------------------------------------------------------------------------
  */
 
 import { renderHook, waitFor } from '@testing-library/react';
@@ -108,6 +110,8 @@ describe('usePoolData', () => {
   });
 
   describe('Initial State', () => {
+
+    // Test: Verifies hook initializes with correct default state values
     it('should initialize with correct default values', async () => {
       mockPoolService.getAllPools.mockResolvedValue([]);
       
@@ -124,6 +128,7 @@ describe('usePoolData', () => {
   });
 
   describe('Successful Data Loading', () => {
+    // Test: Basic data loading functionality with successful API response
     it('should load pools successfully', async () => {
       mockPoolService.getAllPools.mockResolvedValue(samplePools);
       
@@ -138,6 +143,7 @@ describe('usePoolData', () => {
       expect(mockPoolService.getAllPools).toHaveBeenCalledTimes(1);
     });
 
+    // Test: Pool separation logic correctly filters by active status
     it('should separate active and inactive pools correctly', async () => {
       mockPoolService.getAllPools.mockResolvedValue(samplePools);
       
@@ -155,6 +161,7 @@ describe('usePoolData', () => {
       expect(result.current.inactivePools[0].name).toBe('Inactive Pool 1');
     });
 
+    // Test: Handles empty API response gracefully without errors
     it('should handle empty pool data', async () => {
       mockPoolService.getAllPools.mockResolvedValue([]);
       
@@ -170,6 +177,7 @@ describe('usePoolData', () => {
       expect(result.current.error).toBe(null);
     });
 
+    // Test: Correctly handles datasets containing only active pools
     it('should handle pools with only active pools', async () => {
       const onlyActivePools = samplePools.filter(pool => pool.active);
       mockPoolService.getAllPools.mockResolvedValue(onlyActivePools);
@@ -184,6 +192,7 @@ describe('usePoolData', () => {
       expect(result.current.inactivePools).toHaveLength(0);
     });
 
+    // Test: Correctly handles datasets containing only inactive pools
     it('should handle pools with only inactive pools', async () => {
       const onlyInactivePools = samplePools.filter(pool => !pool.active);
       mockPoolService.getAllPools.mockResolvedValue(onlyInactivePools);
@@ -200,6 +209,7 @@ describe('usePoolData', () => {
   });
 
   describe('Error Handling', () => {
+    // Test: Properly handles and formats Error object rejections from API
     it('should handle API errors with Error objects', async () => {
       const errorMessage = 'Network connection failed';
       mockPoolService.getAllPools.mockRejectedValue(new Error(errorMessage));
@@ -217,6 +227,7 @@ describe('usePoolData', () => {
       expect(console.error).toHaveBeenCalledWith('Error loading pools:', expect.any(Error));
     });
 
+    // Test: Handles non-Error rejection values (strings, objects) with fallback message
     it('should handle API errors with non-Error objects', async () => {
       const errorMessage = 'Something went wrong';
       mockPoolService.getAllPools.mockRejectedValue(errorMessage);
@@ -232,6 +243,7 @@ describe('usePoolData', () => {
       expect(console.error).toHaveBeenCalledWith('Error loading pools:', errorMessage);
     });
 
+    // Test: Specific handling of network timeout errors with proper error messages
     it('should handle network timeout errors', async () => {
       const timeoutError = new Error('Request timeout');
       timeoutError.name = 'TimeoutError';
@@ -247,6 +259,7 @@ describe('usePoolData', () => {
       expect(result.current.pools).toEqual([]);
     });
 
+    // Test: Handles various HTTP server error responses with appropriate error messages
     it('should handle server errors (500, 404, etc.)', async () => {
       const serverError = new Error('Server returned 500');
       mockPoolService.getAllPools.mockRejectedValue(serverError);
@@ -262,6 +275,7 @@ describe('usePoolData', () => {
   });
 
   describe('Refetch Functionality', () => {
+    // Test: Refetch function triggers new API call and updates data correctly
     it('should refetch data when refetch is called', async () => {
       // Initial load
       mockPoolService.getAllPools.mockResolvedValueOnce([]);
@@ -287,6 +301,7 @@ describe('usePoolData', () => {
       expect(mockPoolService.getAllPools).toHaveBeenCalledTimes(2);
     });
 
+    // Test: Loading state is properly managed during refetch operations
     it('should set loading state during refetch', async () => {
       mockPoolService.getAllPools.mockResolvedValue([]);
       
@@ -317,6 +332,7 @@ describe('usePoolData', () => {
       expect(result.current.isLoading).toBe(false);
     });
 
+    // Test: Previous error state is cleared when successful refetch occurs
     it('should clear previous error when refetching', async () => {
       // Initial error
       mockPoolService.getAllPools.mockRejectedValueOnce(new Error('Initial error'));
@@ -338,6 +354,7 @@ describe('usePoolData', () => {
       });
     });
 
+    // Test: Errors during refetch are handled and state is updated appropriately
     it('should handle refetch errors correctly', async () => {
       // Initial successful load
       mockPoolService.getAllPools.mockResolvedValueOnce(samplePools);
@@ -361,6 +378,7 @@ describe('usePoolData', () => {
   });
 
   describe('Loading States', () => {
+    // Test: Loading state transitions correctly during initial data load
     it('should manage loading state correctly during initial load', async () => {
       let resolvePromise: (value: any[]) => void;
       const promise = new Promise<any[]>(resolve => {
@@ -384,6 +402,7 @@ describe('usePoolData', () => {
       expect(result.current.pools).toEqual(samplePools);
     });
 
+    // Test: Loading state is set to false even when API call fails with error
     it('should set loading to false even when error occurs', async () => {
       mockPoolService.getAllPools.mockRejectedValue(new Error('Load failed'));
       
@@ -398,6 +417,7 @@ describe('usePoolData', () => {
   });
 
   describe('Data Filtering Logic', () => {
+    // Test: Filtering logic correctly separates mixed pools by active status
     it('should correctly filter mixed active/inactive pools', async () => {
       const mixedPools = [
         { ...samplePools[0], active: true },
@@ -420,6 +440,7 @@ describe('usePoolData', () => {
       expect(result.current.inactivePools[0].active).toBe(false);
     });
 
+    // Test: Pool filtering remains consistent across component rerenders
     it('should filter pools correctly when data changes', async () => {
       mockPoolService.getAllPools.mockResolvedValue(samplePools);
       
@@ -446,6 +467,7 @@ describe('usePoolData', () => {
   });
 
   describe('Edge Cases', () => {
+    // Test: Handles pools with undefined active property by treating as inactive
     it('should handle pools with undefined active property', async () => {
       const poolsWithUndefinedActive = [
         { ...samplePools[0], active: undefined as any }
@@ -464,6 +486,7 @@ describe('usePoolData', () => {
       expect(result.current.inactivePools).toHaveLength(1);
     });
 
+    // Test: Performance with large datasets - verifies filtering scales properly
     it('should handle large datasets efficiently', async () => {
       const largePools = Array.from({ length: 1000 }, (_, i) => ({
         id: `pool-${i}`,

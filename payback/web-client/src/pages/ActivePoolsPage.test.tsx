@@ -1,12 +1,10 @@
 /**
- * AI: Claude Sonnet 4 used for test generation.
- * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
- * robust testing coverage and proper UI component verification.
- *
  * --------------------------------------------------------------------------
- * TEST OVERVIEW
+ * ActivePoolsPage Component Test Suite
+ * 
+ * This suite tests the ActivePoolsPage component's behavior and interactions.
  * --------------------------------------------------------------------------
- * These tests cover the behavior of ActivePoolsPage, including:
+ * These 23 tests cover the behavior of ActivePoolsPage, including:
  * - Initial loading states
  * - Error handling and recovery
  * - Empty states
@@ -14,6 +12,10 @@
  * - Refresh functionality
  * - Edge cases such as missing properties and large datasets
  * - UI transitions between states
+ * --------------------------------------------------------------------------
+ * Created with the help of Claude Sonnet 4.0
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * robust testing coverage and proper UI component verification.
  * --------------------------------------------------------------------------
  */
 

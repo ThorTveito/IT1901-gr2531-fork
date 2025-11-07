@@ -1,14 +1,20 @@
 /**
  * --------------------------------------------------------------------------
- * Test Overview
+ * PoolDetailsPage Component Test Suite
+ *
+ * This suite tests the PoolDetailsPage component's behavior and interactions.
  * --------------------------------------------------------------------------
- * These tests exercise PoolDetailsPage behaviour including:
+ * These 47 tests exercise PoolDetailsPage behaviour including:
  * - Component initialization and data loading
  * - Edit mode toggling, validation and saving flows
  * - Participant add/remove and validation
  * - Expense add/remove, validation, and settlement flows
  * - Handling of edge cases (missing params, empty lists, crypto/Date mocks)
  * - Error handling for service calls
+ * --------------------------------------------------------------------------
+ * Created with the help of Claude Sonnet 4.0
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
+ * robust testing coverage and proper UI component verification.
  * --------------------------------------------------------------------------
  */
 
@@ -25,7 +31,7 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import PoolDetailsPage from './PoolDetailsPage';
 import { poolService } from '../services/poolService';
 
@@ -52,7 +58,7 @@ describe('PoolDetailsPage', () => {
    * - Ensures buttons and summary data render correctly
    */
   describe('Component Initialization and Loading', () => {
-    // When service returns null, show "Pool not found" and Back button
+    // Test: When service returns null, show "Pool not found" and Back button
     it('shows not found when poolService.getPoolById returns null', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(null);
       render(<PoolDetailsPage />);
@@ -60,7 +66,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/back to active pools/i)).toBeInTheDocument();
     });
 
-    // Renders full pool details when the pool exists
+    // Test: Renders full pool details when the pool exists
     it('renders pool details when pool exists', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -71,14 +77,14 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/total: \$100\.00/i)).toBeInTheDocument();
     });
 
-    // If service rejects, fallback to "not found" behavior
+    // Test: Handles loading error from poolService
     it('handles loading error from poolService', async () => {
       (poolService.getPoolById as jest.Mock).mockRejectedValue(new Error('Network error'));
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText(/pool not found/i)).toBeInTheDocument());
     });
 
-    // Active pools should show Edit and Settle actions
+    // Test: Active pools should show Edit and Settle actions
     it('shows edit and settle buttons for active pools', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -87,7 +93,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/settle/i)).toBeInTheDocument();
     });
 
-    // Inactive pools should hide editing/settling UI
+    // Test: Inactive pools should hide editing/settling UI
     it('hides edit and settle buttons for inactive pools', async () => {
       const inactivePool = { ...samplePool, active: false };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(inactivePool);
@@ -104,7 +110,7 @@ describe('PoolDetailsPage', () => {
    * - Tests entering/exiting edit mode, saving and save-errors
    */
   describe('Edit Mode Toggle and Validation', () => {
-    // Toggling edit mode should expose form controls and inputs
+    // Test: Toggling edit mode should expose form controls and inputs
     it('toggles edit mode and shows form elements', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -118,7 +124,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByDisplayValue('Sample Pool')).toBeInTheDocument();
     });
 
-    // Cancel should revert unsaved changes
+    // Test: Cancel should revert unsaved changes
     it('cancels edit mode and reverts changes', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -135,7 +141,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.queryByText(/edit pool/i)).toBeInTheDocument();
     });
 
-    // Save should call poolService.updatePool
+    // Test: Save should call poolService.updatePool
     it('saves changes via poolService.updatePool', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockResolvedValue(null);
@@ -149,7 +155,7 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(poolService.updatePool).toHaveBeenCalled());
     });
 
-    // Save errors should be surfaced to the user
+    // Test: Save errors should be surfaced to the user
     it('handles save errors gracefully', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockRejectedValue(new Error('Save failed'));
@@ -169,7 +175,7 @@ describe('PoolDetailsPage', () => {
    * - Add/remove participants and validation behaviors
    */
   describe('Participant Management', () => {
-    // Adding a participant increases the participant count
+    // Test: Adding a participant increases the participant count
     it('adds new participants in edit mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -185,7 +191,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/participants \(3\)/i)).toBeInTheDocument();
     });
 
-    // Removing participant should decrease count
+    // Test: Removing participant should decrease count
     it('removes participants in edit mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -199,7 +205,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/participants \(1\)/i)).toBeInTheDocument();
     });
 
-    // Saving with empty participant names should show validation error
+    // Test: Saving with empty participant names should show validation error
     it('validates empty participant names on save', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -215,7 +221,7 @@ describe('PoolDetailsPage', () => {
       )).toBeInTheDocument());
     });
 
-    // Duplicate participant names should be rejected
+    // Test: Duplicate participant names should be rejected
     it('validates duplicate participant names on save', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -238,7 +244,7 @@ describe('PoolDetailsPage', () => {
    * - Add expense form, validation of fields, and behavior when adding
    */
   describe('Expense Management', () => {
-    // Form shows all required fields for adding an expense
+    // Test: Form shows all required fields for adding an expense
     it('shows add expense form with all required fields', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
@@ -250,7 +256,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/split between/i)).toBeInTheDocument();
     });
 
-    // Expense name required validation
+    // Test: Expense name required validation
     it('validates expense name is required', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -262,7 +268,7 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(screen.getByText('Expense name cannot be empty')).toBeInTheDocument());
     });
 
-    // Amount must be > 0
+    // Test: Amount must be > 0
     it('validates expense amount is greater than 0', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -278,7 +284,7 @@ describe('PoolDetailsPage', () => {
       )).toBeInTheDocument());
     });
 
-    // Payer selection required
+    // Test: Payer selection required
     it('validates payer is selected', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -296,7 +302,7 @@ describe('PoolDetailsPage', () => {
       )).toBeInTheDocument());
     });
 
-    // At least one participant must be selected
+    // Test: At least one participant must be selected
     it('validates at least one participant is selected', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -323,7 +329,7 @@ describe('PoolDetailsPage', () => {
    * - Tests triggering settlement and rendering of settlement results or errors
    */
   describe('Settlement Process', () => {
-    // Clicking settle should call service with poolId
+    // Test: Clicking settle should call service with poolId
     it('calls settlePool when Settle clicked', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.settlePool as jest.Mock).mockResolvedValue([]);
@@ -336,7 +342,7 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(poolService.settlePool).toHaveBeenCalledWith('1'));
     });
 
-    // When settlement returns transactions, show them in the UI
+    // Test: When settlement returns transactions, show them in the UI
     it('shows settlement results when pool is settled', async () => {
       const transactions = [
         { sender: { name: 'Bob' }, receiver: { name: 'Alice' }, amount: 50 }
@@ -358,7 +364,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // When already balanced, show appropriate message
+    // Test: When already balanced, show appropriate message
     it('shows no transactions needed message when balanced', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.settlePool as jest.Mock).mockResolvedValue([]);
@@ -373,7 +379,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Settlement errors should be displayed
+    // Test: Settlement errors should be displayed
     it('handles settlement errors gracefully', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.settlePool as jest.Mock).mockRejectedValue(new Error('Settlement failed'));
@@ -392,7 +398,7 @@ describe('PoolDetailsPage', () => {
    * - End-to-end add expense flows in non-edit mode and error cases
    */
   describe('Advanced Expense Management', () => {
-    // Successfully add expense in non-edit mode calls updatePool
+    // Test: Successfully add expense in non-edit mode calls updatePool
     it('successfully adds expense in non-edit mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockResolvedValue(null);
@@ -420,7 +426,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Save failure should show an error message
+    // Test: Save failure should show an error message
     it('handles expense save failure in non-edit mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockRejectedValue(new Error('Save failed'));
@@ -448,7 +454,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Prevent duplicate expense names
+    // Test: Prevent duplicate expense names
     it('validates duplicate expense names', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -502,7 +508,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByLabelText(/name/i)).toHaveValue('Test');
     });
 
-    // Clearing fields should clear the expense error message
+    // Test: Clearing fields should clear the expense error message
     it('clears add expense error when form fields change', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -526,7 +532,7 @@ describe('PoolDetailsPage', () => {
    * - Validations triggered when saving edits to entire pool
    */
   describe('Edit Mode Advanced Validation', () => {
-    // Pool name required during edit/save
+    // Test: Pool name required during edit/save
     it('validates pool name cannot be empty', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -543,7 +549,7 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(screen.getByText('Pool name cannot be empty')).toBeInTheDocument());
     });
 
-    // Expense names cannot be empty in edit mode
+    // Test: Expense names cannot be empty in edit mode
     it('validates expense names cannot be empty in edit mode', async () => {
       const poolWithEmptyExpense = {
         ...samplePool,
@@ -568,7 +574,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Duplicate expense names should be rejected when saving edits
+    // Test: Duplicate expense names should be rejected when saving edits
     it('validates duplicate expense names in edit mode', async () => {
       const poolWithDuplicates = {
         ...samplePool,
@@ -590,7 +596,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Invalid expense amount should be reported in edit mode
+    // Test: Invalid expense amount should be reported in edit mode
     it('validates expense amount must be greater than 0 in edit mode', async () => {
       const poolWithInvalidAmount = {
         ...samplePool,
@@ -615,7 +621,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Validate payer presence when saving edits
+    // Test: Validate payer presence when saving edits
     it('validates expense must have a payer in edit mode', async () => {
       // Create a pool where we modify the expense after loading to have no payer
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
@@ -635,7 +641,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/edit pool/i)).toBeInTheDocument();
     });
 
-    // Expenses must include participants when saving edits
+    // Test: Expenses must include participants when saving edits
     it('validates expense must have participants in edit mode', async () => {
       const poolWithNoParticipants = {
         ...samplePool,
@@ -660,7 +666,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Fixing validation errors should clear messages
+    // Test: Fixing validation errors should clear messages
     it('clears validation errors when form fields are corrected', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -687,7 +693,7 @@ describe('PoolDetailsPage', () => {
    * - Missing parameters, empty lists and mocks for Date/crypto
    */
   describe('Edge Cases and Error Handling', () => {
-    // Missing poolId should not call getPoolById
+    // Test: Missing poolId should not call getPoolById
     it('handles missing poolId parameter', async () => {
       // Mock useParams to return undefined poolId  
       mockUseParams.mockReturnValue({ poolId: undefined });
@@ -697,7 +703,7 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(poolService.getPoolById).not.toHaveBeenCalled());
     });
 
-    // Pool without expenses should render counts and totals correctly
+    // Test: Pool without expenses should render counts and totals correctly
     it('handles pool with no expenses', async () => {
       const emptyPool = { ...samplePool, expenses: [] };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(emptyPool);
@@ -710,7 +716,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Pool without participants should render participant count 0
+    // Test: Pool without participants should render participant count 0
     it('handles pool with no participants', async () => {
       const emptyPool = { ...samplePool, users: [] };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(emptyPool);
@@ -722,7 +728,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // handleSettlePool should no-op if poolId missing
+    // Test: handleSettlePool should no-op if poolId missing
     it('handles settlement when no poolId available', async () => {
       mockUseParams.mockReturnValue({ poolId: undefined });
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
@@ -734,7 +740,7 @@ describe('PoolDetailsPage', () => {
       expect(poolService.settlePool).not.toHaveBeenCalled();
     });
 
-    // Checkbox toggling for participants
+    // Test: Checkbox toggling for participants
     it('should update participant checkbox state when toggled', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -754,7 +760,7 @@ describe('PoolDetailsPage', () => {
       expect(aliceCheckbox).not.toBeChecked();
     });
 
-    // Re-creation of user map when names change before save
+    // Test: Re-creation of user map when names change before save
     it('should handle user map creation and expense updates during save', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockResolvedValue(null);
@@ -781,7 +787,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Removing expense in edit mode should update expense count
+    // Test: Removing expense in edit mode should update expense count
     it('should properly handle expense removal in edit mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -806,7 +812,7 @@ describe('PoolDetailsPage', () => {
       });
     });
 
-    // Adding participant should use crypto.randomUUID when available
+    // Test: Adding participant should use crypto.randomUUID when available
     it('should handle crypto.randomUUID for new participant IDs', async () => {
       // Mock crypto.randomUUID
       const mockUUID = jest.fn().mockReturnValue('mock-uuid-123');
@@ -827,7 +833,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/participants \(3\)/i)).toBeInTheDocument();
     });
 
-    // Fixing a participant name should clear the users error
+    // Test: Fixing a participant name should clear the users error
     it('should clear users error when updating participant name', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -851,7 +857,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.queryByText('User names cannot be empty. Please provide a name for all participants.')).not.toBeInTheDocument();
     });
 
-    // Date.now used for expense id generation should be called when adding an expense
+    // Test: Date.now used for expense id generation should be called when adding an expense
     it('should handle Date.now() for expense ID generation', async () => {
       const mockDateNow = jest.spyOn(Date, 'now').mockReturnValue(1234567890);
       
@@ -879,7 +885,7 @@ describe('PoolDetailsPage', () => {
       mockDateNow.mockRestore();
     });
 
-    // When pool not found, render Back to Active Pools and navigate on click
+    // Test: When pool not found, render Back to Active Pools and navigate on click
     it('should render "Back to Active Pools" button when pool not found', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(null);
       
@@ -895,7 +901,7 @@ describe('PoolDetailsPage', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/active-pools');
     });
 
-    // Adding an expense in non-edit mode then entering edit mode should keep behavior stable
+    // Test: Adding an expense in non-edit mode then entering edit mode should keep behavior stable
     it('should add expense to edit form when in editing mode', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
@@ -927,7 +933,7 @@ describe('PoolDetailsPage', () => {
       expect(screen.getByText(/edit pool/i)).toBeInTheDocument();
     });
 
-    // Adding expense without payer should show validation in normal mode
+    // Test: Adding expense without payer should show validation in normal mode
     it('should show validation error when adding expense without payer', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       render(<PoolDetailsPage />);
