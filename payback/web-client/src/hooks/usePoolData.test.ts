@@ -1,3 +1,24 @@
+/**
+ * AI: Claude Sonnet 4 used for test generation.
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
+ * robust testing coverage and proper API surface verification.
+ *
+ * --------------------------------------------------------------------------
+ * Test Overview
+ * --------------------------------------------------------------------------
+ * These tests exercise usePoolData hook including:
+ * - Initial state and default values
+ * - Successful data loading and separation of active/inactive pools
+ * - Handling empty responses and single-category datasets (only active / only inactive)
+ * - Error handling: Error objects, non-Error rejections, timeout errors, server errors
+ * - Refetch behavior: triggering refetch, loading state during refetch, clearing previous errors,
+ *   handling refetch errors, concurrent/refetch promises resolution
+ * - Loading states for initial load and error scenarios, including delayed responses
+ * - Data filtering logic and behavior on rerender
+ * - Edge cases: undefined active property treated as falsy, large datasets performance
+ * --------------------------------------------------------------------------
+ */
+
 import { renderHook, waitFor } from '@testing-library/react';
 import { usePoolData } from './usePoolData';
 import { poolService } from '../services/poolService';

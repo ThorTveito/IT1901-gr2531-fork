@@ -1,3 +1,23 @@
+/**
+ * AI: Claude Sonnet 4 used for test generation.
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
+ * robust testing coverage and proper API surface verification.
+ *
+ * --------------------------------------------------------------------------
+ * Test Overview
+ * --------------------------------------------------------------------------
+ * These tests exercise poolService functions including:
+ * - getAllPools: success, HTTP errors, network errors, malformed JSON
+ * - getPoolById: find by id, not found, HTTP errors, malformed JSON
+ * - createPool: success, validation/HTTP failures, network errors, malformed JSON
+ * - updatePool: success, various HTTP failure codes, network errors, malformed JSON
+ * - settlePool: success (with transactions), balanced pool (empty), HTTP failures,
+ *   network/timeouts, malformed JSON
+ * - Request configuration: CORS mode, credentials and correct headers for POST/PUT
+ * - Edge cases: large responses, invalid JSON, various status codes
+ * --------------------------------------------------------------------------
+ */
+
 import { poolService } from './poolService';
 import type { Pool } from './poolService';
 

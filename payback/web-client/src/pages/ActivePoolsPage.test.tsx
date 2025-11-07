@@ -2,6 +2,19 @@
  * AI: Claude Sonnet 4 used for test generation.
  * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
  * robust testing coverage and proper UI component verification.
+ *
+ * --------------------------------------------------------------------------
+ * TEST OVERVIEW
+ * --------------------------------------------------------------------------
+ * These tests cover the behavior of ActivePoolsPage, including:
+ * - Initial loading states
+ * - Error handling and recovery
+ * - Empty states
+ * - Rendering of pools and interaction with them
+ * - Refresh functionality
+ * - Edge cases such as missing properties and large datasets
+ * - UI transitions between states
+ * --------------------------------------------------------------------------
  */
 
 // Mock the hook and child components
@@ -19,6 +32,8 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Component Initialization and Loading States', () => {
+
+    // Tests that the loading message appears when data is being fetched
     it('shows loading state with proper message', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: true,
@@ -32,6 +47,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.queryByText(/active pools page/i)).not.toBeInTheDocument();
     });
 
+    // Tests that loading UI has correct structural classes
     it('shows loading state with proper structure', () => {
       (usePoolData as jest.Mock).mockReturnValue({ isLoading: true });
       render(<ActivePoolsPage />);
@@ -41,6 +57,7 @@ describe('ActivePoolsPage', () => {
       expect(loadingDiv?.parentElement).toHaveClass('page-container');
     });
 
+    // Tests that the header renders only when not loading
     it('renders header component when not loading', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -53,6 +70,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByText('Header')).toBeInTheDocument();
     });
 
+    // Tests that the header is hidden while loading
     it('does not render header component when loading', () => {
       (usePoolData as jest.Mock).mockReturnValue({ isLoading: true });
       render(<ActivePoolsPage />);
@@ -62,6 +80,8 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Error States and Recovery', () => {
+
+    // Tests that an error message and retry option are shown
     it('shows error message with proper structure', () => {
       const refetch = jest.fn();
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -79,6 +99,7 @@ describe('ActivePoolsPage', () => {
       expect(errorDiv).toHaveClass('error');
     });
 
+    // Tests that clicking the retry button triggers refetch
     it('calls refetch when try again button is clicked', () => {
       const refetch = jest.fn();
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -95,6 +116,7 @@ describe('ActivePoolsPage', () => {
       expect(refetch).toHaveBeenCalledTimes(1);
     });
 
+    // Tests that multiple retry clicks each trigger refetch
     it('handles multiple try again clicks', () => {
       const refetch = jest.fn();
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -113,6 +135,7 @@ describe('ActivePoolsPage', () => {
       expect(refetch).toHaveBeenCalledTimes(3);
     });
 
+    // Tests that different errors are displayed correctly
     it('shows different error messages correctly', () => {
       const testCases = [
         'Network error',
@@ -138,6 +161,8 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Empty State Handling', () => {
+
+    // Tests that a clear message is shown when no pools exist
     it('shows message when no pools are available', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -151,6 +176,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByText(/active pools page \(0 pools\)/i)).toBeInTheDocument();
     });
 
+    // Tests that refresh works in empty state
     it('shows refresh button when no pools', () => {
       const refetch = jest.fn();
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -168,6 +194,7 @@ describe('ActivePoolsPage', () => {
       expect(refetch).toHaveBeenCalledTimes(1);
     });
 
+    // Tests that the page container always renders correctly
     it('has proper page structure when empty', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -179,13 +206,14 @@ describe('ActivePoolsPage', () => {
       
       expect(screen.getByText('Header')).toBeInTheDocument();
       
-      // Check for the page container class exists
       const containers = document.getElementsByClassName('page-container');
       expect(containers.length).toBeGreaterThan(0);
     });
   });
 
   describe('Pool Display and Interaction', () => {
+
+    // Tests that a single pool is rendered correctly
     it('renders single pool correctly', () => {
       const pools = [{ id: '1', name: 'Trip to Paris', active: true }];
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -201,6 +229,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByTestId('pool-card-1')).toBeInTheDocument();
     });
 
+    // Tests that multiple pools render correctly
     it('renders multiple pools correctly', () => {
       const pools = [
         { id: '1', name: 'Trip to Paris', active: true }, 
@@ -225,6 +254,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByTestId('pool-card-3')).toBeInTheDocument();
     });
 
+    // Tests that special characters and accents render correctly
     it('handles pools with special characters in names', () => {
       const pools = [
         { id: '1', name: 'João\'s Birthday Party! 🎉', active: true },
@@ -242,6 +272,7 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByText('Café & Bücher (Book Club)')).toBeInTheDocument();
     });
 
+    // Tests that long names do not break rendering
     it('handles pools with very long names', () => {
       const pools = [{
         id: '1', 
@@ -261,6 +292,8 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Refresh Functionality', () => {
+
+    // Tests that refresh button triggers refetch
     it('shows and triggers refresh button correctly', () => {
       const refetch = jest.fn();
       const pools = [{ id: '1', name: 'Test Pool', active: true }];
@@ -279,6 +312,7 @@ describe('ActivePoolsPage', () => {
       expect(refetch).toHaveBeenCalledTimes(1);
     });
 
+    // Tests that multiple rapid refresh clicks each trigger refetch
     it('handles rapid refresh button clicks', () => {
       const refetch = jest.fn();
       const pools = [{ id: '1', name: 'Test Pool', active: true }];
@@ -292,7 +326,6 @@ describe('ActivePoolsPage', () => {
       
       const refreshButton = screen.getByText(/refresh/i);
       
-      // Rapid clicks
       fireEvent.click(refreshButton);
       fireEvent.click(refreshButton);
       fireEvent.click(refreshButton);
@@ -302,6 +335,8 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Edge Cases and Stress Tests', () => {
+
+    // Tests that undefined activePools does not break rendering
     it('handles undefined activePools gracefully', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -313,6 +348,7 @@ describe('ActivePoolsPage', () => {
       expect(() => render(<ActivePoolsPage />)).not.toThrow();
     });
 
+    // Tests that null activePools also does not break rendering
     it('handles null activePools gracefully', () => {
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -324,6 +360,7 @@ describe('ActivePoolsPage', () => {
       expect(() => render(<ActivePoolsPage />)).not.toThrow();
     });
 
+    // Tests that a very large number of pools can be rendered
     it('handles large number of pools', () => {
       const pools = Array.from({ length: 100 }, (_, i) => ({ 
         id: `${i + 1}`, 
@@ -344,11 +381,12 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByText('Pool 100')).toBeInTheDocument();
     });
 
+    // Tests that incomplete pool objects do not cause crashes
     it('handles pools with missing required properties', () => {
       const pools = [
-        { id: '1', name: '', active: true }, // Empty name
-        { id: '', name: 'No ID Pool', active: true }, // Empty ID
-        { name: 'Missing ID', active: true } // Missing ID property
+        { id: '1', name: '', active: true },
+        { id: '', name: 'No ID Pool', active: true },
+        { name: 'Missing ID', active: true }
       ] as any;
       
       (usePoolData as jest.Mock).mockReturnValue({ 
@@ -363,8 +401,9 @@ describe('ActivePoolsPage', () => {
   });
 
   describe('Component State Transitions', () => {
+
+    // Tests that the UI transitions correctly from loading to loaded
     it('transitions from loading to loaded state', () => {
-      // Initial loading state
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: true,
         error: null,
@@ -374,7 +413,6 @@ describe('ActivePoolsPage', () => {
       const { rerender } = render(<ActivePoolsPage />);
       expect(screen.getByText(/loading active pools/i)).toBeInTheDocument();
       
-      // Transition to loaded state
       const pools = [{ id: '1', name: 'Test Pool', active: true }];
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
@@ -388,8 +426,8 @@ describe('ActivePoolsPage', () => {
       expect(screen.getByText(/active pools page \(1 pools\)/i)).toBeInTheDocument();
     });
 
+    // Tests transition from error state to a successful loaded state
     it('transitions from error to loaded state', () => {
-      // Initial error state
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
         error: 'Pool fetch failed', 
@@ -400,7 +438,6 @@ describe('ActivePoolsPage', () => {
       
       expect(screen.getByText(/error: pool fetch failed/i)).toBeInTheDocument();
       
-      // Transition to loaded state
       const pools = [{ id: '1', name: 'Test Pool', active: true }];
       (usePoolData as jest.Mock).mockReturnValue({ 
         isLoading: false, 
