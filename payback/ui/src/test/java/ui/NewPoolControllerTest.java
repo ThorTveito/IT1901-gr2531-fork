@@ -10,6 +10,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 import java.io.IOException;
 import java.util.List;
@@ -38,6 +45,7 @@ import ui.services.api.PoolClient;
 public class NewPoolControllerTest extends ApplicationTest {
     
     private NewPoolController controller;
+    private PoolClient mockPoolClient;
     
     @Override
     public void start(Stage stage) throws Exception {
@@ -46,24 +54,13 @@ public class NewPoolControllerTest extends ApplicationTest {
         Parent root = loader.load();
         controller = loader.getController();
         
-        // Set up a mock PoolClient that does nothing (succeeds silently)
-        PoolClient mockPoolClient = new PoolClient() {
-            @Override
-            public void createPool(String name, List<String> participantNames) 
-                    throws IOException, InterruptedException {
-                // Mock success - do nothing
-            }
-            
-            @Override
-            public List<Pool> getPools() throws IOException, InterruptedException {
-                return List.of();
-            }
-            
-            @Override
-            public void updatePool(Pool pool) throws IOException, InterruptedException {
-                // Mock success - do nothing
-            }
-        };
+        // Set up a mock PoolClient using Mockito
+        mockPoolClient = mock(PoolClient.class);
+        
+        // Configure mock to do nothing (success) when methods are called
+        doNothing().when(mockPoolClient).createPool(anyString(), anyList());
+        doNothing().when(mockPoolClient).updatePool(any(Pool.class));
+        
         controller.setPoolClient(mockPoolClient);
         
         // Set up the scene
@@ -305,7 +302,7 @@ public class NewPoolControllerTest extends ApplicationTest {
     }
 
     @Test
-    void testCreatePoolShowsSuccessMessageAndStaysOnPage() {
+    void testCreatePoolShowsSuccessMessageAndStaysOnPage() throws Exception {
         TextField poolNameField = lookup("#poolNameField").queryAs(TextField.class);
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
         
@@ -323,6 +320,9 @@ public class NewPoolControllerTest extends ApplicationTest {
         clickOn(createPoolButton);
         WaitForAsyncUtils.waitForFxEvents();
 
+        // Verify that createPool was called with correct parameters
+        verify(mockPoolClient, times(1)).createPool(anyString(), anyList());
+        
         // Success label should be visible with correct text
         Label successLabel = lookup("#successLabel").queryAs(Label.class);
         assertNotNull(successLabel, "Success label should exist");

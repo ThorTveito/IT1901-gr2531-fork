@@ -14,6 +14,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
@@ -42,6 +51,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     
     private PoolDetailsController controller;
     private Pool testPool;
+    private PoolClient mockPoolClient;
     
     @Override
     public void start(Stage stage) throws Exception {
@@ -56,24 +66,13 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         Parent root = loader.load();
         controller = loader.getController();
         
-        // Set up a mock PoolClient that does nothing (succeeds silently)
-        PoolClient mockPoolClient = new PoolClient() {
-            @Override
-            public void createPool(String name, List<String> participantNames) 
-                    throws IOException, InterruptedException {
-                // Mock success - do nothing
-            }
-            
-            @Override
-            public List<Pool> getPools() throws IOException, InterruptedException {
-                return List.of();
-            }
-            
-            @Override
-            public void updatePool(Pool pool) throws IOException, InterruptedException {
-                // Mock success - do nothing
-            }
-        };
+        // Set up a mock PoolClient using Mockito
+        mockPoolClient = mock(PoolClient.class);
+        
+        // Configure mock to do nothing (success) when methods are called
+        doNothing().when(mockPoolClient).createPool(anyString(), anyList());
+        doNothing().when(mockPoolClient).updatePool(any(Pool.class));
+        
         controller.setPoolClient(mockPoolClient);
         
         // Set the test pool in the controller
@@ -164,7 +163,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testAddParticipantButton() {
+    void testAddParticipantButton() throws Exception {
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
         Button addParticipantButton = lookup("#addParticipantButton").queryAs(Button.class);
         
@@ -174,6 +173,11 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         clickOn(addParticipantButton);
         
         WaitForAsyncUtils.waitForFxEvents();
+        
+        // Verify that updatePool was called with the pool containing the new participant
+        verify(mockPoolClient, times(1)).updatePool(argThat(pool -> 
+            pool.getUsers().stream().anyMatch(u -> u.getName().equals("David"))
+        ));
         
         // Check that participant was processed (field should be cleared)
         assertTrue(participantNameField.getText().isEmpty(), 
@@ -282,7 +286,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testSuccessfulParticipantAddition() {
+    void testSuccessfulParticipantAddition() throws Exception {
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
         Button addParticipantButton = lookup("#addParticipantButton").queryAs(Button.class);
         
@@ -292,6 +296,11 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         clickOn(addParticipantButton);
         
         WaitForAsyncUtils.waitForFxEvents();
+        
+        // Verify that updatePool was called with the pool containing Charlie
+        verify(mockPoolClient, times(1)).updatePool(argThat(pool -> 
+            pool.getUsers().stream().anyMatch(u -> u.getName().equals("Charlie"))
+        ));
         
         // Check that field was cleared (indicating successful processing)
         assertTrue(participantNameField.getText().isEmpty(), 
@@ -555,7 +564,7 @@ public class PoolDetailsControllerTest extends ApplicationTest {
     }
     
     @Test
-    void testAddValidParticipant() {
+    void testAddValidParticipant() throws Exception {
         TextField participantNameField = lookup("#participantNameField").queryAs(TextField.class);
         Button addParticipantButton = lookup("#addParticipantButton").queryAs(Button.class);
         Label feedbackLabel = lookup("#participantFeedbackLabel").queryAs(Label.class);
@@ -566,6 +575,11 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         clickOn(addParticipantButton);
         
         WaitForAsyncUtils.waitForFxEvents();
+        
+        // Verify that updatePool was called with the updated pool
+        verify(mockPoolClient, times(1)).updatePool(argThat(pool -> 
+            pool.getUsers().stream().anyMatch(u -> u.getName().equals("Charlie"))
+        ));
         
         // Field should be cleared
         assertTrue(participantNameField.getText().isEmpty(), 
