@@ -1,14 +1,16 @@
 # Contributions
 
+The contributions are sorted in alphabetical order.
+
 ## Are Nikolai Pedersen
 
-Are's contributions start with the name and logo of the application itself. From the beginning he's been focused on continuous development of the application and its quality and test coverage, through contributions in persistence, UI, react and documentation.
+Are's contributions have been focused on the continuous development of the application and its quality and test coverage, through contributions in persistence, UI, react and documentation.
 
-In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped all "pages", both controller and fxml, and has further finalized these with the help of other team members.
+In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped the application, both controller and fxml, and has further improved upon and finalized the UI layer with the help of other team members.
 
-Spearheading progress of the persistence and UI layers, Are also worked on their testing, coordinating with team members for help. Furthermore, he developed the react test suite. All the project's test suites was created with the help of AI. Therefore, he focused on moderating and quality testing, ensuring robust test suites with good coverage, devoid of hallucinations and "false" tests, created to wrongly improve coverage.
+Spearheading progress of the persistence and UI layers, Are also worked on their testing, coordinating with team members for help. Furthermore, he developed the react test suite. All the project's test suites was created with the help of AI. As such, most of the test work amounted to moderating and quality checking the test suites, ensuring good coverage devoid of hallucinations and bad tests that wrongly improve coverage.
 
-Finally, Are contributed helped create and revise documentation such as the user stories, root READMEs, teamwork, AI-tools, and some of the root READMEs. He has improved the overall integrity of the documentation, adding key information about versions, application usage, team choices and -reflections.
+Finally, Are helped create and revise documentation like the user stories, team coordination and planning, and some parts of the root READMEs. He has improved the overall integrity of the documentation, adding key information and reflections.
 
 ## Asgeir Jacobsen
 
