@@ -6,6 +6,7 @@
 
 package ui;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,6 +33,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import ui.services.NavigationService;
+import ui.services.api.PoolClient;
 
 /**
  * Tests the pool details view UI components and user interactions.
@@ -53,6 +55,26 @@ public class PoolDetailsControllerTest extends ApplicationTest {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/views/PoolDetailsView.fxml"));
         Parent root = loader.load();
         controller = loader.getController();
+        
+        // Set up a mock PoolClient that does nothing (succeeds silently)
+        PoolClient mockPoolClient = new PoolClient() {
+            @Override
+            public void createPool(String name, List<String> participantNames) 
+                    throws IOException, InterruptedException {
+                // Mock success - do nothing
+            }
+            
+            @Override
+            public List<Pool> getPools() throws IOException, InterruptedException {
+                return List.of();
+            }
+            
+            @Override
+            public void updatePool(Pool pool) throws IOException, InterruptedException {
+                // Mock success - do nothing
+            }
+        };
+        controller.setPoolClient(mockPoolClient);
         
         // Set the test pool in the controller
         controller.setCurrentPool(testPool);
