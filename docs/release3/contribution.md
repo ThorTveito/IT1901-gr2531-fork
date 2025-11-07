@@ -1,8 +1,16 @@
 # Contributions
 
+The contributions are sorted in alphabetical order.
+
 ## Are Nikolai Pedersen
 
-avsnitt (maks 200 ord)
+Are's contributions have been focused on the continuous development of the application and its quality and test coverage, through contributions in persistence, UI, react and documentation.
+
+In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped the application, both controller and fxml, and has further improved upon and finalized the UI layer with the help of other team members.
+
+Spearheading progress of the persistence and UI layers, Are also worked on their testing, coordinating with team members for help. Furthermore, he developed the react test suite. All the project's test suites was created with the help of AI. As such, most of the test work amounted to moderating and quality checking the test suites, ensuring good coverage devoid of hallucinations and bad tests that wrongly improve coverage.
+
+Finally, Are helped create and revise documentation like the user stories, team coordination and planning, and some parts of the root READMEs. He has improved the overall integrity of the documentation, adding key information and reflections.
 
 ## Asgeir Jacobsen
 
@@ -14,10 +22,15 @@ On the React client, Asgeir developed several main pages. He also created reusab
 
 Asgeir contributed unit tests for backend logic and frontend components, and resolved numerous Checkstyle and SpotBugs warnings. He also wrote and revised documentation, including persistence notes, architecture explanations, and project challenges.
 
-
 ## Philip Ørnlund Godager
 
-avsnitt (maks 200 ord)
+Philip’s contributions focused on improving documentation quality, and clarifying the team’s workflow and use of AI tools. He revised and expanded several key documents, ensuring accuracy, consistency, and clear communication of the project’s design and functionality. His work helped align written documentation with the implemented system and improved overall readability.
+
+Philip also conducted identifying issues, and updating the documents and things that needed to be updated between every release. The main focus was readability through both eassy to read documentation and code. Philip also looked at solving challenges the group had throughout the work, such as checkstyle errors and tests.
+
+In addition, Philip authored detailed descriptions of the team’s workflow and development practices, as well as the project’s approach to AI-assisted work. He created diagrams illustrating architecture, which helped the team develop a shared understanding of system structure and decision-making.
+
+Overall, Philip strengthened the project’s clarity, consistency, and maintainability through thoughtful documentation, review, and process refinement.
 
 ## Thor Tveito
 
