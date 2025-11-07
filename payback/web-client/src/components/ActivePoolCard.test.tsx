@@ -1,7 +1,28 @@
+/**
+ * ActivePoolCard Component Test Suite
+ * 
+ * This file contains comprehensive tests for the ActivePoolCard component,
+ * which displays active pool information with expandable details and navigation.
+ * 
+ * Test Coverage: 39 tests covering:
+ * - Component rendering and display
+ * - Pool information presentation (name, participants, expenses, total)
+ * - Expandable/collapsible functionality
+ * - Navigation to pool details
+ * - Responsive behavior and styling
+ * - Edge cases and error conditions
+ * 
+ * Created with assistance from Claude Sonnet 3.5
+ */
+
+// IMPORTS 
+
 import * as React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ActivePoolCard from './ActivePoolCard';
+
+// COMPONENT MOCKS
 
 // Mock CSS import
 jest.mock('../styles/poolhistorycard.css', () => ({}));
@@ -69,12 +90,14 @@ describe('ActivePoolCard', () => {
   });
 
   describe('Component Rendering', () => {
+    // Test: Verify pool name is displayed correctly in the card
     it('should render pool name', () => {
       renderActivePoolCard();
       
       expect(screen.getByText('Weekend Trip')).toBeInTheDocument();
     });
 
+    // Test: Verify total expenses label and calculated amount are displayed
     it('should render total expenses correctly', () => {
       renderActivePoolCard();
       
@@ -82,18 +105,21 @@ describe('ActivePoolCard', () => {
       expect(screen.getByText('$205.50')).toBeInTheDocument();
     });
 
+    // Test: Verify participants section shows correct count of pool members
     it('should render participants count', () => {
       renderActivePoolCard();
       
       expect(screen.getByText('Participants (3)')).toBeInTheDocument();
     });
 
+    // Test: Verify expenses section shows correct count of pool expenses
     it('should render expenses count', () => {
       renderActivePoolCard();
       
       expect(screen.getByText('Expenses (2)')).toBeInTheDocument();
     });
 
+    // Test: Verify all expected CSS classes are applied to card elements
     it('should have correct CSS classes', () => {
       const { container } = renderActivePoolCard();
       
@@ -106,6 +132,7 @@ describe('ActivePoolCard', () => {
   });
 
   describe('Navigation Functionality', () => {
+    // Test: Verify clicking the card navigates to pool details page
     it('should navigate to pool details when card is clicked', () => {
       renderActivePoolCard();
       
@@ -116,6 +143,7 @@ describe('ActivePoolCard', () => {
       expect(mockNavigate).toHaveBeenCalledTimes(1);
     });
 
+    // Test: Verify pool ID is logged to console when card is clicked
     it('should log pool ID when card is clicked', () => {
       const consoleSpy = jest.spyOn(console, 'log');
       renderActivePoolCard();
@@ -129,6 +157,7 @@ describe('ActivePoolCard', () => {
 
   describe('Expandable Sections', () => {
     describe('Participants Section', () => {
+      // Test: Verify participants list is collapsed by default
       it('should initially hide participants list', () => {
         renderActivePoolCard();
         
@@ -137,6 +166,7 @@ describe('ActivePoolCard', () => {
         expect(screen.queryByText('Charlie Brown')).not.toBeInTheDocument();
       });
 
+      // Test: Verify right arrow icon indicates collapsed participants section
       it('should show right arrow initially for participants', () => {
         renderActivePoolCard();
         
@@ -144,6 +174,7 @@ describe('ActivePoolCard', () => {
         expect(participantsHeader.textContent).toContain('▶');
       });
 
+      // Test: Verify clicking participants header expands the list
       it('should expand participants list when header is clicked', () => {
         renderActivePoolCard();
         
@@ -155,6 +186,7 @@ describe('ActivePoolCard', () => {
         expect(screen.getByText('Charlie Brown')).toBeInTheDocument();
       });
 
+      // Test: Verify down arrow icon indicates expanded participants section
       it('should show down arrow when participants section is expanded', () => {
         renderActivePoolCard();
         
@@ -164,6 +196,7 @@ describe('ActivePoolCard', () => {
         expect(participantsHeader.textContent).toContain('▼');
       });
 
+      // Test: Verify clicking participants header again collapses the list
       it('should collapse participants list when header is clicked again', () => {
         renderActivePoolCard();
         
@@ -178,6 +211,7 @@ describe('ActivePoolCard', () => {
         expect(screen.queryByText('Alice Johnson')).not.toBeInTheDocument();
       });
 
+      // Test: Verify participants header click only toggles expansion, no navigation
       it('should not navigate when participants header is clicked', () => {
         renderActivePoolCard();
         
@@ -189,6 +223,7 @@ describe('ActivePoolCard', () => {
     });
 
     describe('Expenses Section', () => {
+      // Test: Verify expenses list is collapsed by default
       it('should initially hide expenses list', () => {
         renderActivePoolCard();
         
@@ -196,6 +231,7 @@ describe('ActivePoolCard', () => {
         expect(screen.queryByText(/Dinner.*paid by Bob Smith/)).not.toBeInTheDocument();
       });
 
+      // Test: Verify right arrow icon indicates collapsed expenses section
       it('should show right arrow initially for expenses', () => {
         renderActivePoolCard();
         
@@ -203,6 +239,7 @@ describe('ActivePoolCard', () => {
         expect(expensesHeader.textContent).toContain('▶');
       });
 
+      // Test: Verify clicking expenses header expands the list
       it('should expand expenses list when header is clicked', () => {
         renderActivePoolCard();
         
@@ -213,6 +250,7 @@ describe('ActivePoolCard', () => {
         expect(screen.getByText('$85.00 (Dinner paid by Bob Smith)')).toBeInTheDocument();
       });
 
+      // Test: Verify down arrow icon indicates expanded expenses section
       it('should show down arrow when expenses section is expanded', () => {
         renderActivePoolCard();
         
@@ -222,6 +260,7 @@ describe('ActivePoolCard', () => {
         expect(expensesHeader.textContent).toContain('▼');
       });
 
+      // Test: Verify expenses header click only toggles expansion, no navigation
       it('should not navigate when expenses header is clicked', () => {
         renderActivePoolCard();
         
@@ -234,13 +273,13 @@ describe('ActivePoolCard', () => {
   });
 
   describe('Data Calculations', () => {
+    // Test: Verify total expenses calculation sums all expense amounts
     it('should calculate total expenses correctly', () => {
       renderActivePoolCard();
-      
-      // 120.50 + 85.00 = 205.50
       expect(screen.getByText('$205.50')).toBeInTheDocument();
     });
 
+    // Test: Verify component handles empty expenses array correctly
     it('should handle pool with no expenses', () => {
       const emptyPool = {
         ...samplePool,
@@ -253,6 +292,7 @@ describe('ActivePoolCard', () => {
       expect(screen.getByText('$0.00')).toBeInTheDocument();
     });
 
+    // Test: Verify decimal amounts are calculated and displayed correctly
     it('should handle decimal amounts correctly', () => {
       const poolWithDecimals = {
         ...samplePool,
@@ -274,6 +314,7 @@ describe('ActivePoolCard', () => {
   });
 
   describe('Edge Cases', () => {
+    // Test: Verify component handles empty participants array correctly
     it('should handle pool with no participants', () => {
       const emptyUsersPool = {
         ...samplePool,
@@ -285,6 +326,7 @@ describe('ActivePoolCard', () => {
       expect(screen.getByText('Participants (0)')).toBeInTheDocument();
     });
 
+    // Test: Verify component displays exceptionally long pool names properly
     it('should handle long pool names', () => {
       const longNamePool = {
         ...samplePool,
@@ -296,6 +338,7 @@ describe('ActivePoolCard', () => {
       expect(screen.getByText('This is a very long pool name that might wrap to multiple lines and should still be displayed correctly')).toBeInTheDocument();
     });
 
+    // Test: Verify component correctly displays special characters, emojis, and Unicode
     it('should handle special characters in names', () => {
       const specialCharsPool = {
         ...samplePool,
@@ -310,6 +353,7 @@ describe('ActivePoolCard', () => {
       expect(screen.getByText('Pool with émojis 🎉 and ñice çhars')).toBeInTheDocument();
     });
 
+    // Test: Verify component handles and displays very large monetary amounts
     it('should handle large expense amounts', () => {
       const largeAmountPool = {
         ...samplePool,
@@ -331,6 +375,7 @@ describe('ActivePoolCard', () => {
   });
 
   describe('Accessibility', () => {
+    // Test: Verify proper semantic heading hierarchy for accessibility
     it('should have proper heading structure', () => {
       renderActivePoolCard();
       
@@ -341,6 +386,7 @@ describe('ActivePoolCard', () => {
       expect(sectionHeadings).toHaveLength(3); // Participants, Expenses, Total Expenses
     });
 
+    // Test: Verify HTML structure follows accessibility best practices
     it('should have proper HTML structure for accessibility', () => {
       renderActivePoolCard();
       

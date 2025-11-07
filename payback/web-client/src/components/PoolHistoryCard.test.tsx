@@ -1,8 +1,28 @@
+/**
+ * PoolHistoryCard Component Test Suite
+ * 
+ * This file contains comprehensive tests for the PoolHistoryCard component,
+ * which displays inactive/completed pool information with detailed transaction history.
+ * 
+ * Test Coverage: 42 tests covering:
+ * - Component rendering and display of pool details
+ * - Pool information presentation (name, participants, expenses, settlements)
+ * - Expandable/collapsible functionality for detailed view
+ * - Transaction history display and formatting
+ * - Settlement calculations and display
+ * - Edge cases (empty pools, no transactions, single user)
+ * - HTML structure and styling
+ * 
+ * Created with assistance from Claude Sonnet 3.5
+ */
+
+// IMPORTS 
+
 import * as React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import PoolHistoryCard from './PoolHistoryCard';
 
-// Mock CSS import
+// COMPONENT MOCKS
 jest.mock('../styles/poolhistorycard.css', () => ({}));
 
 // Sample test data
@@ -58,12 +78,14 @@ const renderPoolHistoryCard = (pool = samplePool) => {
 
 describe('PoolHistoryCard', () => {
   describe('Component Rendering', () => {
+    // Test: Verify inactive pool name is displayed correctly in the card
     it('should render pool name', () => {
       renderPoolHistoryCard();
       
       expect(screen.getByText('Beach House Weekend')).toBeInTheDocument();
     });
 
+    // Test: Verify total expenses amount is calculated and displayed correctly
     it('should render total expenses correctly', () => {
       renderPoolHistoryCard();
       
@@ -71,24 +93,28 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('$120.25')).toBeInTheDocument();
     });
 
+    // Test: Verify participants section shows correct count of pool members
     it('should render participants count', () => {
       renderPoolHistoryCard();
       
       expect(screen.getByText('Participants (3)')).toBeInTheDocument();
     });
 
+    // Test: Verify expenses section shows correct count of pool expenses
     it('should render expenses count', () => {
       renderPoolHistoryCard();
       
       expect(screen.getByText('Expenses (2)')).toBeInTheDocument();
     });
 
+    // Test: Verify transactions section shows correct count of settlement transactions
     it('should render transactions count', () => {
       renderPoolHistoryCard();
       
       expect(screen.getByText('Transactions (2)')).toBeInTheDocument();
     });
 
+    // Test: Verify all expected CSS classes are applied to card elements
     it('should have correct CSS classes', () => {
       const { container } = renderPoolHistoryCard();
       
@@ -103,6 +129,7 @@ describe('PoolHistoryCard', () => {
 
   describe('Expandable Sections', () => {
     describe('Participants Section', () => {
+      // Test: Verify participants list is collapsed by default
       it('should initially hide participants list', () => {
         renderPoolHistoryCard();
         
@@ -111,6 +138,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.queryByText('Charlie Brown')).not.toBeInTheDocument();
       });
 
+      // Test: Verify right arrow icon indicates collapsed participants section
       it('should show right arrow initially for participants', () => {
         renderPoolHistoryCard();
         
@@ -118,6 +146,7 @@ describe('PoolHistoryCard', () => {
         expect(participantsHeader.textContent).toContain('▶');
       });
 
+      // Test: Verify clicking participants header expands the list
       it('should expand participants list when header is clicked', () => {
         renderPoolHistoryCard();
         
@@ -129,6 +158,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.getByText('Charlie Brown')).toBeInTheDocument();
       });
 
+      // Test: Verify down arrow icon indicates expanded participants section
       it('should show down arrow when participants section is expanded', () => {
         renderPoolHistoryCard();
         
@@ -138,6 +168,7 @@ describe('PoolHistoryCard', () => {
         expect(participantsHeader.textContent).toContain('▼');
       });
 
+      // Test: Verify clicking participants header again collapses the list
       it('should collapse participants list when header is clicked again', () => {
         renderPoolHistoryCard();
         
@@ -154,6 +185,7 @@ describe('PoolHistoryCard', () => {
     });
 
     describe('Expenses Section', () => {
+      // Test: Verify expenses list is collapsed by default
       it('should initially hide expenses list', () => {
         renderPoolHistoryCard();
         
@@ -161,6 +193,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.queryByText(/Gas.*paid by Bob Smith/)).not.toBeInTheDocument();
       });
 
+      // Test: Verify clicking expenses header expands the list
       it('should expand expenses list when header is clicked', () => {
         renderPoolHistoryCard();
         
@@ -171,6 +204,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.getByText('$45.00 (Gas paid by Bob Smith)')).toBeInTheDocument();
       });
 
+      // Test: Verify arrow icons toggle correctly for expenses section
       it('should show correct toggle icons for expenses', () => {
         renderPoolHistoryCard();
         
@@ -183,6 +217,7 @@ describe('PoolHistoryCard', () => {
     });
 
     describe('Transactions Section', () => {
+      // Test: Verify transactions list is collapsed by default
       it('should initially hide transactions list', () => {
         renderPoolHistoryCard();
         
@@ -190,6 +225,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.queryByText(/Charlie Brown → Alice Johnson/)).not.toBeInTheDocument();
       });
 
+      // Test: Verify clicking transactions header expands the list
       it('should expand transactions list when header is clicked', () => {
         renderPoolHistoryCard();
         
@@ -200,6 +236,7 @@ describe('PoolHistoryCard', () => {
         expect(screen.getByText('Charlie Brown → Alice Johnson: $25.08')).toBeInTheDocument();
       });
 
+      // Test: Verify arrow icons toggle correctly for transactions section
       it('should show correct toggle icons for transactions', () => {
         renderPoolHistoryCard();
         
@@ -210,6 +247,7 @@ describe('PoolHistoryCard', () => {
         expect(transactionsHeader.textContent).toContain('▼');
       });
 
+      // Test: Verify message displays when transactions array is empty
       it('should show "No settlements yet" when no transactions exist', () => {
         const poolWithoutTransactions = {
           ...samplePool,
@@ -227,6 +265,7 @@ describe('PoolHistoryCard', () => {
   });
 
   describe('Data Calculations', () => {
+    // Test: Verify total expenses calculation sums all expense amounts
     it('should calculate total expenses correctly', () => {
       renderPoolHistoryCard();
       
@@ -234,6 +273,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('$120.25')).toBeInTheDocument();
     });
 
+    // Test: Verify component handles empty expenses array correctly
     it('should handle pool with no expenses', () => {
       const emptyPool = {
         ...samplePool,
@@ -246,6 +286,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('$0.00')).toBeInTheDocument();
     });
 
+    // Test: Verify decimal expense amounts are calculated and displayed correctly
     it('should handle decimal amounts correctly in expenses', () => {
       const poolWithDecimals = {
         ...samplePool,
@@ -265,6 +306,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('$4.75')).toBeInTheDocument();
     });
 
+    // Test: Verify transaction amounts are formatted with proper currency display
     it('should format transaction amounts correctly', () => {
       renderPoolHistoryCard();
       
@@ -277,6 +319,7 @@ describe('PoolHistoryCard', () => {
   });
 
   describe('Multiple Sections Interaction', () => {
+    // Test: Verify multiple expandable sections can be open at the same time
     it('should handle multiple sections being expanded simultaneously', () => {
       renderPoolHistoryCard();
       
@@ -295,6 +338,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('Bob Smith → Alice Johnson: $15.08')).toBeInTheDocument();
     });
 
+    // Test: Verify each expandable section maintains its own toggle state
     it('should maintain independent state for each section', () => {
       renderPoolHistoryCard();
       
@@ -317,6 +361,7 @@ describe('PoolHistoryCard', () => {
   });
 
   describe('Edge Cases', () => {
+    // Test: Verify component handles empty participants array correctly
     it('should handle pool with no participants', () => {
       const emptyUsersPool = {
         ...samplePool,
@@ -328,6 +373,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('Participants (0)')).toBeInTheDocument();
     });
 
+    // Test: Verify component displays exceptionally long pool names properly
     it('should handle very long pool names', () => {
       const longNamePool = {
         ...samplePool,
@@ -339,6 +385,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('This is an extremely long pool name that should still be displayed correctly even when it wraps to multiple lines')).toBeInTheDocument();
     });
 
+    // Test: Verify component correctly displays special characters, emojis, and Unicode
     it('should handle special characters in names', () => {
       const specialCharsPool = {
         ...samplePool,
@@ -354,6 +401,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('Pool with émojis 🏖️ and ñice çhars')).toBeInTheDocument();
     });
 
+    // Test: Verify component handles and displays very large monetary amounts
     it('should handle large expense amounts', () => {
       const largeAmountPool = {
         ...samplePool,
@@ -373,6 +421,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getByText('$9999.99')).toBeInTheDocument();
     });
 
+    // Test: Verify component handles transactions with zero amounts correctly
     it('should handle zero-amount transactions', () => {
       const zeroTransactionPool = {
         ...samplePool,
@@ -395,6 +444,7 @@ describe('PoolHistoryCard', () => {
   });
 
   describe('Accessibility', () => {
+    // Test: Verify proper semantic heading hierarchy for accessibility
     it('should have proper heading structure', () => {
       renderPoolHistoryCard();
       
@@ -405,6 +455,7 @@ describe('PoolHistoryCard', () => {
       expect(sectionHeadings).toHaveLength(4); // Participants, Expenses, Transactions, Total Expenses
     });
 
+    // Test: Verify expandable section headers are interactive and clickable
     it('should have clickable expandable headers', () => {
       renderPoolHistoryCard();
       
@@ -416,6 +467,7 @@ describe('PoolHistoryCard', () => {
       }
     });
 
+    // Test: Verify HTML structure follows accessibility best practices
     it('should have proper HTML structure for accessibility', () => {
       renderPoolHistoryCard();
       
@@ -424,6 +476,7 @@ describe('PoolHistoryCard', () => {
       expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4); // Participants, Expenses, Transactions, Total
     });
 
+    // Test: Verify visual indicators clearly show expansion state of sections
     it('should provide clear visual feedback for expanded/collapsed states', () => {
       renderPoolHistoryCard();
       
