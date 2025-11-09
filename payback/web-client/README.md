@@ -132,24 +132,26 @@ The `poolService` provides methods for interacting with the backend:
 - `settlePool(poolId)` - Calculate and settle a pool
 
 ## Testing
+### Running Tests
 
-Run the test suite:
 ```bash
+# Run all tests
 npm test
+
+# Run tests with coverage report
+npm test -- --coverage --watchAll=false
+
+# Run specific test file
+npm test -- --testPathPattern=ComponentName.test.tsx --watchAll=false
+
+# Run tests in CI mode (non-interactive)
+npm test -- --watchAll=false
 ```
 
 Tests are written using:
 - Jest (test runner)
 - React Testing Library (component testing)
 - @testing-library/user-event (user interaction simulation)
-
-## Integration with Backend
-
-This web client is designed to work with the Payback REST API server. Ensure the server is running before starting the web client:
-
-1. Start the REST API server (port 8080)
-2. Start the web client (port 3000)
-3. The web client will automatically connect to the API
 
 
 ## Related Documentation
