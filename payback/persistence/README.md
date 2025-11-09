@@ -1,6 +1,6 @@
 # Persistence Module
 
-JSON-based data persistence layer for the PayBack expense sharing application.
+JSON-based data storage for PayBack.
 
 ## Contents
 
@@ -34,12 +34,6 @@ Run tests and generate coverage:
 mvn test -pl persistence
 mvn jacoco:report -pl persistence
 ```
-
-## Current Test Coverage
-
-- **Instruction Coverage:** 85%
-- **Branch Coverage:** 75% 
-- **Total Test Cases:** 28 tests
 
 ## Dependencies
 

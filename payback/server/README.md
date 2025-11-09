@@ -26,6 +26,16 @@ mvn spring-boot:run
 
 The server will start on **http://localhost:8080**
 
+## Building
+
+To build the server as a standalone JAR:
+
+```bash
+cd payback/server
+mvn clean package
+java -jar target/payback-server-0.0.1-SNAPSHOT.jar
+```
+
 ## API Documentation
 
 For detailed REST API documentation including all endpoints, request/response formats, and examples, see:

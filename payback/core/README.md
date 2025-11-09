@@ -1,6 +1,6 @@
 # Core Module
 
-Business logic and data persistence for the PayBack expense sharing application.
+Business logic and domain models for PayBack.
 
 ## Contents
 
@@ -36,22 +36,6 @@ The core module follows clean architecture principles:
 
 Run core module tests:
 ```bash
-mvn test -pl core
+mvn test -pl core              # Run tests
+mvn jacoco:report -pl core     # Generate coverage report
 ```
-
-Generate coverage reports:
-```bash
-mvn jacoco:report -pl core
-```
-
-## Current Test Coverage
-
-- **Line Coverage:** High coverage across core business logic
-- **Branch Coverage:** Comprehensive edge case testing
-- **Total Test Cases:** 61 tests across 5 test classes (100% passing)
-
-## Dependencies
-
-- Jackson (JSON processing)
-- JUnit 5 (Testing framework)
-- JaCoCo (Coverage reporting)

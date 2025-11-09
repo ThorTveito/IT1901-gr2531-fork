@@ -56,15 +56,12 @@ web-client/
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
-- npm or yarn package manager
-- Payback REST API server running (default: `http://localhost:8080`)
+- Node.js 16+
+- npm or yarn
 
 ### Installing and running the Application
 
-**Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server-required-for-both-uis) in the root README.
-
-1. Navigate to the web-client directory:
+Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server) in the root README.
 
 ```bash
 cd payback/web-client
@@ -82,7 +79,7 @@ npm install
 npm start
 ```
 
-The application will open in your default browser at [http://localhost:3000](http://localhost:3000).
+App opens at [http://localhost:3000](http://localhost:3000)
 
 #### Running in Eclipse Che
 
@@ -93,101 +90,57 @@ When using Eclipse Che, you need to configure the backend API URL:
    ```env
    REACT_APP_API_BASE_URL=https://8080-tcp-your-workspace.che.stud.ntnu.no
    ```
-   **Important:** Use `https://` (not `http://`)
-3. Run `npm install` and `npm start`
-4. Access the app via the `3000-tcp` endpoint in Eclipse Che
+   **Important:** Use `https://` (not `http://`) and ensure the URL does **not** end with a trailing slash `/`
+3. **Restart the backend server** if it was already running (the server needs to pick up CORS configuration for the new endpoint)
+4. Run `npm install` and `npm start`
+5. Access via `3000-tcp` endpoint
 
 ### Available Scripts
 
-- **`npm start`** - Runs the app in development mode
-- **`npm test`** - Launches the test runner in interactive watch mode
-- **`npm run build`** - Builds the app for production to the `build` folder
-- **`npm run eject`** - Ejects from Create React App (one-way operation)
+- `npm start` - Development mode
+- `npm test` - Run tests
+- `npm run build` - Production build
 
-## API Configuration
+## Building for Production
 
-The web client communicates with the Payback REST API server. The API base URL is automatically configured:
+To create an optimized production build:
 
-- **Local Development**: `http://localhost:8080/api`
-- **Production**: Uses `REACT_APP_API_BASE_URL` environment variable
+```bash
+cd payback/web-client
+npm run build
+```
 
-
-## API Service
-
-The `poolService` provides methods for interacting with the backend:
-
-- `getAllPools()` - Fetch all expense pools
-- `getPoolById(id)` - Fetch a specific pool by ID
-- `createPool(name, participants)` - Create a new pool
-- `updatePool(pool)` - Update an existing pool
-- `settlePool(poolId)` - Calculate and settle a pool
+The build artifacts will be in the `build/` folder, ready to be deployed.
 
 ## Testing
+
 ### Running Tests
 
 ```bash
-# Run all tests
-npm test
-
-# Run tests with coverage report
-npm test -- --coverage --watchAll=false
-
-# Run specific test file
-npm test -- --testPathPattern=ComponentName.test.tsx --watchAll=false
-
-# Run tests in CI mode (non-interactive)
-npm test -- --watchAll=false
+npm test                              # Run all tests
+npm test -- --coverage --watchAll=false  # Coverage report
 ```
 
 ### Test Coverage
 
-The project maintains comprehensive test coverage across:
+- Components: ActivePoolCard, PoolHistoryCard, Header, MainCard
+- Pages: PoolDetailsPage, HomePage, ActivePoolsPage, etc.
+- Services: poolService API
+- Hooks: usePoolData
 
-- **Components**: ActivePoolCard, PoolHistoryCard, Header, MainCard
-- **Pages**: PoolDetailsPage, HomePage, ActivePoolsPage, etc.
-- **Services**: poolService API layer
-- **Custom Hooks**: usePoolData
+### Technologies
 
-### Testing Technologies
+- Jest & React Testing Library
+- @testing-library/user-event
+- @testing-library/jest-dom
 
-- **Jest** - Test runner and assertion library
-- **React Testing Library** - Component testing utilities
-- **@testing-library/user-event** - User interaction simulation
-- **@testing-library/jest-dom** - Custom Jest matchers for DOM testing
+## Code Quality
 
-### Troubleshooting Tests
+### Running ESLint
 
-**Common Issues:**
-
-1. **"Cannot find module '@testing-library/react'"**
-
-   ```bash
-   npm install --save-dev @testing-library/react @testing-library/jest-dom @testing-library/user-event
-   ```
-
-2. **"Cannot find module 'react-router-dom'"**
-
-   ```bash
-   npm cache clean --force
-   rm -rf node_modules
-   npm install
-   ```
-
-3. **PowerShell execution policy errors (Windows)**
-   - Use Command Prompt (cmd) instead of PowerShell
-   - Or run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
-
-**Clean Install:**
+The project uses ESLint with Airbnb style guide and TypeScript support for code quality:
 
 ```bash
-npm cache clean --force
-rm -rf node_modules
-npm install
+npx eslint src/                       # Check all source files
+npx eslint src/ --fix                 # Auto-fix issues
 ```
-
-
-## Related Documentation
-
-- [Main Payback Documentation](../README.md)
-- [User Stories](../USER_STORIES.md)
-- [REST API Server](../server/README.md)
