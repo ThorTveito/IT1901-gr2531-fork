@@ -1,25 +1,58 @@
 # Sustainability Reflection
 
-Although our app might seem like a small-scale financial tool that only touches the financial issues, it also touches on several broader sustainability aspects. These sustainability aspects are amoung other things social, environmental aned economic.
+This document examines PayBack's sustainability impacts across social, environmental, and economic dimensions. Rather than simply highlighting positive aspects, we critically assess both our current achievements and significant areas where the application could be substantially improved to better align with sustainability principles.
 
 ## Social Sustainability
 
-First and foremost, our app promotes social sustainability. By that we mean that our app ecourages collaboration and fairness amoung friends, familiy or other people. The app will therefore clear away potensial conflicts and frustrations amoung the people. By providing a clear and thrustworthy platform, the app can handle these sort of situations which will lead to better social collaboration and reduse potensial stress, conflicts and misunderstanding. In other words, our app supports a healthy social life with good relationships and responsible behavior, at least as far as finances are concerned.
+### Current Strengths
 
-Furthermore, our app is designed for all kind of people by being intuitive and easy to use. We have focused our work to minimize complexity to make financial managemente more accessible for everyone, both those who knows economy and those who does not. Therefore our app support equality in access to digital financal tools which is an important elelent of sustainable societies.
+Our app promotes social sustainability by encouraging collaboration and fairness among friends, family, and groups. By providing a transparent platform for expense tracking and settlements, PayBack reduces potential conflicts and misunderstandings related to shared costs. The application supports healthy social relationships by ensuring financial accountability and trust.
+
+### Areas for Improvement
+
+**Accessibility Limitations**: The application currently lacks comprehensive accessibility features for users with disabilities. We do not provide:
+- Screen reader support or ARIA labels
+- Keyboard-only navigation for all features
+- High-contrast themes or customizable color schemes
+- Text-to-speech functionality
+- Multi-language support for non-English speakers
 
 ## Environmental Sustainability
 
-While our app is not directly related to environmental impact, it can still contribute indirectly. This is because our app is operating digitally, and instead of the need for paper for everyone who is trying to share their expences, they can do it digitally. Aditionally, our app can by its digital form aovid certain meetings for those who need to meet each other to handle the financial settlements between them. By this, the app indirectly avoids these trips, and therefore minimize small, but cumulative costs such as the cost of transportation to meet.
+### Current Strengths
 
-By using energy efficient data storage, and making the app minimal, but efficient, we reduse the cost of cloud services and other data related emissions. Sustainable design is a field we aim to develop and we want to align with the best practises as the app evolves.
+The digital nature of PayBack eliminates the need for paper-based expense tracking and reduces the necessity for in-person meetings to settle finances, thereby minimizing transportation-related emissions.
+
+### Critical Weaknesses and Improvement Opportunities
+
+**1. Inefficient Data Storage Architecture**
+
+Our current implementation uses plain JSON file storage (`Active_pools.json`) with significant sustainability drawbacks:
+
+- **Full File Rewrites**: Every update requires reading the entire file, deserializing all pools, modifying one entry, and rewriting the complete file. This is computationally wasteful.
+- **No Indexing**: Linear search through all pools for every operation
+- **Memory Inefficiency**: Loading all pools into memory regardless of actual query needs.
+- **No Compression**: Text-based storage without compression wastes disk space and I/O bandwidth.
+
+**Suggestions for improvement**: Migrate to a proper database system (PostgreSQL, MongoDB, or SQLite) which would provide:
+- Partial updates without full data reloads
+- Connection pooling to reduce overhead
+- Compressed storage
+
+**2. Redundant API Calls**
+
+The web client makes separate HTTP requests for each operation without:
+- Request batching or multiplexing
+- Client-side caching strategies
+
+**Suggestions for improvement**: Implement request batching, client-side caching with proper invalidation.
 
 ## Economic Sustainability
 
-When it comes to the economic part of sustainability, our app definitely supports fair consumption and financial awareness. Our app aims to make it easier for those who use it to manage money flow in the group. Users may alse be more aware of their spending habits by having a lot of these settlements in the app. Therefore, the app prevents overspending and encourages to a more balanced cost-sharing in the group. By preventing overspending because of the consciousness of spending habits, this reduces the environmental emissions by simply not buying as much.
+### Current Strengths
 
-Our plan for the app is to make it a low-cost use for everyone so that most people can use the app and reduse the environmental emissions cumulative. By avoiding excessive data collection and other expences such as advertisement, we can hold the cost of running the app as low as possible.
+PayBack helps users track spending and promotes financial awareness, potentially reducing unnecessary consumption. The application avoids advertisement-driven revenue models that incentivize excessive data collection.
 
-## Summary
+## Conclusion
 
-To sum up, our app contributes to a sustainability with both social, environmental and economic apects. By making the users more aware of their spendings, and making the settlements fair, we both reduse potensial conflicts in groups and the total spending which leads to less environmental emissions. Everyone can use the app, which includes more people and therefore the cumulative environmental comissions redused becomes more.
+While PayBack provides some social and economic sustainability benefits, our current technical implementation has significant environmental sustainability shortcomings. The use of inefficient JSON file storage, redundant API calls, dual UI maintenance, and unoptimized build processes create unnecessary energy consumption and resource waste.
