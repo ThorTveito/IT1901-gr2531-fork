@@ -6,6 +6,9 @@ components:
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
+      env:
+        - name: DISPLAY
+          value: ":0"
       endpoints:
         - exposure: public
           name: desktop-ui-6080
@@ -19,22 +22,68 @@ components:
       command:
         - /bin/bash
         - "-c"
-        - exec tail -f /dev/null
+        - |
+          export DISPLAY=:0
+          echo "export DISPLAY=:0" >> ~/.bashrc
+          exec tail -f /dev/null
 events:
   postStart:
-    - install-node
+    - setup-environment
 commands:
-  - id: install-node
+  - id: setup-environment
     exec:
-      label: "Install Node.js and npm"
+      label: "Setup Node.js and VNC"
       component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
+        echo "Starting environment setup..."
+        
+        # Set DISPLAY permanently
+        export DISPLAY=:0
+        echo "export DISPLAY=:0" >> ~/.bashrc
+        
+        # Install Node.js and npm
         echo "Installing Node.js and npm..."
         sudo apt-get update -y
         sudo apt-get install -y nodejs npm
         sudo ln -sf /usr/bin/nodejs /usr/bin/node
         echo "Node version: $(node --version)"
         echo "npm version: $(npm --version)"
+        
+        # Run npm install
         npm install
-        echo "Node.js, npm installed and dependencies installed!"
+        echo "npm dependencies installed"
+        
+        # Kill any existing display servers
+        pkill Xvfb || true
+        pkill x11vnc || true
+        pkill websockify || true
+        sleep 1
+        
+        # Install and start VNC
+        echo "Installing VNC components..."
+        sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
+        
+        echo "Starting VNC server on :0..."
+        nohup Xvfb :0 -screen 0 1024x768x16 > /tmp/xvfb.log 2>&1 &
+        sleep 2
+        nohup x11vnc -display :0 -nopw -forever -rfbport 5900 > /tmp/x11vnc.log 2>&1 &
+        sleep 2
+        nohup fluxbox > /tmp/fluxbox.log 2>&1 &
+        sleep 2
+        nohup websockify --web=/usr/share/novnc/ 6080 localhost:5900 > /tmp/websockify.log 2>&1 &
+        sleep 2
+        
+        echo "Environment setup complete!"
+        echo "Node.js and npm installed"
+        echo "VNC started - access at /vnc.html on port 6080"
+        echo "DISPLAY is set to: $DISPLAY"
+  
+  - id: run-javafx
+    exec:
+      label: "Run JavaFX Application"
+      component: payback-app
+      workingDir: ${PROJECT_SOURCE}/payback/ui
+      commandLine: |
+        export DISPLAY=:0
+        mvn javafx:run
