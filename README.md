@@ -81,21 +81,84 @@ See [ui/README.md](payback/ui/README.md) for setup and run instructions
 
 The PayBack application implements a **three-tier client-server architecture** with clean separation between presentation, business logic, and data persistence.
 
-### System Overview
+### System Architecture
 
-![Architecture Diagram](docs/release2/arcitechture-diagram.png)
+```mermaid
+graph TB
+    subgraph Presentation["Presentation Layer"]
+        WebClient["React Web Client<br/>(TypeScript)"]
+        JavaFXClient["JavaFX Desktop Client<br/>(Java)"]
+    end
+    
+    subgraph Application["Application Layer"]
+        API["Spring Boot REST API<br/>(Port 8080)"]
+        Controllers["REST Controllers"]
+        Services["Business Services"]
+    end
+    
+    subgraph Business["Business Logic Layer"]
+        Core["Core Module<br/>(Framework-free Java)"]
+        Pool["Pool"]
+        User["User"]
+        Expense["Expense"]
+        Transaction["Transaction"]
+        Settler["Settler Algorithm"]
+    end
+    
+    subgraph Data["Data Access Layer"]
+        Persistence["Persistence Module"]
+        FileHandler["FileHandler<br/>(Jackson)"]
+        Storage[("JSON Storage<br/>Active_pools.json")]
+    end
+    
+    WebClient -->|HTTP/JSON| API
+    JavaFXClient -->|HTTP/JSON| API
+    API --> Controllers
+    Controllers --> Services
+    Services --> Core
+    Core --> Pool
+    Core --> User
+    Core --> Expense
+    Core --> Transaction
+    Core --> Settler
+    Services --> Persistence
+    Persistence --> FileHandler
+    FileHandler --> Storage
+    
+    style Presentation fill:#e1f5ff
+    style Application fill:#fff4e1
+    style Business fill:#e8f5e9
+    style Data fill:#f3e5f5
+```
 
-**Layers:**
-1. **Presentation Layer**: React web client or JavaFX desktop client
-2. **Application Layer**: Spring Boot REST API server
-3. **Business Logic Layer**: Core module with domain models (Pool, User, Expense, Transaction)
-4. **Data Access Layer**: JSON-based persistence using Jackson
+**Architecture Layers:**
 
-**Key Patterns:**
-- RESTful API design with resource-oriented endpoints
-- Component-based UI (React) and MVC pattern (JavaFX)
-- Dependency inversion - Core module has no framework dependencies
-- Single responsibility principle across all modules
+1. **Presentation Layer**: 
+   - React web client (browser-based, port 3000)
+   - JavaFX desktop client (native application)
+   - Both communicate via REST API
+
+2. **Application Layer**: 
+   - Spring Boot REST API server (port 8080)
+   - REST controllers handle HTTP requests
+   - Services orchestrate business logic
+
+3. **Business Logic Layer**: 
+   - Pure Java core module (no framework dependencies)
+   - Domain models: Pool, User, Expense, Transaction
+   - Settler algorithm for expense calculations
+
+4. **Data Access Layer**: 
+   - JSON-based persistence using Jackson
+   - FileHandler manages serialization/deserialization
+   - Data stored in `Active_pools.json`
+
+**Key Design Patterns:**
+- **RESTful API** - Resource-oriented endpoints with JSON communication
+- **Dependency Inversion** - Core module has no knowledge of persistence or UI
+- **MVC Pattern** - Clear separation in JavaFX UI
+- **Component-Based** - React uses reusable components
+- **Repository Pattern** - Data access abstraction in persistence layer
 
 
 ## Documentation
