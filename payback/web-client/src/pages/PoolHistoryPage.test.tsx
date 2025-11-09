@@ -26,7 +26,7 @@ jest.mock('../components/PoolHistoryCard', () => ({ pool }: any) => <div data-te
 
 import { render, screen, fireEvent } from '@testing-library/react';
 import PoolHistoryPage from './PoolHistoryPage';
-import { usePoolData } from '../hooks/usePoolData';
+import usePoolData from '../hooks/usePoolData';
 
 describe('PoolHistoryPage', () => {
   beforeEach(() => {

@@ -21,9 +21,7 @@ export default function ActivePoolsPage() {
       <div className="page-container">
         <div className="error">
           <p>
-            {' '}
-            Error:
-            {error}
+            {`Error: ${error}`}
           </p>
           <button type="button" onClick={refetch}>Try Again</button>
         </div>
@@ -41,7 +39,7 @@ export default function ActivePoolsPage() {
         <div>
           <p>
             Active Pools Page (
-            {activePools.length}
+            {safeActivePools.length}
             {' '}
             pools)
           </p>

@@ -26,7 +26,10 @@ jest.mock('../components/ActivePoolCard', () => ({ pool }: any) => <div data-tes
 
 import { render, screen, fireEvent } from '@testing-library/react';
 import ActivePoolsPage from './ActivePoolsPage';
-import { usePoolData } from '../hooks/usePoolData';
+import usePoolData from '../hooks/usePoolData';
+
+// Get the mocked version
+const mockedUsePoolData = usePoolData as jest.MockedFunction<typeof usePoolData>;
 
 describe('ActivePoolsPage', () => {
   beforeEach(() => {
@@ -37,10 +40,12 @@ describe('ActivePoolsPage', () => {
 
     // Tests that the loading message appears when data is being fetched
     it('shows loading state with proper message', () => {
-      (usePoolData as jest.Mock).mockReturnValue({ 
+      mockedUsePoolData.mockReturnValue({ 
+        pools: [],
         isLoading: true,
         error: null,
         activePools: [],
+        inactivePools: [],
         refetch: jest.fn()
       });
       render(<ActivePoolsPage />);

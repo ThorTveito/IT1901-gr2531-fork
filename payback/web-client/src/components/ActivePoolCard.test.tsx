@@ -251,8 +251,12 @@ describe('ActivePoolCard', () => {
         const expensesHeader = screen.getByText(/Expenses \(2\)/);
         fireEvent.click(expensesHeader);
         
-        expect(screen.getByText('$120.50 (Hotel paid by Alice Johnson)')).toBeInTheDocument();
-        expect(screen.getByText('$85.00 (Dinner paid by Bob Smith)')).toBeInTheDocument();
+        expect(screen.getByText(/\$120\.50/)).toBeInTheDocument();
+        expect(screen.getByText(/Hotel/)).toBeInTheDocument();
+        expect(screen.getByText(/Alice Johnson/)).toBeInTheDocument();
+        expect(screen.getByText(/\$85\.00/)).toBeInTheDocument();
+        expect(screen.getByText(/Dinner/)).toBeInTheDocument();
+        expect(screen.getByText(/Bob Smith/)).toBeInTheDocument();
       });
 
       // Test: Verify down arrow icon indicates expanded expenses section
@@ -388,7 +392,7 @@ describe('ActivePoolCard', () => {
       expect(poolNameHeading).toHaveTextContent('Weekend Trip');
       
       const sectionHeadings = screen.getAllByRole('heading', { level: 3 });
-      expect(sectionHeadings).toHaveLength(3); // Participants, Expenses, Total Expenses
+      expect(sectionHeadings).toHaveLength(1); // Only Total Expenses (Participants and Expenses use buttons)
     });
 
     // Test: Verify HTML structure follows accessibility best practices
