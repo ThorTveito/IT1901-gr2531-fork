@@ -7,7 +7,7 @@ import '@testing-library/jest-dom';
 // Mock crypto.randomUUID for Jest environment
 Object.defineProperty(globalThis, 'crypto', {
   value: {
-    randomUUID: () => 'test-uuid-' + Math.random().toString(36).substring(2, 11)
+    randomUUID: () => `test-uuid-${Math.random().toString(36).substring(2, 11)}`,
   },
-  writable: true
+  writable: true,
 });

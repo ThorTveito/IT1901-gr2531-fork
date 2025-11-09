@@ -15,12 +15,12 @@
  * - Edge cases: long titles/subtitles, special characters, undefined props
  * --------------------------------------------------------------------------
  * Generated with assistance from Claude Sonnet 4.0
- * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
  * robust testing coverage and proper UI component verification.
  * --------------------------------------------------------------------------
  */
 
-// IMPORTS 
+// IMPORTS
 
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -42,17 +42,20 @@ const renderMainCard = (props = {}) => {
     subTitle: 'Test Subtitle',
     route: '/test-route',
   };
-  
+
+  const mergedProps = { ...defaultProps, ...props };
   return render(
     <MemoryRouter>
-      <MainCard {...defaultProps} {...props} />
-    </MemoryRouter>
+      <MainCard
+        title={mergedProps.title}
+        subTitle={mergedProps.subTitle}
+        route={mergedProps.route}
+      />
+    </MemoryRouter>,
   );
 };
 
-const getMainCard = (container: HTMLElement) => {
-  return container.querySelector('.box') as HTMLElement;
-};
+const getMainCard = (container: HTMLElement) => container.querySelector('.box') as HTMLElement;
 
 describe('MainCard', () => {
   beforeEach(() => {
@@ -63,7 +66,7 @@ describe('MainCard', () => {
     it('should render with title and subtitle', () => {
       // Test: Verify basic rendering with default title and subtitle props
       renderMainCard();
-      
+
       expect(screen.getByText('Test Title')).toBeInTheDocument();
       expect(screen.getByText('Test Subtitle')).toBeInTheDocument();
     });
@@ -72,9 +75,9 @@ describe('MainCard', () => {
       // Test: Verify rendering with custom props override default values
       renderMainCard({
         title: 'Custom Title',
-        subTitle: 'Custom Subtitle'
+        subTitle: 'Custom Subtitle',
       });
-      
+
       expect(screen.getByText('Custom Title')).toBeInTheDocument();
       expect(screen.getByText('Custom Subtitle')).toBeInTheDocument();
     });
@@ -83,12 +86,12 @@ describe('MainCard', () => {
     it('should render without title and subtitle when not provided', () => {
       renderMainCard({
         title: undefined,
-        subTitle: undefined
+        subTitle: undefined,
       });
-      
+
       const { container } = renderMainCard({
         title: undefined,
-        subTitle: undefined
+        subTitle: undefined,
       });
       const card = container.querySelector('.box');
       expect(card).toBeInTheDocument();
@@ -98,7 +101,7 @@ describe('MainCard', () => {
     // Test: Verify that all expected CSS classes are applied to the component
     it('should have correct CSS classes', () => {
       const { container } = renderMainCard();
-      
+
       expect(container.querySelector('.box')).toBeInTheDocument();
       expect(container.querySelector('.box-title')).toBeInTheDocument();
       expect(container.querySelector('.box-subtitle')).toBeInTheDocument();
@@ -109,10 +112,10 @@ describe('MainCard', () => {
     // Test: Verify navigation occurs when card is clicked with valid route
     it('should navigate to route when clicked', () => {
       const { container } = renderMainCard({ route: '/new-pool' });
-      
+
       const card = getMainCard(container);
       fireEvent.click(card);
-      
+
       expect(mockNavigate).toHaveBeenCalledWith('/new-pool');
       expect(mockNavigate).toHaveBeenCalledTimes(1);
     });
@@ -120,32 +123,32 @@ describe('MainCard', () => {
     // Test: Verify no navigation occurs when route prop is undefined
     it('should not navigate when route is not provided', () => {
       const { container } = renderMainCard({ route: undefined });
-      
+
       const card = getMainCard(container);
       fireEvent.click(card);
-      
+
       expect(mockNavigate).not.toHaveBeenCalled();
     });
 
     // Test: Verify no navigation occurs when route is an empty string
     it('should not navigate when route is empty string', () => {
       const { container } = renderMainCard({ route: '' });
-      
+
       const card = getMainCard(container);
       fireEvent.click(card);
-      
+
       expect(mockNavigate).not.toHaveBeenCalled();
     });
 
     // Test: Verify navigation is called multiple times for consecutive clicks
     it('should handle multiple clicks correctly', () => {
       const { container } = renderMainCard({ route: '/test' });
-      
+
       const card = getMainCard(container);
       fireEvent.click(card);
       fireEvent.click(card);
       fireEvent.click(card);
-      
+
       expect(mockNavigate).toHaveBeenCalledTimes(3);
       expect(mockNavigate).toHaveBeenCalledTimes(3);
     });
@@ -155,10 +158,10 @@ describe('MainCard', () => {
     // Test: Verify card component is accessible for keyboard navigation
     it('should be keyboard accessible', () => {
       const { container } = renderMainCard();
-      
+
       const card = getMainCard(container);
       expect(card).toBeInTheDocument();
-      
+
       // The div should be present and focusable via tabIndex in the component
       expect(card).toBeInTheDocument();
     });
@@ -166,10 +169,10 @@ describe('MainCard', () => {
     // Test: Verify Enter key press triggers navigation (keyboard navigation implemented)
     it('should navigate on Enter key press', () => {
       const { container } = renderMainCard({ route: '/keyboard-test' });
-      
+
       const card = getMainCard(container);
       fireEvent.keyDown(card, { key: 'Enter', code: 'Enter' });
-      
+
       // Component implements keyboard navigation - both onClick and onKeyDown work
       expect(mockNavigate).toHaveBeenCalledWith('/keyboard-test');
       expect(mockNavigate).toHaveBeenCalledTimes(1);
@@ -178,10 +181,10 @@ describe('MainCard', () => {
     // Test: Verify Space key press triggers navigation (keyboard navigation implemented)
     it('should navigate on Space key press', () => {
       const { container } = renderMainCard({ route: '/space-test' });
-      
+
       const card = getMainCard(container);
       fireEvent.keyDown(card, { key: ' ', code: 'Space' });
-      
+
       // Component implements keyboard navigation with space key
       expect(mockNavigate).toHaveBeenCalledWith('/space-test');
       expect(mockNavigate).toHaveBeenCalledTimes(1);
@@ -190,7 +193,7 @@ describe('MainCard', () => {
     // Test: Verify card title uses proper semantic heading structure
     it('should have proper heading structure', () => {
       renderMainCard();
-      
+
       const heading = screen.getByRole('heading', { level: 2 });
       expect(heading).toHaveTextContent('Test Title');
     });
@@ -201,7 +204,7 @@ describe('MainCard', () => {
     it('should handle long titles gracefully', () => {
       const longTitle = 'This is a very long title that might wrap to multiple lines and should still be displayed correctly';
       renderMainCard({ title: longTitle });
-      
+
       expect(screen.getByText(longTitle)).toBeInTheDocument();
     });
 
@@ -209,7 +212,7 @@ describe('MainCard', () => {
     it('should handle long subtitles gracefully', () => {
       const longSubtitle = 'This is a very long subtitle that contains detailed information about what this card does and might wrap to multiple lines';
       renderMainCard({ subTitle: longSubtitle });
-      
+
       expect(screen.getByText(longSubtitle)).toBeInTheDocument();
     });
 
@@ -217,9 +220,9 @@ describe('MainCard', () => {
     it('should handle special characters in title and subtitle', () => {
       renderMainCard({
         title: 'Title with special chars: @#$%^&*()',
-        subTitle: 'Subtitle with émojis 🎉 and ñice çhars'
+        subTitle: 'Subtitle with émojis 🎉 and ñice çhars',
       });
-      
+
       expect(screen.getByText('Title with special chars: @#$%^&*()')).toBeInTheDocument();
       expect(screen.getByText('Subtitle with émojis 🎉 and ñice çhars')).toBeInTheDocument();
     });
@@ -227,10 +230,10 @@ describe('MainCard', () => {
     // Test: Verify navigation works with complex routes including parameters and query strings
     it('should handle complex routes', () => {
       const { container } = renderMainCard({ route: '/pools/123/details?tab=expenses' });
-      
+
       const card = getMainCard(container);
       fireEvent.click(card);
-      
+
       expect(mockNavigate).toHaveBeenCalledWith('/pools/123/details?tab=expenses');
     });
   });

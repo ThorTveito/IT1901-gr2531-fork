@@ -49,7 +49,7 @@ export default function ActivePoolsPage() {
           {safeActivePools.length === 0 ? (
             <p>No active pools Found</p>
           ) : (
-            safeActivePools.filter(pool => pool?.id).map((pool) => (
+            safeActivePools.filter((pool) => pool?.id).map((pool) => (
               <ActivePoolCard key={pool.id} pool={pool} />
             ))
           )}

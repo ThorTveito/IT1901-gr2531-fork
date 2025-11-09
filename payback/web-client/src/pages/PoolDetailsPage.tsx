@@ -570,39 +570,45 @@ export default function PoolDetailsPage() {
                 <div className="error-message">{addExpenseError}</div>
               )}
               <div className="expense-inputs">
-                    <div>
-                      <label htmlFor="expenseName">Name: </label>
-                      <input
-                        id="expenseName"
-                        name="expenseName"
-                        type="text"
-                        placeholder="e.g: concert tickets"
-                        value={newExpense.name}
-                        onChange={(e) => {
-                          setNewExpense((prev) => ({ ...prev, name: e.target.value }));
-                          if (addExpenseError) setAddExpenseError("");
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="expenseAmount">Amount</label>
-                      <input
-                        id="expenseAmount"
-                        name="expenseAmount"
-                        type="number"
-                        placeholder="e.g: 1700"
-                        step="0.01"
-                        value={newExpense.amount}
-                        onChange={(e) => {
-                          setNewExpense((prev) => ({
-                            ...prev,
-                            amount: e.target.value,
-                          }));
-                          if (addExpenseError) setAddExpenseError("");
-                        }}
-                      />
-                    </div>
-                  </div>
+                <div>
+                  <label htmlFor="expenseName">
+                    Name:
+                    {' '}
+                    <input
+                      id="expenseName"
+                      name="expenseName"
+                      type="text"
+                      placeholder="e.g: concert tickets"
+                      value={newExpense.name}
+                      onChange={(e) => {
+                        setNewExpense((prev) => ({ ...prev, name: e.target.value }));
+                        if (addExpenseError) setAddExpenseError('');
+                      }}
+                    />
+                  </label>
+                </div>
+                <div>
+                  <label htmlFor="expenseAmount">
+                    Amount
+                    {' '}
+                    <input
+                      id="expenseAmount"
+                      name="expenseAmount"
+                      type="number"
+                      placeholder="e.g: 1700"
+                      step="0.01"
+                      value={newExpense.amount}
+                      onChange={(e) => {
+                        setNewExpense((prev) => ({
+                          ...prev,
+                          amount: e.target.value,
+                        }));
+                        if (addExpenseError) setAddExpenseError('');
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
 
               <div className="paid-by-section">
                 <label htmlFor="expense-payer-edit">

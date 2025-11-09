@@ -1,13 +1,13 @@
 /**
  * ---------------------------------------------------------------------------
  * PoolService Test Suite
- * 
+ *
  * This file contains comprehensive tests for the poolService module,
  * which handles all API communication for pool-related operations.
  * ---------------------------------------------------------------------------
  * Test Coverage: 27 tests covering:
  * - getAllPools: Fetching pool data, error handling, network issues
- * - getPoolById: Individual pool retrieval, 404 handling, invalid IDs  
+ * - getPoolById: Individual pool retrieval, 404 handling, invalid IDs
  * - createPool: Pool creation, validation, duplicate handling
  * - updatePool: Pool modifications, data integrity, error scenarios
  * - settlePool: Settlement calculations, transaction processing, failures
@@ -22,7 +22,7 @@
 
  */
 
-// IMPORTS 
+// IMPORTS
 
 import { poolService } from './poolService';
 import type { Pool } from './poolService';
@@ -250,7 +250,7 @@ describe('poolService', () => {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(mockPool),
-        })
+        }),
       );
       expect(result).toEqual(mockUpdatedPool);
     });
@@ -263,7 +263,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.updatePool(mockPool)).rejects.toThrow(
-        'Failed to update pool: 404'
+        'Failed to update pool: 404',
       );
     });
 
@@ -282,7 +282,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.updatePool(mockPool)).rejects.toThrow(
-        'Failed to update pool: 500'
+        'Failed to update pool: 500',
       );
     });
   });
@@ -317,7 +317,7 @@ describe('poolService', () => {
           headers: { 'Content-Type': 'application/json' },
           mode: 'cors',
           credentials: 'omit',
-        })
+        }),
       );
       expect(result).toEqual(mockTransactions);
     });
@@ -342,7 +342,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.settlePool('nonexistent-pool')).rejects.toThrow(
-        'Failed to settle pool: 404'
+        'Failed to settle pool: 404',
       );
     });
 
@@ -354,7 +354,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.settlePool('error-pool')).rejects.toThrow(
-        'Failed to settle pool: 500'
+        'Failed to settle pool: 500',
       );
     });
 
@@ -363,7 +363,7 @@ describe('poolService', () => {
       (fetch as jest.Mock).mockRejectedValueOnce(new Error('Network connection failed'));
 
       await expect(poolService.settlePool('network-error-pool')).rejects.toThrow(
-        'Network connection failed'
+        'Network connection failed',
       );
     });
 
@@ -372,7 +372,7 @@ describe('poolService', () => {
       (fetch as jest.Mock).mockRejectedValueOnce(new Error('Request timeout'));
 
       await expect(poolService.settlePool('timeout-pool')).rejects.toThrow(
-        'Request timeout'
+        'Request timeout',
       );
     });
   });
@@ -392,7 +392,7 @@ describe('poolService', () => {
         expect.objectContaining({
           mode: 'cors',
           credentials: 'omit',
-        })
+        }),
       );
     });
 
@@ -400,7 +400,9 @@ describe('poolService', () => {
     it('should include correct headers for POST requests', async () => {
       (fetch as jest.Mock).mockResolvedValueOnce({
         ok: true,
-        json: async () => ({ id: '1', name: 'Test', users: [], expenses: [], transactions: [], active: true }),
+        json: async () => ({
+          id: '1', name: 'Test', users: [], expenses: [], transactions: [], active: true,
+        }),
       });
 
       await poolService.createPool('Test Pool', ['Alice']);
@@ -411,7 +413,7 @@ describe('poolService', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: 'Test Pool', participants: ['Alice'] }),
-        })
+        }),
       );
     });
 
@@ -439,7 +441,7 @@ describe('poolService', () => {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(mockPool),
-        })
+        }),
       );
     });
   });
