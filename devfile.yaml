@@ -26,9 +26,11 @@ components:
           protocol: https
           targetPort: 8080
         - exposure: public
-          name: 3000-tcp
+          name: react-dev-3000
           protocol: https
           targetPort: 3000
+          attributes:
+            discoverable: "true"
 
       mountSources: true
       command:
