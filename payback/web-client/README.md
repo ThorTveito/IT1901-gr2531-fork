@@ -21,7 +21,7 @@ A React-based web application for managing shared expenses and settlements. This
 
 ## Project Structure
 
-```
+```bash
 web-client/
 ├── public/              # Static assets
 │   ├── index.html      # HTML template
@@ -63,11 +63,13 @@ web-client/
 ### Installation
 
 1. Navigate to the web-client directory:
+
 ```bash
 cd payback/web-client
 ```
 
-2. Install dependencies:
+1. Install dependencies:
+
 ```bash
 npm install
 ```
@@ -75,6 +77,7 @@ npm install
 ### Running the Application
 
 Start the development server:
+
 ```bash
 npm start
 ```
@@ -115,15 +118,73 @@ The `poolService` provides methods for interacting with the backend:
 
 ## Testing
 
-Run the test suite:
+Quick little reminder:
+
 ```bash
-npm test
+cd payback/web-client
 ```
 
-Tests are written using:
-- Jest (test runner)
-- React Testing Library (component testing)
-- @testing-library/user-event (user interaction simulation)
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage report
+npm test -- --coverage --watchAll=false
+
+# Run specific test file
+npm test -- --testPathPattern=ComponentName.test.tsx --watchAll=false
+
+# Run tests in CI mode (non-interactive)
+npm test -- --watchAll=false
+```
+
+### Test Coverage
+
+The project maintains comprehensive test coverage across:
+
+- **Components**: ActivePoolCard, PoolHistoryCard, Header, MainCard
+- **Pages**: PoolDetailsPage, HomePage, ActivePoolsPage, etc.
+- **Services**: poolService API layer
+- **Custom Hooks**: usePoolData
+
+### Testing Technologies
+
+- **Jest** - Test runner and assertion library
+- **React Testing Library** - Component testing utilities
+- **@testing-library/user-event** - User interaction simulation
+- **@testing-library/jest-dom** - Custom Jest matchers for DOM testing
+
+### Troubleshooting Tests
+
+**Common Issues:**
+
+1. **"Cannot find module '@testing-library/react'"**
+
+   ```bash
+   npm install --save-dev @testing-library/react @testing-library/jest-dom @testing-library/user-event
+   ```
+
+2. **"Cannot find module 'react-router-dom'"**
+
+   ```bash
+   npm cache clean --force
+   rm -rf node_modules
+   npm install
+   ```
+
+3. **PowerShell execution policy errors (Windows)**
+   - Use Command Prompt (cmd) instead of PowerShell
+   - Or run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+**Clean Install:**
+
+```bash
+npm cache clean --force
+rm -rf node_modules
+npm install
+```
 
 ## Integration with Backend
 
@@ -133,10 +194,8 @@ This web client is designed to work with the Payback REST API server. Ensure the
 2. Start the web client (port 3000)
 3. The web client will automatically connect to the API
 
-
 ## Related Documentation
 
 - [Main Payback Documentation](../README.md)
 - [User Stories](../USER_STORIES.md)
 - [REST API Server](../server/README.md)
-

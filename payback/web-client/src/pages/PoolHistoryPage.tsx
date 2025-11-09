@@ -31,6 +31,9 @@ export default function PoolHistoryPage() {
     );
   }
 
+  // Defensive coding: ensure inactivePools is always an array
+  const safeInactivePools = inactivePools || [];
+
   return (
     <>
       <Header />
@@ -45,10 +48,10 @@ export default function PoolHistoryPage() {
           <button type="button" onClick={refetch}>Refresh</button>
         </div>
         <div>
-          {inactivePools.length === 0 ? (
+          {safeInactivePools.length === 0 ? (
             <p>No completed pools Found</p>
           ) : (
-            inactivePools.map((pool) => (
+            safeInactivePools.filter(pool => pool?.id).map((pool) => (
               <PoolHistoryCard key={pool.id} pool={pool} />
             ))
           )}

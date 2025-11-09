@@ -31,6 +31,9 @@ export default function ActivePoolsPage() {
     );
   }
 
+  // Defensive coding: ensure activePools is always an array
+  const safeActivePools = activePools || [];
+
   return (
     <>
       <Header />
@@ -45,10 +48,10 @@ export default function ActivePoolsPage() {
           <button type="button" onClick={refetch}>Refresh</button>
         </div>
         <div>
-          {activePools.length === 0 ? (
+          {safeActivePools.length === 0 ? (
             <p>No active pools Found</p>
           ) : (
-            activePools.map((pool) => (
+            safeActivePools.filter(pool => pool?.id).map((pool) => (
               <ActivePoolCard key={pool.id} pool={pool} />
             ))
           )}
