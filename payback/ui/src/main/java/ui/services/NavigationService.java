@@ -14,10 +14,15 @@ import ui.AppInfoController;
 import ui.MainViewController;
 import ui.NewPoolController;
 import ui.PoolDetailsController;
+import ui.PoolHistoryController;
+import ui.services.api.PoolClient;
+import ui.services.api.RestPoolClient;
 
 /**
- * Centralized navigation service for managing view transitions.
- * Handles loading FXML files, initializing controllers, and managing data flow between views.
+ * Service for managing navigation and view transitions in the Payback app.
+ *
+ * <p>Handles loading FXML files, initializing controllers, injecting dependencies,
+ * and passing data between views. Implements a singleton pattern for consistent navigation.
  */
 public class NavigationService {
     
@@ -27,15 +32,26 @@ public class NavigationService {
     private Map<String, Parent> loadedViews = new HashMap<>();
     private Map<String, Object> loadedControllers = new HashMap<>();
     
+    // API Configuration
+    private static final String apiBaseUrl = "http://localhost:8080";
+    private final PoolClient poolClient = new RestPoolClient(apiBaseUrl);
+
     // View constants
     public static final String MAIN_VIEW = "MainView";
     public static final String NEW_POOL_VIEW = "NewPoolView";
     public static final String ACTIVE_POOLS_VIEW = "ActivePoolsView";
     public static final String POOL_DETAILS_VIEW = "PoolDetailsView";
     public static final String APP_INFO_VIEW = "AppInfoView";
+
+    public static final String POOL_HISTORY_VIEW = "PoolHistoryView";
     
     private NavigationService() {}
     
+    /**
+     * Returns the singleton instance of the NavigationService.
+     *
+     * @return the singleton NavigationService instance
+     */
     public static synchronized NavigationService getInstance() {
         if (instance == null) {
             instance = new NavigationService();
@@ -45,6 +61,9 @@ public class NavigationService {
     
     /**
      * Initializes the navigation service with the primary stage.
+     * Sets up the main scene if not already present and sets the application title.
+     *
+     * @param primaryStage the primary JavaFX stage for the application
      */
     public void initialize(Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -59,14 +78,19 @@ public class NavigationService {
     }
     
     /**
-     * Navigates to the specified view.
+     * Navigates to the specified view by name.
+     *
+     * @param viewName the name of the view to navigate to
      */
     public void navigateTo(String viewName) {
         navigateTo(viewName, null);
     }
     
     /**
-     * Navigates to the specified view with data.
+     * Navigates to the specified view by name, optionally passing data to the controller.
+     *
+     * @param viewName the name of the view to navigate to
+     * @param data     optional data to pass to the view's controller
      */
     public void navigateTo(String viewName, Object data) {
         try {
@@ -101,7 +125,11 @@ public class NavigationService {
      */
     private void loadView(String viewName) throws IOException {
         String fxmlPath = "/ui/views/" + viewName + ".fxml";
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        var url = getClass().getResource(fxmlPath); // gives a clear error if the FXML is missing 
+        if (url == null) {
+            throw new IOException("FXML not found on classpath: " + fxmlPath);
+        }
+        FXMLLoader loader = new FXMLLoader(url);
         Parent view = loader.load();
         Object controller = loader.getController();
       
@@ -122,18 +150,21 @@ public class NavigationService {
                 }
                 break;
             case NEW_POOL_VIEW:
-                if (controller instanceof NewPoolController) {
-                    ((NewPoolController) controller).setNavigationService(this);
+                if (controller instanceof NewPoolController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(poolClient);
                 }
                 break;
             case ACTIVE_POOLS_VIEW:
-                if (controller instanceof ActivePoolsController) {
-                    ((ActivePoolsController) controller).setNavigationService(this);
+                if (controller instanceof ActivePoolsController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(poolClient);
                 }
                 break;
             case POOL_DETAILS_VIEW:
-                if (controller instanceof PoolDetailsController) {
-                    ((PoolDetailsController) controller).setNavigationService(this);
+                if (controller instanceof PoolDetailsController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(new ui.services.api.RestPoolClient(apiBaseUrl));
                 }
                 break;
             case APP_INFO_VIEW:
@@ -141,9 +172,16 @@ public class NavigationService {
                     ((AppInfoController) controller).setNavigationService(this);
                 }
                 break;
+            case POOL_HISTORY_VIEW:
+                if (controller instanceof PoolHistoryController c) {
+                    c.setNavigationService(this);
+                    c.setPoolClient(new ui.services.api.RestPoolClient(apiBaseUrl));
+                }
+                break;
             default:
                 // Unknown view name - no initialization needed
-                System.err.println("Warning: Unknown view name for controller initialization: " + viewName);
+                System.err.println("Warning: Unknown view name for controller initialization: " 
+                                    + viewName);
                 break;
         }
     }
@@ -168,11 +206,21 @@ public class NavigationService {
                     ((NewPoolController) controller).cleanForm();
                 }
                 break;
+            case POOL_HISTORY_VIEW:
+                if (controller instanceof PoolHistoryController) {
+                    ((PoolHistoryController) controller).loadAndDisplayHistory();
+                }
+                break;
             default:
                 break;
         }
     }
     
+    /**
+     * Returns the primary JavaFX stage used by the navigation service.
+     *
+     * @return the primary Stage
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }

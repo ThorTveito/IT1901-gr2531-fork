@@ -11,7 +11,7 @@ public class Transaction {
 
     /**
      * Creates a new transaction between two users.
-     * 
+     *
      * @param sender the user sending the money
      * @param receiver the user receiving the money  
      * @param amount the amount of money being transferred
@@ -55,8 +55,6 @@ public class Transaction {
         return amount;
     }
 
-
-
     /**
      * Sets the sender for Jackson deserialization.
      */
@@ -65,7 +63,7 @@ public class Transaction {
     }
 
     /**
-     * Sets the receiver for Jackson deserialization.'
+     * Sets the receiver for Jackson deserialization.
      */
     public void setReceiver(User receiver) {
         this.receiver = receiver;

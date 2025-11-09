@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for comprehensive file I/O test generation.
  * Quality control: Code reviewed, debugged, and all 25 tests verified to pass.
  */
+
 package persistence;
 
 import java.io.IOException;
@@ -24,6 +25,12 @@ import core.Expense;
 import core.Pool;
 import core.User;
 
+/**
+ * Unit tests for the {@link FileHandler} class.
+ *
+ * <p>Verifies file I/O, JSON serialization, and pool/expense/user persistence logic.
+ * Covers edge cases, error handling, and update semantics for pools.
+ */
 public class FileHandlerTest {
 
   private User user1;
@@ -225,12 +232,16 @@ public class FileHandlerTest {
     assertEquals(2, secondLoad.size());
 
     // Verify both pools are still there
-    boolean foundPool1 = false, foundPool2 = false;
+    boolean foundPool1 = false;
+    boolean foundPool2 = false;
+
     for (Pool pool : secondLoad) {
-      if ("pool1".equals(pool.getId()))
+      if ("pool1".equals(pool.getId())) {
         foundPool1 = true;
-      if ("pool2".equals(pool.getId()))
+      }
+      if ("pool2".equals(pool.getId())) {
         foundPool2 = true;
+      }
     }
     assertTrue(foundPool1 && foundPool2);
   }
@@ -271,20 +282,20 @@ public class FileHandlerTest {
   @Test
   void testSaveAndLoadInactivePool() throws IOException {
     // Test the new active field functionality
-    pool1.setIsActive(false); // Make pool inactive
+    pool1.setActive(false); // Make pool inactive
     FileHandler.savePool(pool1);
 
     List<Pool> loadedPools = FileHandler.loadPools();
     assertEquals(1, loadedPools.size());
-    assertEquals(false, loadedPools.get(0).isIsActive());
+    assertEquals(false, loadedPools.get(0).isActive());
     assertEquals("Vacation Pool", loadedPools.get(0).getName());
   }
 
   @Test
   void testSaveMixedActiveAndInactivePools() throws IOException {
     // Test saving both active and inactive pools
-    pool1.setIsActive(true);
-    pool2.setIsActive(false);
+    pool1.setActive(true);
+    pool2.setActive(false);
     
     FileHandler.savePool(pool1);
     FileHandler.savePool(pool2);
@@ -302,8 +313,8 @@ public class FileHandlerTest {
         .findFirst()
         .orElse(null);
     
-    assertTrue(vacationPool.isIsActive());
-    assertEquals(false, dinnerPool.isIsActive());
+    assertTrue(vacationPool.isActive());
+    assertEquals(false, dinnerPool.isActive());
   }
 
   @Test
@@ -362,16 +373,19 @@ public class FileHandlerTest {
     originalPool.addExpense(originalExpense);
     
     // Capture original state
-    int originalExpenseCount = originalPool.getExpenses().size();
-    int originalUserCount = originalPool.getUsers().size();
-    boolean originalActiveState = originalPool.isIsActive();
     
     FileHandler.savePool(originalPool);
     
     // Verify original pool is unchanged
+    int originalExpenseCount = originalPool.getExpenses().size();
     assertEquals(originalExpenseCount, originalPool.getExpenses().size());
+
+    int originalUserCount = originalPool.getUsers().size();
     assertEquals(originalUserCount, originalPool.getUsers().size());
-    assertEquals(originalActiveState, originalPool.isIsActive());
+
+    boolean originalActiveState = originalPool.isActive();
+    assertEquals(originalActiveState, originalPool.isActive());
+
     assertEquals("Original Pool", originalPool.getName());
   }
 
@@ -416,7 +430,7 @@ public class FileHandlerTest {
     // Test that multiple save/load cycles produce consistent results
     Expense expense = new Expense("consistency", "Consistency Test", 42.42, user1, Arrays.asList(user1, user2));
     pool1.addExpense(expense);
-    pool1.setIsActive(true);
+    pool1.setActive(true);
     
     // First save/load cycle
     FileHandler.savePool(pool1);
@@ -434,7 +448,7 @@ public class FileHandlerTest {
     
     assertEquals(firstPool.getId(), secondPool.getId());
     assertEquals(firstPool.getName(), secondPool.getName());
-    assertEquals(firstPool.isIsActive(), secondPool.isIsActive());
+    assertEquals(firstPool.isActive(), secondPool.isActive());
     assertEquals(firstPool.getExpenses().size(), secondPool.getExpenses().size());
     assertEquals(firstPool.getUsers().size(), secondPool.getUsers().size());
   }
@@ -469,7 +483,7 @@ public class FileHandlerTest {
 
     // Create an updated pool with same id but different name and active flag
     Pool updated = new Pool("pool1", "Vacation Pool UPDATED", Arrays.asList(user1, user2));
-    updated.setIsActive(false);
+    updated.setActive(false);
 
     FileHandler.updatePool(updated);
 
@@ -479,7 +493,7 @@ public class FileHandlerTest {
     Pool loadedPool = loaded.get(0);
     assertEquals("pool1", loadedPool.getId());
     assertEquals("Vacation Pool UPDATED", loadedPool.getName());
-    assertEquals(false, loadedPool.isIsActive());
+    assertEquals(false, loadedPool.isActive());
   }
 
   @Test

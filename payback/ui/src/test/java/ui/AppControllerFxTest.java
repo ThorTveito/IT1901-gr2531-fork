@@ -2,23 +2,30 @@
  * AI: Claude Sonnet 4 used for test generation.
  * Simplified test class to avoid scene reuse issues.
  */
+
 package ui;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.services.NavigationService;
 
-public class AppControllerFxTest extends ApplicationTest {
+/**
+ * Test class for {@link AppControllerFx}.
+ * 
+ * Tests UI components and navigation functionality in the Payback application using TestFX and JUnit 5.
+ * Ensures correct behavior of the main application window, navigation service, and App class instantiation.
+ */
+class AppControllerFxTest extends ApplicationTest {
 
     private NavigationService navigationService;
 

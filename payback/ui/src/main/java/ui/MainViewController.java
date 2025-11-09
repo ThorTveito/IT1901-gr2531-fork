@@ -13,6 +13,7 @@ public class MainViewController {
     
     /**
      * Sets the navigation service for this controller.
+     *
      * @param navigationService the navigation service to set
      */
     public void setNavigationService(NavigationService navigationService) {
@@ -51,7 +52,6 @@ public class MainViewController {
      */
     @FXML
     private void handlePoolHistoryButton() {
-        // TODO: Implement pool history functionality
-        System.out.println("Pool History functionality not yet implemented");
+        navigationService.navigateTo(NavigationService.POOL_HISTORY_VIEW);
     }
 }

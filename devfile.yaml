@@ -18,6 +18,12 @@ components:
           name: 8080-tcp
           protocol: http
           targetPort: 8080
+        - exposure: public
+          name: react-dev-3000
+          protocol: https
+          targetPort: 3000
+          attributes:
+            discoverable: "true"
       mountSources: true
       command:
         - /bin/bash

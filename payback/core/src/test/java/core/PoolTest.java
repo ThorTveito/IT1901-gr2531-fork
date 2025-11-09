@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for test generation.
  * Quality control: Code reviewed and tests verified to pass.
  */
+
 package core;
 
 import java.util.ArrayList;
@@ -15,6 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link Pool} class.
+ *
+ * <p>Verifies correct construction, user/expense management, and pool state logic.
+ * Covers edge cases for adding/removing users and expenses, and pool activation status.
+ */
 public class PoolTest {
 
   private Pool pool;
@@ -39,7 +46,7 @@ public class PoolTest {
     assertEquals("Test Pool", pool.getName(), "Pool name should be set correctly");
     assertEquals(2, pool.getUsers().size(), "Pool should have 2 users");
     assertEquals(0, pool.getExpenses().size(), "Pool should start with no expenses");
-    assertTrue(pool.isIsActive(), "New pool should be active");
+    assertTrue(pool.isActive(), "New pool should be active");
   }
 
   @Test
@@ -116,16 +123,16 @@ public class PoolTest {
 
   @Test
   void testIsActive() {
-    assertTrue(pool.isIsActive(), "New pool should be active by default");
+    assertTrue(pool.isActive(), "New pool should be active by default");
   }
 
   @Test
   void testSetIsActive() {
-    pool.setIsActive(false);
-    assertFalse(pool.isIsActive(), "Pool should be inactive after setting to false");
+    pool.setActive(false);
+    assertFalse(pool.isActive(), "Pool should be inactive after setting to false");
 
-    pool.setIsActive(true);
-    assertTrue(pool.isIsActive(), "Pool should be active after setting to true");
+    pool.setActive(true);
+    assertTrue(pool.isActive(), "Pool should be active after setting to true");
   }
 
   @Test
@@ -134,7 +141,7 @@ public class PoolTest {
     Pool emptyPool = new Pool("empty", "Empty Pool", emptyUsers);
 
     assertEquals(0, emptyPool.getUsers().size(), "Pool with empty user list should have no users");
-    assertTrue(emptyPool.isIsActive(), "Pool should still be active");
+    assertTrue(emptyPool.isActive(), "Pool should still be active");
   }
 
   @Test

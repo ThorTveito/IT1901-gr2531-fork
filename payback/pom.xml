@@ -70,7 +70,7 @@
                         </dependency>
                     </dependencies>
                     <configuration>
-                        <configLocation>google_checks.xml</configLocation>
+                        <configLocation>config/checkstyle/google_checks.xml</configLocation>
                         <consoleOutput>true</consoleOutput>
                         <failsOnError>true</failsOnError>
                         <linkXRef>false</linkXRef>
@@ -122,5 +122,7 @@
         <module>persistence</module>
         <module>ui</module>
         <module>coverage</module>
+        <module>server</module>
+        <module>web-client</module>
     </modules>
 </project>

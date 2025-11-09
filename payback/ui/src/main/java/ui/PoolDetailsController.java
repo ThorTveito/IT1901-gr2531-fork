@@ -7,6 +7,8 @@ import java.util.UUID;
 
 import core.Expense;
 import core.Pool;
+import core.Settler;
+import core.Transaction;
 import core.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -17,8 +19,8 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import persistence.FileHandler;
 import ui.services.NavigationService;
+import ui.services.api.PoolClient;
 
 /**
  * Controller for displaying detailed information about a specific pool.
@@ -32,6 +34,9 @@ public class PoolDetailsController {
     @FXML private VBox expensesDisplay;
     @FXML private ScrollPane expensesScrollPane;
     @FXML private Button backButton;
+    @FXML private Button closePoolButton;
+    @FXML private VBox settlementDisplay;
+    @FXML private ScrollPane settlementScrollPane;
     
     // FXML Form elements
     @FXML private TextField participantNameField;
@@ -44,13 +49,15 @@ public class PoolDetailsController {
     @FXML private Button addExpenseButton;
     @FXML private Label expenseFeedbackLabel;
     
-    // Navigation service
+    // Navigation service and server client
     private NavigationService navigationService;
+    private PoolClient poolClient;
     
     private Pool currentPool;
     
     /**
      * Sets the navigation service for this controller.
+     *
      * @param navigationService the navigation service to set
      */
     public void setNavigationService(NavigationService navigationService) {
@@ -59,7 +66,14 @@ public class PoolDetailsController {
         }
         this.navigationService = navigationService;
     }
-    
+
+    /**
+     * Sets the pool client for this controller.
+     */
+    public void setPoolClient(PoolClient poolClient) {
+        this.poolClient = poolClient;
+    }
+
     /**
      * Sets the current pool and displays its details.
      */
@@ -72,7 +86,9 @@ public class PoolDetailsController {
      * Displays detailed information about the current pool.
      */
     private void displayPoolDetails() {
-        if (currentPool == null) return;
+        if (currentPool == null) {
+            return;
+        }
         
         poolDetailsTitle.setText(currentPool.getName());
         
@@ -81,6 +97,9 @@ public class PoolDetailsController {
         
         // Update expenses display  
         updateExpensesDisplay();
+        
+        // Update settlement display
+        updateSettlementDisplay();
         
         // Update form dropdowns
         updateFormDropdowns();
@@ -151,6 +170,53 @@ public class PoolDetailsController {
     }
     
     /**
+     * Updates the settlement display section using the Settler class.
+     */
+    private void updateSettlementDisplay() {
+        settlementDisplay.getChildren().clear();
+        
+        if (currentPool.getExpenses().isEmpty()) {
+            Label noSettlementLabel = new Label("No settlements needed - no expenses recorded yet.");
+            noSettlementLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #666666; -fx-padding: 0 0 0 20;");
+            settlementDisplay.getChildren().add(noSettlementLabel);
+            return;
+        }
+        
+        try {
+            Settler settler = new Settler(currentPool);
+            ArrayList<Transaction> transactions = settler.settle();
+            
+            if (transactions.isEmpty()) {
+                Label noSettlementLabel = new Label("No settlements needed - all expenses are already balanced!");
+                noSettlementLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #388e3c; -fx-padding: 0 0 0 20;");
+                settlementDisplay.getChildren().add(noSettlementLabel);
+            } else {
+                Label settlementHeaderLabel = new Label("Settlement Transactions:");
+                settlementHeaderLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 20; -fx-text-fill: #000000;");
+                settlementDisplay.getChildren().add(settlementHeaderLabel);
+                
+                for (Transaction transaction : transactions) {
+                    Label transactionLabel = new Label(String.format("• %s owes %s: $%.2f", 
+                        transaction.getSender().getName(), 
+                        transaction.getReceiver().getName(), 
+                        transaction.getAmount()));
+                    transactionLabel.setStyle("-fx-font-size: 14px; -fx-padding: 0 0 5 20; -fx-text-fill: #000000;");
+                    settlementDisplay.getChildren().add(transactionLabel);
+                }
+                
+                Label summaryLabel = new Label(String.format("Total transactions needed: %d", transactions.size()));
+                summaryLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #666666; -fx-padding: 10 0 0 20;");
+                settlementDisplay.getChildren().add(summaryLabel);
+            }
+            
+        } catch (Exception e) {
+            Label errorLabel = new Label("Error calculating settlements: " + e.getMessage());
+            errorLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #d32f2f; -fx-padding: 0 0 0 20;");
+            settlementDisplay.getChildren().add(errorLabel);
+        }
+    }
+    
+    /**
      * Updates the form dropdown and checkbox options.
      */
     private void updateFormDropdowns() {
@@ -197,7 +263,7 @@ public class PoolDetailsController {
 
             currentPool.addUser(newUser);
 
-            FileHandler.updatePool(currentPool);
+            poolClient.updatePool(currentPool);
         
             participantNameField.clear();
         
@@ -207,6 +273,9 @@ public class PoolDetailsController {
             
         } catch (IOException e) {
             showFeedback("Failed to save participant: " + e.getMessage(), true);
+        } catch (InterruptedException e) {                      // <-- ADD
+            Thread.currentThread().interrupt();
+            showFeedback("Save interrupted.", true);
         } catch (Exception e) {
             showFeedback("Error adding participant: " + e.getMessage(), true);
         }
@@ -217,23 +286,22 @@ public class PoolDetailsController {
      */
     @FXML
     private void handleAddExpense() {
-        String expenseName = expenseNameField.getText().trim();
-        String amountStr = expenseAmountField.getText().trim();
-        String paidByName = paidByComboBox.getValue();
-        
         expenseFeedbackLabel.setText("");
         
         // Validation
+        String expenseName = expenseNameField.getText().trim();
         if (expenseName.isEmpty()) {
             showExpenseFeedback("Please enter an expense name.", true);
             return;
         }
         
+        String amountStr = expenseAmountField.getText().trim();
         if (amountStr.isEmpty()) {
             showExpenseFeedback("Please enter an amount.", true);
             return;
         }
         
+        String paidByName = paidByComboBox.getValue();
         if (paidByName == null || paidByName.isEmpty()) {
             showExpenseFeedback("Please select who paid for this expense.", true);
             return;
@@ -293,7 +361,7 @@ public class PoolDetailsController {
             
             currentPool.addExpense(expense);
             
-            FileHandler.updatePool(currentPool);
+            poolClient.updatePool(currentPool);
 
             expenseNameField.clear();
             expenseAmountField.clear();
@@ -310,6 +378,9 @@ public class PoolDetailsController {
             
         } catch (IOException e) {
             showExpenseFeedback("Failed to save expense: " + e.getMessage(), true);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            showExpenseFeedback("Save interrupted.", true);
         } catch (Exception e) {
             showExpenseFeedback("Error adding expense: " + e.getMessage(), true);
         }
@@ -317,7 +388,7 @@ public class PoolDetailsController {
     
     /**
      * Shows feedback message for expense operations.
-     * 
+     *
      * @param message the message to display
      * @param isError whether this is an error message
      */
@@ -332,7 +403,7 @@ public class PoolDetailsController {
     
     /**
      * Shows feedback message to the user.
-     * 
+     *
      * @param message the message to display
      * @param isError whether this is an error message
      */
@@ -351,5 +422,44 @@ public class PoolDetailsController {
     @FXML
     private void handleBackButton() {
         navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
+    }
+    
+    /**
+     * Handles the close pool button action.
+     * Closes the current pool by setting its active status to false.
+     * Calculates and stores settlement transactions before closing.
+     */
+    @FXML
+    private void handleClosePoolButton() {
+        if (currentPool == null) {
+            return;
+        }
+        
+        try {
+            // Calculate settlement transactions
+            Settler settler = new Settler(currentPool);
+            ArrayList<Transaction> transactions = settler.settle();
+            
+            // Store the transactions in the pool
+            currentPool.setTransactions(transactions);
+            
+            // Set the pool as inactive
+            currentPool.setActive(false);
+            
+            // Update the pool through server
+            poolClient.updatePool(currentPool);
+            
+            // Navigate back to active pools view
+            navigationService.navigateTo(NavigationService.ACTIVE_POOLS_VIEW);
+            
+        } catch (IOException e) {
+            // Handle error - could show a dialog or error message
+            System.err.println("Failed to close pool: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Close interrupted");
+        } catch (Exception e) {
+            System.err.println("Error closing pool: " + e.getMessage());
+        }
     }
 }

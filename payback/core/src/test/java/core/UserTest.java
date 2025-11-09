@@ -2,6 +2,7 @@
  * AI: Claude Sonnet 3.5 used for test generation. 
  * Quality control: Code reviewed and all tests verified to pass.
  */
+
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,6 +11,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for the {@link User} class.
+ *
+ * <p>Verifies correct construction, validation, and accessor methods for User objects.
+ */
 public class UserTest {
 
     private User user;

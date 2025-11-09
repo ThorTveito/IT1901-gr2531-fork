@@ -1,0 +1,30 @@
+.box {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 24px 32px;
+  margin: 16px;
+  min-width: 220px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.2s;
+}
+
+.box:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+  cursor: pointer;
+}
+
+.box-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.box-subtitle {
+  font-size: 1rem;
+  color: #666;
+}

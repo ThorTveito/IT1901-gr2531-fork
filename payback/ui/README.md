@@ -30,34 +30,35 @@ The UI module implements the MVC pattern:
 - **Controllers**: Handle user interactions and coordinate with core logic
 - **Models**: Core entities from the core module
 
-## Testing
+## Running the Application
 
-Run UI module tests:
-```bash
-mvn test -pl ui
-```
+**Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server) in the root README.
 
-Run the application:
+Navigate to the UI module and run:
 ```bash
-cd ui
+cd payback/ui
 mvn javafx:run
 ```
 
-## Current Test Coverage
-- **Line Coverage:** Comprehensive UI interaction testing (75.3%)
-- **Branch Coverage:** Navigation and user flow testing (64.7%)
-- **Total Test Cases:** 155 tests across 7 test classes (92.3% passing)
-- **Note:** UI module test coverage needs some improvement to meet the 90% target
+The JavaFX desktop window will launch automatically.
 
-**Test Classes:**
-- ActivePoolsControllerTest (28 tests)
-- AppControllerFxTest (7 tests)
-- MainViewControllerTest (26 tests)
-- NewPoolControllerTest (21 tests)
-- PoolDetailsControllerTest (36 tests)
-- AppInfoControllerTest (21 tests)
-- NavigationServiceTest (16 tests)
+## Building Native Installer
 
+To create a native application with embedded JRE:
+
+```bash
+cd payback/ui
+mvn clean package -DskipTests jpackage:jpackage
+```
+
+The installer will be created in `target/installer/Payback/`
+
+## Testing
+
+```bash
+cd payback/ui
+mvn test
+```
 
 ## Dependencies
 
