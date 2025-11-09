@@ -2,42 +2,35 @@
 
 <img src="payback/web-client/src/assets/logo.png" alt="PayBack App Screenshot" width="600"/>
 
-A **React-based web application** for registering and sharing expenses in groups.
+An application for registering and sharing expenses in groups, available as both a **React web client** and a **JavaFX desktop client**.
 
 The project is developed as part of **IT1901 – Informatics Project Work I** at NTNU, demonstrating modern Java development practices with clean architecture, comprehensive testing, and maintainable code design.
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
 - [Quick Start](#quick-start)
   - [Open in Eclipse Che](#open-in-eclipse-che)
   - [Build and Run the Application](#build-and-run-the-application)
-- [Features](#features)
 - [Repository Structure](#repository-structure)
 - [Architecture](#architecture)
-- [Requirements and Dependencies](#requirements-and-dependencies)
 - [Documentation](#documentation)
 - [Development](#development)
 - [Quality Assurance](#quality-assurance)
+- [Requirements and Dependencies](#requirements-and-dependencies)
 
 ## Quick Start
 
+### Open in Eclipse Che
 
-## Open in Eclipse Che
-
-Click the button below to open the project directly in NTNU’s Eclipse Che instance:
+Click the button below to open the project directly in NTNU's Eclipse Che instance:
 
 <a href="https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2531.git?new">
   <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="220"/>
 </a>
 
-### Notes
+**Note:** The project uses `devfile.yaml` to automatically configure the environment. When running the web client in Eclipse Che, a `.env` file is required - see [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for setup instructions.
 
-- The project uses `devfile.yaml` to automatically configure the environment.
-
-- When running the web client (React) in Eclipse Che, a `.env` file needs to be configured. See [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for detailed Eclipse Che setup instructions.
-
-## Build and Run the Application
+### Build and Run the Application
 
 PayBack offers two user interface options:
 
@@ -69,79 +62,57 @@ See [ui/README.md](payback/ui/README.md) for setup and run instructions
 ├── .vscode/                    # Editor/IDE settings
 ├── CONTRIBUTING.md             # Collaboration guidelines
 ├── devfile.yaml                # Eclipse Che configuration
-├── docs/                       # Documentation
-│   ├── release1/               # First release docs
-│   └── release2/               # Second release docs
-│   └── release3/               # Third release docs
+├── docs/                       # Release documentation
+│   ├── release1/
+│   ├── release2/
+│   └── release3/
 ├── payback/                    # Main project source code
-│   ├── config/                 # Configuration files
-│   │   ├── checkstyle/         # Checkstyle configuration
-│   │   └── spotbugs/           # SpotBugs configuration
-│   ├── core/                   # Core logic module
-│   │   ├── pom.xml
-│   │   ├── README.md
-│   │   └── src/
-│   │       ├── main/java/core/     # Business logic and entities
-│   │       └── test/java/          # Unit tests
-│   ├── coverage/               # Coverage reports
-│   │   ├── pom.xml
-│   │   └── target/
-│   ├── docs/                   # Module-specific documentation
-│   │   └── images/
-│   ├── persistence/            # Persistence module
-│   │   ├── pom.xml
-│   │   ├── README.md
-│   │   └── src/
-│   ├── server/                 # Backend server module
-│   │   ├── data/
-│   │   ├── pom.xml
-│   │   └── src/
+│   ├── config/                 # Quality tools configuration
+│   ├── core/                   # Business logic and domain models
+│   ├── persistence/            # Data persistence layer (JSON)
+│   ├── server/                 # Spring Boot REST API
 │   ├── ui/                     # JavaFX desktop client
-│   │   ├── pom.xml
-│   │   ├── README.md
-│   │   └── src/
-│   │       ├── main/java/ui/       # JavaFX controllers
-│   │       ├── main/resources/     # FXML files and resources
-│   │       └── test/java/          # UI tests
 │   ├── web-client/             # React web client
-│   │   ├── node/               # Node binaries
-│   │   ├── node_modules/
-│   │   ├── package.json
-│   │   ├── pom.xml
-│   │   ├── public/
-│   │   ├── README.md
-│   │   ├── src/
-│   │   │   ├── App.tsx
-│   │   │   ├── components/
-│   │   │   ├── hooks/
-│   │   │   ├── pages/
-│   │   │   ├── services/
-│   │   │   └── styles/
-│   │   └── tsconfig.json
-│   ├── pom.xml                 # Main Maven configuration
-│   ├── README.md
-│   └── USER_STORIES.md
-├── README.md                   # Root-level README
-└── .gitignore
+│   ├── coverage/               # Aggregated test coverage reports
+│   └── pom.xml                 # Main Maven configuration
+└── README.md
 ```
+## Architecture
+
+The PayBack application implements a **three-tier client-server architecture** with clean separation between presentation, business logic, and data persistence.
+
+### System Overview
+
+![Architecture Diagram](docs/release2/arcitechture-diagram.png)
+
+**Layers:**
+1. **Presentation Layer**: React web client or JavaFX desktop client
+2. **Application Layer**: Spring Boot REST API server
+3. **Business Logic Layer**: Core module with domain models (Pool, User, Expense, Transaction)
+4. **Data Access Layer**: JSON-based persistence using Jackson
+
+**Key Patterns:**
+- RESTful API design with resource-oriented endpoints
+- Component-based UI (React) and MVC pattern (JavaFX)
+- Dependency inversion - Core module has no framework dependencies
+- Single responsibility principle across all modules
+
+
 ## Documentation
 
-Comprehensive documentation is available throughout the project:
+### Module Documentation
+- **[Core Module](payback/core/README.md)** - Business logic and domain models
+- **[Server Module](payback/server/README.md)** - Spring Boot REST API
+- **[Web Client](payback/web-client/README.md)** - React frontend
+- **[UI Module](payback/ui/README.md)** - JavaFX desktop client
+- **[Persistence Module](payback/persistence/README.md)** - Data storage
 
-### Release Documentation
-- **[Release 1 Documentation](docs/release1/)** - Initial project setup and basic functionality
-- **[Release 2 Documentation](docs/release2/)** - Advanced features, architecture diagrams, and testing
-- **[Architecture Diagram](docs/release2/architecture-diagram.png)** - Visual system overview
-
-### Code Documentation
-- **[Core Module README](payback/core/README.md)** - Business logic and domain models
-- **[Server Module README](payback/server/README.md)** - Spring Boot REST API
-- **[Web Client README](payback/web-client/README.md)** - React frontend application
-- **[Contributing Guidelines](CONTRIBUTING.md)** - Development workflows and standards
-
-### Technical Documentation
-- **[AI Tools Usage](docs/release1/ai-tools.md)** - Documentation of AI assistance in development
-- **Quality Reports** - Generated via `mvn verify` (Checkstyle, SpotBugs, test coverage)
+### Project Documentation
+- **[Release 1](docs/release1/)** - Initial project setup
+- **[Release 2](docs/release2/)** - Advanced features and architecture
+- **[Release 3](docs/release3/)** - Final release documentation
+- **[Contributing Guidelines](CONTRIBUTING.md)** - Development workflows
+- **[User Stories](payback/USER_STORIES.md)** - Feature requirements
 
 ## Development
 
@@ -170,160 +141,40 @@ Comprehensive documentation is available throughout the project:
 
 ### Development Workflow
 
-1. **Create Feature Branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-   *Example*: `git checkout -b feature/expense-splitting-algorithm`
+1. **Create Feature Branch**: `git checkout -b feature/your-feature-name`
+2. **Make Changes**: Write code, add tests, update documentation
+3. **Quality Checks**: Run `mvn test` and `mvn verify`
+4. **Commit and Push**: Use clear commit messages following the template in [CONTRIBUTING.md](CONTRIBUTING.md)
 
-2. **Make Changes**
-   - Write code following project conventions
-   - Add/update tests for new functionality
-   - Update documentation as needed
-   *Example*: Implement new expense splitting feature, add unit tests in `ExpenseTest.java`, update `README.md`
+### Testing
 
-3. **Quality Checks**
-   ```bash
-   mvn test                # Run all tests
-   mvn verify              # Run tests + quality analysis
-   ```
-   *Example*: Ensure all 244 tests pass and no new Checkstyle violations
-
-4. **Commit and Push**
-   ```bash
-   git add .
-   git commit -m "Description of changes"
-   git push origin feature/your-feature-name
-   ```
-   *Example*: `git commit -m "Add expense splitting algorithm with equal distribution"`
-
-### Testing Strategy
-
-- **Unit Tests**: Comprehensive test coverage for backend modules
-- **Integration Tests**: API endpoint testing with Spring Boot Test
-- **React Tests**: Component testing with React Testing Library
-- **Coverage Reports**: Generated via JaCoCo plugin for backend
-- **Quality Analysis**: Checkstyle and SpotBugs integration for Java code
+- **244+ test cases** across all modules
+- **Unit Tests**: Core business logic (JUnit 5)
+- **Integration Tests**: REST API endpoints (Spring Boot Test)
+- **UI Tests**: JavaFX (TestFX) and React (React Testing Library)
+- **Coverage Reports**: Generated via JaCoCo and available in `coverage/` module
+- **Quality Tools**: Checkstyle, SpotBugs, and JaCoCo run on `mvn verify`
 
 ## Quality Assurance
 
-The project maintains high code quality through automated tools and practices:
+### Automated Quality Tools
 
-### Automated Quality Checks
+- **Checkstyle**: Enforces Google Java Style Guide
+- **SpotBugs**: Static analysis for bug detection
+- **JaCoCo**: Test coverage reporting
+- **GitHub Actions**: CI/CD pipeline running all quality checks
 
-- **Checkstyle**: Enforces coding standards and style consistency
-- **SpotBugs**: Identifies potential bugs and code issues
-- **JaCoCo**: Generates test coverage reports
-- **Maven Verify**: Runs all quality checks in CI/CD pipeline
+### Quality Metrics
 
-### Code Quality Metrics
+- **High test coverage** across all modules
+- **Zero Checkstyle violations** on main branch
+- **Clean SpotBugs reports**
+- **Comprehensive documentation**
 
-- **Test Coverage**: High coverage across core business logic
-- **Code Style**: Consistent formatting and naming conventions
-- **Documentation**: Comprehensive inline and external documentation
-- **Architecture**: Clean separation of concerns and modular design
-
-## Architecture
-
-The PayBack application implements a modern **client-server architecture** with a React frontend and Spring Boot REST API backend. The system follows clean architecture principles with clear separation between presentation, business logic, and data persistence layers.
-
-### System Architecture Diagram
-
-![Architecture Diagram](docs/release2/architecture-diagram.png)
-
-*The diagram above shows the complete class structure and relationships within the PayBack application, illustrating the clean separation between UI, Core, and Persistence modules.*
-
-## Architecture Overview
-
-### **Three-Tier Layered Architecture**
-
-The application follows a **three-tier client-server architecture**:
-
-#### **1. Presentation Layer (React Web Client)**
-- **Purpose**: Modern, responsive user interface for web browsers
-- **Technology**: React with TypeScript, React Router for navigation
-- **Components**:
-  - **Pages**: HomePage, NewPoolPage, ActivePoolsPage, PoolDetailsPage, PoolHistoryPage
-  - **Components**: Reusable UI components (MainCard, PoolCard, ExpenseForm, etc.)
-  - **Services**: API service layer for backend communication
-  - **Hooks**: Custom React hooks for state management and data fetching
-  - **Routing**: React Router DOM for client-side navigation
-
-#### **2. Application Layer (Spring Boot REST API)**
-- **Purpose**: RESTful API server handling HTTP requests and business orchestration
-- **Technology**: Spring Boot, Spring Web
-- **Components**:
-  - **Controllers**: REST endpoints for pool, user, and expense management
-  - **Services**: Business logic orchestration and validation
-  - **DTOs**: Data Transfer Objects for API requests/responses
-  - **Exception Handling**: Centralized error handling and validation
-
-#### **3. Business Logic Layer (Core Module)**
-- **Purpose**: Contains all domain models, business rules, and core functionality
-- **Design**: Pure Java with no external framework dependencies
-- **Domain Models**:
-  - **Pool**: Represents an expense sharing group
-  - **User**: Participant in a pool
-  - **Expense**: Individual expense records
-  - **Transaction**: Calculated settlements between users
-
-#### **4. Data Access Layer (Persistence Module)**
-- **Purpose**: Handles data persistence and storage operations
-- **Technology**: JSON-based file storage using Jackson ObjectMapper
-- **Components**:
-  - **FileHandler**: JSON serialization/deserialization
-  - **Data Models**: Persistent representations of domain entities
-
-### Key Architecture Patterns
-
-#### **1. RESTful API Design**
-- **Resource-oriented**: Endpoints organized around business entities (pools, users, expenses)
-- **HTTP Methods**: Proper use of GET, POST, PUT, DELETE for CRUD operations
-- **JSON Communication**: Standardized data format between client and server
-- **Stateless**: Each request contains all necessary information
-
-#### **2. Component-Based UI**
-- **React Components**: Reusable, composable UI building blocks
-- **State Management**: React hooks (useState, useEffect, custom hooks)
-- **Client-Side Routing**: React Router for single-page application experience
-- **Service Layer**: Centralized API communication logic
-
-#### **3. Dependency Inversion**
-- Web client depends on REST API contracts
-- Server module depends on Core module abstractions
-- Core module has no knowledge of persistence or presentation implementation
-- Enables easy testing and potential technology changes
-
-#### **4. Single Responsibility Principle**
-- Each React component handles a specific UI concern
-- Each REST controller handles a specific resource
-- Domain entities encapsulate their own business rules
-- FileHandler is solely responsible for persistence operations
-
-## Benefits of This Architecture
-
-### **1. Separation of Concerns**
-- Clear boundaries between frontend, backend API, business logic, and data access
-- Each layer has a single, well-defined responsibility
-- Frontend and backend can be developed and deployed independently
-
-### **2. Testability**
-- Core module can be tested independently without any framework dependencies
-- REST API can be tested with integration tests
-- React components can be tested with React Testing Library
-- Persistence operations can be tested with temporary files
-
-### **3. Maintainability**
-- Changes to UI don't affect business logic or backend
-- Business rules are centralized in domain models
-- API changes can be versioned and evolved independently
-- Data storage format changes isolated to persistence layer
-
-### **4. Scalability**
-- Frontend can be deployed to CDN for better performance
-- Backend can be scaled horizontally behind a load balancer
-- New features can be added without affecting existing functionality
-- Alternative persistence implementations easily substitutable
+Run quality checks locally:
+```bash
+mvn verify  # Runs tests, Checkstyle, SpotBugs, and JaCoCo
+```
 
 
 ## Requirements and Dependencies
