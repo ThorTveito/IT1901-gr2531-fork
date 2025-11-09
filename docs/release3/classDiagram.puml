@@ -138,4 +138,4 @@ PoolsController --> PoolService : uses
 PoolService ..> FileHandler : uses
 PoolService ..> Settler : uses
 PoolService ..> Pool : manages
-@endu
+@enduml
