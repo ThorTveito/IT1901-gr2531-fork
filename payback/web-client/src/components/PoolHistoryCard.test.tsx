@@ -456,7 +456,7 @@ describe('PoolHistoryCard', () => {
       expect(poolNameHeading).toHaveTextContent('Beach House Weekend');
       
       const sectionHeadings = screen.getAllByRole('heading', { level: 3 });
-      expect(sectionHeadings).toHaveLength(4); // Participants, Expenses, Transactions, Total Expenses
+      expect(sectionHeadings).toHaveLength(1); // Only Total Expenses (Participants, Expenses, Transactions use buttons)
     });
 
     // Test: Verify expandable section headers are interactive and clickable
@@ -477,7 +477,7 @@ describe('PoolHistoryCard', () => {
       
       // Should have proper headings
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Beach House Weekend');
-      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4); // Participants, Expenses, Transactions, Total
+      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1); // Only Total Expenses (others use buttons)
     });
 
     // Test: Verify visual indicators clearly show expansion state of sections

@@ -22,7 +22,7 @@
  */
 
 import { renderHook, waitFor } from '@testing-library/react';
-import { usePoolData } from './usePoolData';
+import usePoolData from './usePoolData';
 import { poolService } from '../services/poolService';
 
 // Mock the poolService

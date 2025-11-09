@@ -561,15 +561,15 @@ export default function PoolDetailsPage() {
                     {expense.participants.map((p) => p.name).join(', ')}
                   </p>
                 </div>
-              </div>
-            ) : (
-              <>
-                <div className="expense-form">
-                  <h2>Add New Expense</h2>
-                  {addExpenseError && (
-                    <div className="error-message">{addExpenseError}</div>
-                  )}
-                  <div className="expense-inputs">
+              ))}
+            </div>
+
+            <div className="expense-form">
+              <h2>Add New Expense</h2>
+              {addExpenseError && (
+                <div className="error-message">{addExpenseError}</div>
+              )}
+              <div className="expense-inputs">
                     <div>
                       <label htmlFor="expenseName">Name: </label>
                       <input
@@ -603,9 +603,54 @@ export default function PoolDetailsPage() {
                       />
                     </div>
                   </div>
+
+              <div className="paid-by-section">
+                <label htmlFor="expense-payer-edit">
+                  Paid by:
+                  <select
+                    id="expense-payer-edit"
+                    value={newExpense.paidById}
+                    onChange={(e) => {
+                      setNewExpense((prev) => ({
+                        ...prev,
+                        paidById: e.target.value,
+                      }));
+                      if (addExpenseError) setAddExpenseError('');
+                    }}
+                  >
+                    <option value="">Select payer</option>
+                    {editForm.users.map((user) => (
+                      <option key={user.id} value={user.id}>
+                        {user.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="participants-section">
+                <div className="section-label" role="group" aria-label="Split between">
+                  Split between:
                 </div>
-              </>
-            )}
+                {editForm.users.map((user) => (
+                  <div key={user.id} className="participant-checkbox">
+                    <input
+                      type="checkbox"
+                      id={`participant-edit-${user.id}`}
+                      checked={newExpense.participantIds.includes(user.id)}
+                      onChange={() => toggleParticipant(user.id)}
+                    />
+                    <label htmlFor={`participant-edit-${user.id}`}>
+                      {user.name}
+                    </label>
+                  </div>
+                ))}
+              </div>
+
+              <button type="button" onClick={addExpense} className="add-btn">
+                + Add Expense
+              </button>
+            </div>
 
             <div className="total-section">
               <h2>

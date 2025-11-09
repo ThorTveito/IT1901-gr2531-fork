@@ -20,11 +20,7 @@ export default function PoolHistoryPage() {
     return (
       <div className="page-container">
         <div className="error">
-          <p>
-            {' '}
-            Error:
-            {error}
-          </p>
+          <p>Error: {error}</p>
           <button type="button" onClick={refetch}>Try Again</button>
         </div>
       </div>
@@ -41,7 +37,7 @@ export default function PoolHistoryPage() {
         <div>
           <p>
             Pool History Page (
-            {inactivePools.length}
+            {safeInactivePools.length}
             {' '}
             pools)
           </p>

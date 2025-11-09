@@ -164,7 +164,7 @@ describe('NewPoolPage', () => {
 
       participants.forEach((name) => {
         expect(screen.getByText(name)).toBeInTheDocument();
-      }
+      });
     });
 
     // Test: Disallows empty names
@@ -312,8 +312,11 @@ describe('NewPoolPage', () => {
       expect(participantElement).toBeInTheDocument();
 
       if (participantElement) {
+        const removeButton = participantElement.querySelector('button');
         await act(async () => {
-          fireEvent.click(participantElement);
+          if (removeButton) {
+            fireEvent.click(removeButton);
+          }
         });
       }
 
@@ -338,8 +341,11 @@ describe('NewPoolPage', () => {
 
       const bobElement = screen.getByText('Bob').closest('li');
       if (bobElement) {
+        const removeButton = bobElement.querySelector('button');
         await act(async () => {
-          fireEvent.click(bobElement);
+          if (removeButton) {
+            fireEvent.click(removeButton);
+          }
         });
       }
 
