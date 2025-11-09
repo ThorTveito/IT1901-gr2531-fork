@@ -30,17 +30,24 @@ The UI module implements the MVC pattern:
 - **Controllers**: Handle user interactions and coordinate with core logic
 - **Models**: Core entities from the core module
 
+## Running the Application
+
+**Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server-required-for-both-uis) in the root README.
+
+Navigate to the UI module and run:
+```bash
+cd payback/ui
+mvn javafx:run
+```
+
+The JavaFX desktop window will launch automatically.
+
 ## Testing
 
 Run UI module tests:
 ```bash
-mvn test -pl ui
-```
-
-Run the application:
-```bash
-cd ui
-mvn javafx:run
+cd payback/ui
+mvn test
 ```
 
 ## Current Test Coverage

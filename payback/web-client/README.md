@@ -60,7 +60,9 @@ web-client/
 - npm or yarn package manager
 - Payback REST API server running (default: `http://localhost:8080`)
 
-### Installation
+### Installing and running the Application
+
+**Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server-required-for-both-uis) in the root README.
 
 1. Navigate to the web-client directory:
 
@@ -68,21 +70,32 @@ web-client/
 cd payback/web-client
 ```
 
-1. Install dependencies:
+2. Install dependencies (first time only):
 
 ```bash
 npm install
 ```
 
-### Running the Application
-
-Start the development server:
+3. Start the development server:
 
 ```bash
 npm start
 ```
 
 The application will open in your default browser at [http://localhost:3000](http://localhost:3000).
+
+#### Running in Eclipse Che
+
+When using Eclipse Che, you need to configure the backend API URL:
+
+1. Find the `8080-tcp` endpoint URL in Eclipse Che's "Endpoints" panel
+2. Create a `.env` file in the `web-client` directory:
+   ```env
+   REACT_APP_API_BASE_URL=https://8080-tcp-your-workspace.che.stud.ntnu.no
+   ```
+   **Important:** Use `https://` (not `http://`)
+3. Run `npm install` and `npm start`
+4. Access the app via the `3000-tcp` endpoint in Eclipse Che
 
 ### Available Scripts
 
@@ -98,13 +111,6 @@ The web client communicates with the Payback REST API server. The API base URL i
 - **Local Development**: `http://localhost:8080/api`
 - **Production**: Uses `REACT_APP_API_BASE_URL` environment variable
 
-### Environment Variables
-
-Create a `.env` file in the web-client root directory for custom configuration:
-
-```env
-REACT_APP_API_BASE_URL=http://your-api-server-url
-```
 
 ## API Service
 
@@ -117,13 +123,6 @@ The `poolService` provides methods for interacting with the backend:
 - `settlePool(poolId)` - Calculate and settle a pool
 
 ## Testing
-
-Quick little reminder:
-
-```bash
-cd payback/web-client
-```
-
 ### Running Tests
 
 ```bash
@@ -186,13 +185,6 @@ rm -rf node_modules
 npm install
 ```
 
-## Integration with Backend
-
-This web client is designed to work with the Payback REST API server. Ensure the server is running before starting the web client:
-
-1. Start the REST API server (port 8080)
-2. Start the web client (port 3000)
-3. The web client will automatically connect to the API
 
 ## Related Documentation
 
