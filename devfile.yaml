@@ -27,7 +27,7 @@ commands:
   - id: install-node
     exec:
       label: "Install Node.js and npm"
-      component: javafx-template
+      component: payback-app
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         sudo apt-get update -y
