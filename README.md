@@ -42,7 +42,13 @@ Click the button below to open the project directly in NTNU's Eclipse Che instan
   <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="220"/>
 </a>
 
-**Note:** When running the web client in Eclipse Che, see [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for `.env` setup.
+
+>[!IMPORTANT]
+>When running the web client in Eclipse Che, see [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for `.env` setup.
+
+>[!NOTE]
+>When running the JavaFX UI open the `desktop-ui-6080` endpoint and click `vnc.html`. This opens the VM desktop and you will be able to interact with the JavaFX UI.
+
 
 ### Build and Run the Application
 
