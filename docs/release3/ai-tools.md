@@ -2,13 +2,16 @@
 
 ## Table of Contents
 
-- [Overview of AI Usage](#overview-of-ai-usage)
+- [Use of AI-tools in our project](#use-of-ai-tools-in-our-project)
+  - [Table of Contents](#table-of-contents)
+  - [Overview of AI Usage](#overview-of-ai-usage)
+  - [AI as a personal tutor](#ai-as-a-personal-tutor)
   - [AI Tools for Development Efficiency](#ai-tools-for-development-efficiency)
   - [Test Generation with AI](#test-generation-with-ai)
   - [Balanced Approach to AI Assistance](#balanced-approach-to-ai-assistance)
   - [Collaborative Brainstorming](#collaborative-brainstorming)
   - [GitHub Copilot Integration](#github-copilot-integration)
-  - [Documentation and Knowledge Management](#documentation-and-knowledge-management)
+  - [ChatGPT](#chatgpt)
   - [Summary](#summary)
 
 ## Overview of AI Usage
