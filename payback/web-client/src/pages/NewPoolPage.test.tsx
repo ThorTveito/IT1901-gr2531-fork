@@ -19,7 +19,10 @@
  * --------------------------------------------------------------------------
  */
 
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import {
+  render, screen, fireEvent, waitFor, act,
+} from '@testing-library/react';
+
 import NewPoolPage from './NewPoolPage';
 
 // Mock the poolService
@@ -88,7 +91,7 @@ describe('NewPoolPage', () => {
       render(<NewPoolPage />);
 
       const poolNameInput = screen.getByLabelText(/pool name/i);
-      
+
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: 'Test Pool' } });
       });
@@ -101,7 +104,7 @@ describe('NewPoolPage', () => {
       render(<NewPoolPage />);
 
       const poolNameInput = screen.getByLabelText(/pool name/i);
-      
+
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: 'Pool-Name_123@#$' } });
       });
@@ -115,7 +118,7 @@ describe('NewPoolPage', () => {
 
       const longName = 'This Is A Very Long Pool Name That Tests UI Handling';
       const poolNameInput = screen.getByLabelText(/pool name/i);
-      
+
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: longName } });
       });
@@ -150,7 +153,7 @@ describe('NewPoolPage', () => {
       const addButton = screen.getByRole('button', { name: /add/i });
 
       const participants = ['Alice', 'Bob', 'Charlie'];
-      
+
       for (const name of participants) {
         await act(async () => {
           fireEvent.change(participantInput, { target: { value: name } });
@@ -158,7 +161,8 @@ describe('NewPoolPage', () => {
         });
       }
 
-      for (const name of participants) {
+
+      participants.forEach((name) => {
         expect(screen.getByText(name)).toBeInTheDocument();
       }
     });
@@ -471,7 +475,7 @@ describe('NewPoolPage', () => {
       await act(async () => {
         fireEvent.change(poolNameInput, { target: { value: 'Team Trip' } });
       });
-      
+
       for (const name of ['Alice', 'Bob', 'Charlie']) {
         await act(async () => {
           fireEvent.change(participantInput, { target: { value: name } });
@@ -500,7 +504,7 @@ describe('NewPoolPage', () => {
       render(<NewPoolPage />);
 
       const createButton = screen.getByRole('button', { name: /create pool/i });
-      
+
       await act(async () => {
         fireEvent.click(createButton);
       });
@@ -532,7 +536,7 @@ describe('NewPoolPage', () => {
     // Test: Handle server-side error
     it('should handle pool creation errors from server', async () => {
       const mockCreatePool = jest.fn().mockRejectedValue(
-        new Error('Server error')
+        new Error('Server error'),
       );
 
       (poolService.createPool as jest.Mock).mockImplementation(mockCreatePool);
@@ -562,7 +566,7 @@ describe('NewPoolPage', () => {
     // Test: Checks form state after failure
     it('should preserve form data when creation fails', async () => {
       const mockCreatePool = jest.fn().mockRejectedValue(
-        new Error('Server error')
+        new Error('Server error'),
       );
 
       (poolService.createPool as jest.Mock).mockImplementation(mockCreatePool);
@@ -758,7 +762,7 @@ describe('NewPoolPage', () => {
       await act(async () => {
         fireEvent.change(participantInput, { target: { value: 'Alice' } });
       });
-      
+
       await act(async () => {
         fireEvent.click(addButton);
         fireEvent.click(addButton);

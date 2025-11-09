@@ -13,8 +13,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-import persistence.FileHandler;
 import ui.services.NavigationService;
+import ui.services.api.PoolClient;
 
 /**
  * Controller for handling active pools display and management.
@@ -29,7 +29,8 @@ public class ActivePoolsController {
     
     // Navigation service
     private NavigationService navigationService;
-    
+    private PoolClient poolClient;
+
     /**
      * Sets the navigation service for this controller.
      */
@@ -42,16 +43,27 @@ public class ActivePoolsController {
      */
     public void loadAndDisplayActivePools() {
         try {
-            List<Pool> allPools = FileHandler.loadPools();
+            if (poolClient == null) {
+                System.err.println("PoolClient not injected — cannot load pools.");
+                return;
+            }
+            List<Pool> allPools = poolClient.getPools();  // ✅ REST call            
             List<Pool> activePools = allPools.stream()
-                .filter(pool -> pool. isActive())
-                .toList();
+                    .filter(Pool::isActive)
+                    .toList();
             displayPools(activePools);
         } catch (IOException e) {
             System.err.println("Error loading pools: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Loading pools interrupted: " + e.getMessage());
         }
     }
-    
+
+    public void setPoolClient(PoolClient poolClient) {
+        this.poolClient = poolClient;
+    }
+
     /**
      * Displays the given list of pools in the UI container.
      */

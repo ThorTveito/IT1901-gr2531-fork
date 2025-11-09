@@ -71,7 +71,7 @@ describe('poolService', () => {
         expect.objectContaining({
           mode: 'cors',
           credentials: 'omit',
-        })
+        }),
       );
       expect(result).toEqual(mockPools);
     });
@@ -85,7 +85,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.getAllPools()).rejects.toThrow(
-        'HTTP 500: Internal Server Error'
+        'HTTP 500: Internal Server Error',
       );
     });
 
@@ -149,7 +149,7 @@ describe('poolService', () => {
       });
 
       await expect(poolService.getPoolById('1')).rejects.toThrow(
-        'HTTP 404: Not Found'
+        'HTTP 404: Not Found',
       );
     });
   });
@@ -182,7 +182,7 @@ describe('poolService', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: 'New Pool', participants: ['Alice', 'Bob'] }),
-        })
+        }),
       );
       expect(result).toEqual(mockCreatedPool);
     });
@@ -195,7 +195,7 @@ describe('poolService', () => {
       });
 
       await expect(
-        poolService.createPool('Invalid Pool', [])
+        poolService.createPool('Invalid Pool', []),
       ).rejects.toThrow('Failed to create pool: 400');
     });
 
@@ -204,7 +204,7 @@ describe('poolService', () => {
       (fetch as jest.Mock).mockRejectedValueOnce(new Error('Network error'));
 
       await expect(
-        poolService.createPool('New Pool', ['Alice'])
+        poolService.createPool('New Pool', ['Alice']),
       ).rejects.toThrow('Network error');
     });
   });

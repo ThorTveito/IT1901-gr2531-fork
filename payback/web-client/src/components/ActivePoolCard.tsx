@@ -1,6 +1,6 @@
-import "../styles/poolhistorycard.css";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import '../styles/poolhistorycard.css';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface User {
     name: string;
@@ -35,78 +35,130 @@ interface ActivePoolCardProps {
 }
 
 export default function ActivePoolCard({ pool }: ActivePoolCardProps) {
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const handleCardClick = () => {
+    console.log('Card clicked! Pool ID:', pool.id);
+    navigate(`/pools/${pool.id}`);
+  };
 
-    const handleCardClick = () => {
-        console.log('Card clicked! Pool ID:', pool.id);
-        navigate(`/pools/${pool.id}`);
-    };
+  const [expandedSections, setExpandedSections] = useState({
+    participants: false,
+    expenses: false,
+  });
 
-    const [expandedSections, setExpandedSections] = useState({
-        participants: false,
-        expenses: false
-    });
+  const total = pool.expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
-    const total = pool.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const participantNames = pool.users.map((user) => user.name);
 
-    const participantNames = pool.users.map(user => user.name);
+  const toggleSection = (section: keyof typeof expandedSections, event: React.MouseEvent) => {
+    event.stopPropagation();
+    setExpandedSections((prev) => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
 
-    const toggleSection = (section: keyof typeof expandedSections, event: React.MouseEvent) => {
-        event.stopPropagation();
-        setExpandedSections(prev => ({
-            ...prev,
-            [section]: !prev[section]
-        }))
-    }
+  return (
+    <div
+      className="box"
+      onClick={handleCardClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleCardClick();
+        }
+      }}
+    >
+      <div className="box-header">
+        <h2>{pool.name}</h2>
+      </div>
 
-    return (
-        <div className="box" onClick={handleCardClick}>
-            <div className="box-header">
-                <h2>{pool.name}</h2>
+      <div className="box-participants">
+        <button
+          type="button"
+          onClick={(event) => toggleSection('participants', event)}
+          className="expandable-header"
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            padding: 0,
+            textAlign: 'left',
+            width: '100%',
+            fontSize: 'inherit',
+            fontWeight: 'bold',
+          }}
+        >
+          <span className="toggle-icon">
+            {expandedSections.participants ? '▼' : '▶'}
+          </span>
+          Participants (
+          {pool.users.length}
+          )
+        </button>
+        {expandedSections.participants && (
+        <ul className="expandable-content">
+          {participantNames.map((name, index) => (
+            <li key={pool.users[index].id}>{name}</li>
+          ))}
+        </ul>
+        )}
+      </div>
+
+      <div className="box-expenses">
+        <button
+          type="button"
+          onClick={(event) => toggleSection('expenses', event)}
+          className="expandable-header"
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            padding: 0,
+            textAlign: 'left',
+            width: '100%',
+            fontSize: 'inherit',
+            fontWeight: 'bold',
+          }}
+        >
+          <span className="toggle-icon">
+            {expandedSections.expenses ? '▼' : '▶'}
+          </span>
+          Expenses (
+          {pool.expenses.length}
+          )
+        </button>
+        {expandedSections.expenses && (
+        <div className="expandable-content">
+          {pool.expenses.map((expense) => (
+            <div key={expense.id} className="expense-item">
+              <span>
+                $
+                {expense.amount.toFixed(2)}
+                {' '}
+                (
+                {expense.name}
+                {' '}
+                paid by
+                {expense.paidBy.name}
+                )
+              </span>
             </div>
-            
-            <div className="box-participants">
-                <h3 onClick={(event) => toggleSection('participants', event)}
-                    className="expandable-header">
-                    <span className="toggle-icon">
-                        {expandedSections.participants ? '▼' : '▶'}
-                    </span>
-                    Participants ({pool.users.length})
-                </h3>
-                {expandedSections.participants && (
-                    <ul className="expandable-content">
-                        {participantNames.map((name, index) => (
-                            <li key={pool.users[index].id}>{name}</li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-            
-            <div className="box-expenses">
-                <h3 onClick={(event) => toggleSection('expenses', event)}
-                    className="expandable-header">
-                    <span className="toggle-icon">
-                        {expandedSections.expenses ? '▼' : '▶'}
-                    </span>
-                    Expenses ({pool.expenses.length})
-                </h3>
-                {expandedSections.expenses && (
-                    <div className="expandable-content">
-                        {pool.expenses.map(expense => (
-                            <div key={expense.id} className="expense-item">
-                                <span>${expense.amount.toFixed(2)} ({expense.name} paid by {expense.paidBy.name})</span>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            <div className="box-total">
-                <h3>Total Expenses</h3>
-                <p>${total.toFixed(2)}</p>
-            </div>
-            
+          ))}
         </div>
-    );
+        )}
+      </div>
+
+      <div className="box-total">
+        <h3>Total Expenses</h3>
+        <p>
+          $
+          {total.toFixed(2)}
+        </p>
+      </div>
+
+    </div>
+  );
 }
