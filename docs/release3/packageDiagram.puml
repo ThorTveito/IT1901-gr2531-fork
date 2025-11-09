@@ -1,4 +1,4 @@
-@startuml
+@startuml Payback - Package Diagram
 title Payback - Package Diagram
 
 package payback {
