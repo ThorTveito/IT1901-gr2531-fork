@@ -150,13 +150,11 @@ public class PoolsController {
           return ResponseEntity.notFound().build();
         }
 
-        pool.getTransactions().clear();
-
         Settler settler = new Settler(pool);
         ArrayList<Transaction> settlements = settler.settle();
 
         pool.setActive(false);
-        pool.getTransactions().addAll(settlements);
+        pool.setTransactions(settlements);
         poolService.update(pool);
 
         return ResponseEntity.ok(settlements);

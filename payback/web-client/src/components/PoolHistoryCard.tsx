@@ -124,6 +124,7 @@ export default function PoolHistoryCard({ pool }: PoolHistoryCardProps) {
                 {expense.name}
                 {' '}
                 paid by
+                {' '}
                 {expense.paidBy.name}
                 )
               </span>
@@ -165,6 +166,7 @@ export default function PoolHistoryCard({ pool }: PoolHistoryCardProps) {
                   {transaction.sender.name}
                   {' '}
                   →
+                  {' '}
                   {transaction.receiver.name}
                   : $
                   {transaction.amount.toFixed(2)}

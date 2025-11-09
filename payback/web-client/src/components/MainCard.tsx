@@ -16,21 +16,19 @@ export default function MainCard({ title, subTitle, route } : MainCardProps) {
   };
 
   return (
-    <button
-      type="button"
+    <div
       className="box"
       onClick={handleClick}
-      style={{
-        background: 'none',
-        border: 'none',
-        cursor: 'pointer',
-        padding: 0,
-        textAlign: 'left',
-        width: '100%',
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleClick();
+        }
       }}
+      role="button"
+      tabIndex={0}
     >
       <h2 className="box-title">{title}</h2>
       <p className="box-subtitle">{subTitle}</p>
-    </button>
+    </div>
   );
 }
