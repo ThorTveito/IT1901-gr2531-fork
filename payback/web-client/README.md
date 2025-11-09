@@ -60,19 +60,7 @@ web-client/
 - npm or yarn package manager
 - Payback REST API server running (default: `http://localhost:8080`)
 
-### Installation
-
-1. Navigate to the web-client directory:
-```bash
-cd payback/web-client
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-### Running the Application
+### Installing and running the Application
 
 **Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server-required-for-both-uis) in the root README.
 
