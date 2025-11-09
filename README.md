@@ -35,16 +35,16 @@ Click the button below to open the project directly in NTNU’s Eclipse Che inst
 
 - The project uses `devfile.yaml` to automatically configure the environment.
 
-- When running the project in in Eclipse Che, a ```.env``` file needs to be configured in the ```web-client``` folder.
-   - Under "endpoints" find the 8080-tcp link.
-  - In the ```.env``` file paste the following: ```REACT_APP_API_BASE_URL=<Your-link>```
-    - **IMPORTANT:** Eclipse might give you a HTTP link, make sure the link you put in is a HTTPs (secure) link.
+- When running the web client (React) in Eclipse Che, a `.env` file needs to be configured. See [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for detailed Eclipse Che setup instructions.
 
 ## Build and Run the Application
 
+PayBack offers two user interface options:
 
+### Backend Server (Required for both UIs)
 
-### 1. Running the backend server
+Both user interfaces require the Spring Boot REST API server to be running:
+
 ```bash
 cd payback
 mvn clean install -DskipTests
@@ -52,16 +52,15 @@ cd server
 mvn spring-boot:run
 ```
 
-### 2. Running the web client
+The server will start on [http://localhost:8080](http://localhost:8080)
 
-Start the React development server:
-```bash
-cd payback/web-client
-npm install
-npm start
-```
+### User Interface Options
 
-The application will open at [http://localhost:3000](http://localhost:3000)
+**Option 1: Web Client (React)** - Modern browser-based interface  
+See [web-client/README.md](payback/web-client/README.md) for setup and run instructions
+
+**Option 2: JavaFX Desktop Client** - Traditional desktop application  
+See [ui/README.md](payback/ui/README.md) for setup and run instructions
 
 ## Repository Structure
 
@@ -97,7 +96,7 @@ The application will open at [http://localhost:3000](http://localhost:3000)
 │   │   ├── data/
 │   │   ├── pom.xml
 │   │   └── src/
-│   ├── ui/                     # Old JavaFX App
+│   ├── ui/                     # JavaFX desktop client
 │   │   ├── pom.xml
 │   │   ├── README.md
 │   │   └── src/
