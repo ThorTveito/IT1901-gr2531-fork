@@ -34,7 +34,12 @@ Overall, Philip strengthened the project’s clarity, consistency, and maintaina
 
 ## Thor Tveito
 
-avsnitt (maks 200 ord)
+Thor Tveito has been a major contributor throughout the project. He has worked on infrastructure setup, full-stack development, documentation and code quality improvements. His work demonstrates technical leadership and attention to detail across all project phases.
+
+He has worked on configuring the development environment with devfile.yaml, and setting up comprehensive testing infrastructure including JavaFX headless testing with VNC server support. He led the migration from Java templates to the renamed "Payback" structure while ensuring all references remained consistent.
+
+He also worked on integration of the React frontend with Spring Boot REST API, implementing TypeScript interfaces, custom hooks (usePoolData), and comprehensive CORS configuration. He developed features including expense management UI with validation, pool retrieval endpoints (GET/PUT), and the complete PoolDetailsPage with participant management functionality.
+
 
 ## Vilde Erdal Kørner
 
