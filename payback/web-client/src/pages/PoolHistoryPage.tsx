@@ -20,16 +20,15 @@ export default function PoolHistoryPage() {
     return (
       <div className="page-container">
         <div className="error">
-          <p>
-            {' '}
-            Error:
-            {error}
-          </p>
+          <p>Error: {error}</p>
           <button type="button" onClick={refetch}>Try Again</button>
         </div>
       </div>
     );
   }
+
+  // Defensive coding: ensure inactivePools is always an array
+  const safeInactivePools = inactivePools || [];
 
   return (
     <>
@@ -38,17 +37,17 @@ export default function PoolHistoryPage() {
         <div>
           <p>
             Pool History Page (
-            {inactivePools.length}
+            {safeInactivePools.length}
             {' '}
             pools)
           </p>
           <button type="button" onClick={refetch}>Refresh</button>
         </div>
         <div>
-          {inactivePools.length === 0 ? (
+          {safeInactivePools.length === 0 ? (
             <p>No completed pools Found</p>
           ) : (
-            inactivePools.map((pool) => (
+            safeInactivePools.filter(pool => pool?.id).map((pool) => (
               <PoolHistoryCard key={pool.id} pool={pool} />
             ))
           )}

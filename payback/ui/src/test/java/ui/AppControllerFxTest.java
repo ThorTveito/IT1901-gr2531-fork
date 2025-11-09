@@ -22,10 +22,10 @@ import ui.services.NavigationService;
 /**
  * Test class for {@link AppControllerFx}.
  * 
- * <p>Tests UI components and navigation functionality in the Payback application using TestFX and JUnit 5.
+ * Tests UI components and navigation functionality in the Payback application using TestFX and JUnit 5.
  * Ensures correct behavior of the main application window, navigation service, and App class instantiation.
  */
-public class AppControllerFxTest extends ApplicationTest {
+class AppControllerFxTest extends ApplicationTest {
 
     private NavigationService navigationService;
 

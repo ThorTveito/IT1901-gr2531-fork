@@ -21,7 +21,7 @@ A React-based web application for managing shared expenses and settlements. This
 
 ## Project Structure
 
-```
+```bash
 web-client/
 ├── public/              # Static assets
 │   ├── index.html      # HTML template
@@ -65,16 +65,19 @@ web-client/
 **Prerequisites:** Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server-required-for-both-uis) in the root README.
 
 1. Navigate to the web-client directory:
+
 ```bash
 cd payback/web-client
 ```
 
 2. Install dependencies (first time only):
+
 ```bash
 npm install
 ```
 
 3. Start the development server:
+
 ```bash
 npm start
 ```
@@ -136,10 +139,51 @@ npm test -- --testPathPattern=ComponentName.test.tsx --watchAll=false
 npm test -- --watchAll=false
 ```
 
-Tests are written using:
-- Jest (test runner)
-- React Testing Library (component testing)
-- @testing-library/user-event (user interaction simulation)
+### Test Coverage
+
+The project maintains comprehensive test coverage across:
+
+- **Components**: ActivePoolCard, PoolHistoryCard, Header, MainCard
+- **Pages**: PoolDetailsPage, HomePage, ActivePoolsPage, etc.
+- **Services**: poolService API layer
+- **Custom Hooks**: usePoolData
+
+### Testing Technologies
+
+- **Jest** - Test runner and assertion library
+- **React Testing Library** - Component testing utilities
+- **@testing-library/user-event** - User interaction simulation
+- **@testing-library/jest-dom** - Custom Jest matchers for DOM testing
+
+### Troubleshooting Tests
+
+**Common Issues:**
+
+1. **"Cannot find module '@testing-library/react'"**
+
+   ```bash
+   npm install --save-dev @testing-library/react @testing-library/jest-dom @testing-library/user-event
+   ```
+
+2. **"Cannot find module 'react-router-dom'"**
+
+   ```bash
+   npm cache clean --force
+   rm -rf node_modules
+   npm install
+   ```
+
+3. **PowerShell execution policy errors (Windows)**
+   - Use Command Prompt (cmd) instead of PowerShell
+   - Or run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+**Clean Install:**
+
+```bash
+npm cache clean --force
+rm -rf node_modules
+npm install
+```
 
 
 ## Related Documentation
@@ -147,4 +191,3 @@ Tests are written using:
 - [Main Payback Documentation](../README.md)
 - [User Stories](../USER_STORIES.md)
 - [REST API Server](../server/README.md)
-

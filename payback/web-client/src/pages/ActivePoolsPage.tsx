@@ -21,15 +21,16 @@ export default function ActivePoolsPage() {
       <div className="page-container">
         <div className="error">
           <p>
-            {' '}
-            Error:
-            {error}
+            {`Error: ${error}`}
           </p>
           <button type="button" onClick={refetch}>Try Again</button>
         </div>
       </div>
     );
   }
+
+  // Defensive coding: ensure activePools is always an array
+  const safeActivePools = activePools || [];
 
   return (
     <>
@@ -38,17 +39,17 @@ export default function ActivePoolsPage() {
         <div>
           <p>
             Active Pools Page (
-            {activePools.length}
+            {safeActivePools.length}
             {' '}
             pools)
           </p>
           <button type="button" onClick={refetch}>Refresh</button>
         </div>
         <div>
-          {activePools.length === 0 ? (
+          {safeActivePools.length === 0 ? (
             <p>No active pools Found</p>
           ) : (
-            activePools.map((pool) => (
+            safeActivePools.filter(pool => pool?.id).map((pool) => (
               <ActivePoolCard key={pool.id} pool={pool} />
             ))
           )}

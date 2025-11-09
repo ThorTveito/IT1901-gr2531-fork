@@ -564,6 +564,94 @@ export default function PoolDetailsPage() {
               ))}
             </div>
 
+            <div className="expense-form">
+              <h2>Add New Expense</h2>
+              {addExpenseError && (
+                <div className="error-message">{addExpenseError}</div>
+              )}
+              <div className="expense-inputs">
+                    <div>
+                      <label htmlFor="expenseName">Name: </label>
+                      <input
+                        id="expenseName"
+                        name="expenseName"
+                        type="text"
+                        placeholder="e.g: concert tickets"
+                        value={newExpense.name}
+                        onChange={(e) => {
+                          setNewExpense((prev) => ({ ...prev, name: e.target.value }));
+                          if (addExpenseError) setAddExpenseError("");
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="expenseAmount">Amount</label>
+                      <input
+                        id="expenseAmount"
+                        name="expenseAmount"
+                        type="number"
+                        placeholder="e.g: 1700"
+                        step="0.01"
+                        value={newExpense.amount}
+                        onChange={(e) => {
+                          setNewExpense((prev) => ({
+                            ...prev,
+                            amount: e.target.value,
+                          }));
+                          if (addExpenseError) setAddExpenseError("");
+                        }}
+                      />
+                    </div>
+                  </div>
+
+              <div className="paid-by-section">
+                <label htmlFor="expense-payer-edit">
+                  Paid by:
+                  <select
+                    id="expense-payer-edit"
+                    value={newExpense.paidById}
+                    onChange={(e) => {
+                      setNewExpense((prev) => ({
+                        ...prev,
+                        paidById: e.target.value,
+                      }));
+                      if (addExpenseError) setAddExpenseError('');
+                    }}
+                  >
+                    <option value="">Select payer</option>
+                    {editForm.users.map((user) => (
+                      <option key={user.id} value={user.id}>
+                        {user.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="participants-section">
+                <div className="section-label" role="group" aria-label="Split between">
+                  Split between:
+                </div>
+                {editForm.users.map((user) => (
+                  <div key={user.id} className="participant-checkbox">
+                    <input
+                      type="checkbox"
+                      id={`participant-edit-${user.id}`}
+                      checked={newExpense.participantIds.includes(user.id)}
+                      onChange={() => toggleParticipant(user.id)}
+                    />
+                    <label htmlFor={`participant-edit-${user.id}`}>
+                      {user.name}
+                    </label>
+                  </div>
+                ))}
+              </div>
+
+              <button type="button" onClick={addExpense} className="add-btn">
+                + Add Expense
+              </button>
+            </div>
+
             <div className="total-section">
               <h2>
                 Total: $
