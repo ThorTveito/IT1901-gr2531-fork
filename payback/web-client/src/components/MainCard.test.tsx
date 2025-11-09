@@ -163,16 +163,28 @@ describe('MainCard', () => {
       expect(card).toBeInTheDocument();
     });
 
-    // Test: Verify Enter key press does NOT trigger navigation (keyboard navigation not implemented)
-    it('should not navigate on Enter key press (keyboard navigation not implemented)', () => {
+    // Test: Verify Enter key press triggers navigation (keyboard navigation implemented)
+    it('should navigate on Enter key press', () => {
       const { container } = renderMainCard({ route: '/keyboard-test' });
       
       const card = getMainCard(container);
       fireEvent.keyDown(card, { key: 'Enter', code: 'Enter' });
       
-      // Component does not implement keyboard navigation - only onClick works
-      expect(mockNavigate).not.toHaveBeenCalled();
-      expect(card).toBeInTheDocument();
+      // Component implements keyboard navigation - both onClick and onKeyDown work
+      expect(mockNavigate).toHaveBeenCalledWith('/keyboard-test');
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
+    });
+
+    // Test: Verify Space key press triggers navigation (keyboard navigation implemented)
+    it('should navigate on Space key press', () => {
+      const { container } = renderMainCard({ route: '/space-test' });
+      
+      const card = getMainCard(container);
+      fireEvent.keyDown(card, { key: ' ', code: 'Space' });
+      
+      // Component implements keyboard navigation with space key
+      expect(mockNavigate).toHaveBeenCalledWith('/space-test');
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
     });
 
     // Test: Verify card title uses proper semantic heading structure
