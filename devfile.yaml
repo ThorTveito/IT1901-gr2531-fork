@@ -1,79 +1,31 @@
 schemaVersion: 2.1.0
 metadata:
-  name: payback-app
+  name: javafx-template
 components:
-  - name: payback-app
+  - name: javafx-template
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
-      env:
-        - name: DISPLAY
-          value: ":0"
-        - name: VNC_RESOLUTION
-          value: "1024x768"
-        - name: VNC_PASSWORD
-          value: "vncpassword"
       endpoints:
         - exposure: public
           name: desktop-ui-6080
           protocol: https
           targetPort: 6080
-          attributes:
-            type: vnc
-            discoverable: "true"
         - exposure: public
           name: 8080-tcp
-          protocol: https
+          protocol: http
           targetPort: 8080
-        - exposure: public
-          name: 3000-tcp
-          protocol: https
-          targetPort: 3000
       mountSources: true
-      command:
-        - /bin/bash
-        - "-c"
-        - exec tail -f /dev/null
-events:
-  postStart:
-    - install-node
-    - start-vnc
 commands:
-  - id: install-node
+  - id: install-npm
     exec:
-      label: "Install Node.js and npm"
-      component: payback-app
+      label: "Install npm dependencies"
+      component: javafx-template
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        sudo apt-get update -y
-        sudo apt-get install -y nodejs npm
-        sudo ln -sf /usr/bin/nodejs /usr/bin/node
-        echo "Node version: $(node --version)"
-        echo "npm version: $(npm --version)"
-        echo "Node and npm installed!"
-  - id: start-vnc
-    exec:
-      label: "Start VNC Server"
-      component: payback-app
-      workingDir: ${PROJECT_SOURCE}
-      commandLine: |
-        sudo apt-get update -y
-        sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
-        export DISPLAY=:0
-        nohup Xvfb :0 -screen 0 1024x768x16 > /tmp/xvfb.log 2>&1 &
-        sleep 1
-        nohup x11vnc -display :0 -nopw -forever -rfbport 5900 > /tmp/x11vnc.log 2>&1 &
-        sleep 1
-        nohup fluxbox > /tmp/fluxbox.log 2>&1 &
-        sleep 1
-        nohup websockify --web=/usr/share/novnc/ 6080 localhost:5900 > /tmp/websockify.log 2>&1 &
-        sleep 1
-        echo "✅ noVNC available at /vnc.html"
-  - id: test-javafx
-    exec:
-      label: "Run PayBack JavaFX Tests with Display"
-      component: payback-app
-      workingDir: ${PROJECT_SOURCE}
-      commandLine: |
-        export DISPLAY=:0
-        cd payback && mvn test
+        if [ -f "package.json" ]; then
+          npm install
+          echo "npm dependencies installed"
+        else
+          echo "No package.json found, skipping npm install"
+        fi
