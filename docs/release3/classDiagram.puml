@@ -138,23 +138,4 @@ PoolsController --> PoolService : uses
 PoolService ..> FileHandler : uses
 PoolService ..> Settler : uses
 PoolService ..> Pool : manages
-' ----------------------
-' Notes
-' ----------------------
-note left of Pool
-  Central aggregate root that
-  contains all users, expenses,
-  and settlement transactions
-end note
-note bottom of FileHandler
-  Uses Jackson ObjectMapper
-  for JSON serialization to
-  Active_pools.json
-end note
-note top of Settler
-  Implements greedy algorithm
-  to minimize number of
-  transactions needed for
-  settlement
-end note
-@enduml
+@endu
