@@ -24,7 +24,7 @@ import ui.services.NavigationService;
 /**
  * Tests the main menu UI components and basic interactions.
  */
-public class MainViewControllerTest extends ApplicationTest {
+class MainViewControllerTest extends ApplicationTest {
     
     private MainViewController controller;
     
