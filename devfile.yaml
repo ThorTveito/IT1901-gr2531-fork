@@ -6,6 +6,9 @@ components:
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
+      env:
+        - name: DISPLAY
+          value: ":0"
       endpoints:
         - exposure: public
           name: desktop-ui-6080
@@ -45,7 +48,7 @@ commands:
         echo "npm dependencies installed"
         
         # Install and start VNC
-        echo "🖥Installing VNC components..."
+        echo "Installing VNC components..."
         sudo apt-get install -y novnc websockify x11vnc xvfb fluxbox
         
         echo "Starting VNC server..."
@@ -62,3 +65,12 @@ commands:
         echo "Environment setup complete!"
         echo "Node.js and npm installed"
         echo "VNC started - access at /vnc.html on port 6080"
+  
+  - id: run-javafx
+    exec:
+      label: "Run JavaFX Application"
+      component: payback-app
+      workingDir: ${PROJECT_SOURCE}/payback/ui
+      commandLine: |
+        export DISPLAY=:0
+        mvn javafx:run
