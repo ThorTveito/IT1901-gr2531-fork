@@ -38,7 +38,11 @@ avsnitt (maks 200 ord)
 
 ## Vilde Erdal Kørner
 
-avsnitt (maks 200 ord)
+Vilde has contributed in both independent and collaborative work throughout the PayBack project, contributing significantly to documentation, architecture, testing, and frontend development. During the project, Vilde enhanced the README with comprehensive app descriptions and user stories, and developed core entity classes (User, Pool, Expense) that became the architectural foundation of the expense tracking system.
+
+During the project, Vilde's contributions expanded into collaborative frontend development. She co-authored the architecture documentation, adding detailed MVC pattern explanations and UML class diagrams. She helped implement the pool creation service with API integration, establishing communication between the web-client and backend server. A major contribution was the pool details UX improvement, which added participant validation, auto-save functionality, improved expense management, and replaced emoji icons with professional Lucide React icons. 
+
+She also authored the teamwork reflection document and collaborated on refining user stories. In addition, Vilde created the class diagram and the sequence diagram, documenting the pool creation flow and updated TransactionTest to properly handle exception scenarios. Overall, Vilde’s contributions demonstrate a balanced focus on technical quality, documentation, and user experience.
 
 ## Joel Tom Erlandsson
 
