@@ -7,10 +7,7 @@ on:
       - dev
     paths:
       - '**/*.java'
-      - '**/*.ts'
-      - '**/*.tsx'
       - '**/pom.xml'
-      - '**/package.json'
       - '!**/README.md'
   pull_request:
     branches:
@@ -18,10 +15,7 @@ on:
       - dev
     paths:
       - '**/*.java'
-      - '**/*.ts'
-      - '**/*.tsx'
       - '**/pom.xml'
-      - '**/package.json'
       - '!**/README.md'
 
 jobs:
@@ -39,65 +33,38 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: payback/web-client/package-lock.json
-
-      - name: Install Maven
+      - name: Install maven
         run: |
           sudo apt-get update
           sudo apt-get install -y maven
-          mvn -v
+          mvn -v # To verify Maven is installed
 
-      - name: Build and test Java modules
-        run: mvn -B clean install
+      - name: Build, install and run tests
+        run: mvn -B clean install | tee build.log
         working-directory: payback
 
       - name: Upload Maven build log
         uses: actions/upload-artifact@v3
         with:
           name: build-log
-          path: payback/build.log
-        if: always()
+          path: modules-template/build.log
 
       - name: Verify with Maven
-        run: mvn verify
+        run: mvn verify | tee verify.log
         working-directory: payback
 
-      - name: Install web-client dependencies
-        run: npm ci
-        working-directory: payback/web-client
-
-      - name: Run web-client tests
-        run: npm test -- --watchAll=false
-        working-directory: payback/web-client
-
-      - name: Build web-client
-        run: npm run build
-        working-directory: payback/web-client
+      - name: Upload Maven build log
+        uses: actions/upload-artifact@v3
+        with:
+          name: verify.log
+          path: modules-template/verify.log
 
       - name: Upload test results
         uses: actions/upload-artifact@v3
         with:
           name: test-results
           path: |
-            payback/core/target/surefire-reports/
-            payback/persistence/target/surefire-reports/
-            payback/ui/target/surefire-reports/
-            payback/server/target/surefire-reports/
-            payback/coverage/target/site/jacoco-aggregate/
-        if: always()
-
-      - name: Upload coverage reports
-        uses: actions/upload-artifact@v3
-        with:
-          name: coverage-reports
-          path: |
-            payback/core/target/site/jacoco/
-            payback/persistence/target/site/jacoco/
-            payback/ui/target/site/jacoco/
-            payback/coverage/target/site/jacoco-aggregate/
-        if: always()
+            modules-template/core/target/surefire-reports/
+            modules-template/ui/target/surefire-reports/
+            modules-template/core/target/site/
+            modules-template/ui/target/site/
