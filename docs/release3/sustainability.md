@@ -30,12 +30,11 @@ The digital nature of PayBack eliminates the need for paper-based expense tracki
 Our current implementation uses plain JSON file storage (`Active_pools.json`) with significant sustainability drawbacks:
 
 - **Full File Rewrites**: Every update requires reading the entire file, deserializing all pools, modifying one entry, and rewriting the complete file. This is computationally wasteful.
-- **No Indexing**: Linear search through all pools for every operation (O(n) complexity).
+- **No Indexing**: Linear search through all pools for every operation
 - **Memory Inefficiency**: Loading all pools into memory regardless of actual query needs.
-- **Storage Bloat**: Pretty-printed JSON with indentation increases file size by approximately 30-40%.
 - **No Compression**: Text-based storage without compression wastes disk space and I/O bandwidth.
 
-**Recommendation**: Migrate to a proper database system (PostgreSQL, MongoDB, or SQLite) which would provide:
+**Suggestions for improvement**: Migrate to a proper database system (PostgreSQL, MongoDB, or SQLite) which would provide:
 - Partial updates without full data reloads
 - Connection pooling to reduce overhead
 - Compressed storage
@@ -46,17 +45,7 @@ The web client makes separate HTTP requests for each operation without:
 - Request batching or multiplexing
 - Client-side caching strategies
 
-**Recommendation**: Implement request batching, client-side caching with proper invalidation.
-
-**4. No Energy Monitoring**
-
-We have no metrics or monitoring for:
-- Server CPU/memory usage per request
-- Database query performance
-- API response times
-- Energy consumption patterns
-
-**Recommendation**: Implement application performance monitoring (APM) to identify and optimize energy-intensive operations.
+**Suggestions for improvement**: Implement request batching, client-side caching with proper invalidation.
 
 ## Economic Sustainability
 
