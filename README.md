@@ -102,7 +102,7 @@ graph TB
         User["User"]
         Expense["Expense"]
         Transaction["Transaction"]
-        Settler["Settler Algorithm"]
+        Settler["Settler"]
     end
     
     subgraph Data["Data Access Layer"]
@@ -125,10 +125,10 @@ graph TB
     Persistence --> FileHandler
     FileHandler --> Storage
     
-    style Presentation fill:#e1f5ff
-    style Application fill:#fff4e1
-    style Business fill:#e8f5e9
-    style Data fill:#f3e5f5
+    style Presentation fill:#e1f5ff,color:#000000
+    style Application fill:#fff4e1,color:#000000
+    style Business fill:#e8f5e9,color:#000000
+    style Data fill:#f3e5f5,color:#000000
 ```
 
 **Architecture Layers:**
@@ -152,14 +152,6 @@ graph TB
    - JSON-based persistence using Jackson
    - FileHandler manages serialization/deserialization
    - Data stored in `Active_pools.json`
-
-**Key Design Patterns:**
-- **RESTful API** - Resource-oriented endpoints with JSON communication
-- **Dependency Inversion** - Core module has no knowledge of persistence or UI
-- **MVC Pattern** - Clear separation in JavaFX UI
-- **Component-Based** - React uses reusable components
-- **Repository Pattern** - Data access abstraction in persistence layer
-
 
 ## Documentation
 
