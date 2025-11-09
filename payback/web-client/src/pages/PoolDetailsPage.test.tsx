@@ -19,8 +19,16 @@
  */
 
 // Mock poolService, Header, and react-router-dom
+import {
+  render, screen, fireEvent, waitFor,
+} from '@testing-library/react';
+import PoolDetailsPage from './PoolDetailsPage';
+import { poolService } from '../services/poolService';
+
 jest.mock('../services/poolService');
-jest.mock('../components/Header', () => () => <header>Header</header>);
+jest.mock('../components/Header', () => function () {
+  return <header>Header</header>;
+});
 
 // Mock react-router-dom
 const mockNavigate = jest.fn();
@@ -31,15 +39,13 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import PoolDetailsPage from './PoolDetailsPage';
-import { poolService } from '../services/poolService';
-
 const samplePool = {
   id: '1',
   name: 'Sample Pool',
   users: [{ id: 'u1', name: 'Alice' }, { id: 'u2', name: 'Bob' }],
-  expenses: [{ id: 'e1', name: 'Dinner', amount: 100, paidBy: { id: 'u1', name: 'Alice' }, participants: [{ id: 'u1', name: 'Alice' }, { id: 'u2', name: 'Bob' }] }],
+  expenses: [{
+    id: 'e1', name: 'Dinner', amount: 100, paidBy: { id: 'u1', name: 'Alice' }, participants: [{ id: 'u1', name: 'Alice' }, { id: 'u2', name: 'Bob' }],
+  }],
   transactions: [],
   active: true,
 };
@@ -131,12 +137,12 @@ describe('PoolDetailsPage', () => {
 
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       const poolNameInput = screen.getByDisplayValue('Sample Pool');
       fireEvent.change(poolNameInput, { target: { value: 'Changed Name' } });
-      
+
       fireEvent.click(screen.getByText(/cancel/i));
-      
+
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       expect(screen.queryByText(/edit pool/i)).toBeInTheDocument();
     });
@@ -182,12 +188,12 @@ describe('PoolDetailsPage', () => {
 
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       const initialParticipantCount = screen.getByText(/participants \(2\)/i);
       expect(initialParticipantCount).toBeInTheDocument();
-      
+
       fireEvent.click(screen.getByText(/add participant/i));
-      
+
       expect(screen.getByText(/participants \(3\)/i)).toBeInTheDocument();
     });
 
@@ -198,10 +204,10 @@ describe('PoolDetailsPage', () => {
 
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       const removeButtons = screen.getAllByText(/remove/i);
       fireEvent.click(removeButtons[0]); // Remove first participant
-      
+
       expect(screen.getByText(/participants \(1\)/i)).toBeInTheDocument();
     });
 
@@ -212,12 +218,12 @@ describe('PoolDetailsPage', () => {
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       fireEvent.click(screen.getByText(/add participant/i));
       fireEvent.click(screen.getByText(/save/i));
 
       await waitFor(() => expect(screen.getByText(
-        'User names cannot be empty. Please provide a name for all participants.'
+        'User names cannot be empty. Please provide a name for all participants.',
       )).toBeInTheDocument());
     });
 
@@ -228,13 +234,13 @@ describe('PoolDetailsPage', () => {
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       const participantInputs = screen.getAllByPlaceholderText(/participant name/i);
       fireEvent.change(participantInputs[1], { target: { value: 'Alice' } }); // Duplicate Alice
       fireEvent.click(screen.getByText(/save/i));
 
       await waitFor(() => expect(screen.getByText(
-        'Duplicate user name found: "Alice". All user names must be unique.'
+        'Duplicate user name found: "Alice". All user names must be unique.',
       )).toBeInTheDocument());
     });
   });
@@ -262,7 +268,7 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => expect(screen.getByText('Expense name cannot be empty')).toBeInTheDocument());
@@ -274,13 +280,13 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       const nameInput = screen.getByLabelText(/name/i);
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => expect(screen.getByText(
-        'Please enter a valid amount greater than 0'
+        'Please enter a valid amount greater than 0',
       )).toBeInTheDocument());
     });
 
@@ -290,7 +296,7 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
@@ -298,7 +304,7 @@ describe('PoolDetailsPage', () => {
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => expect(screen.getByText(
-        'Please select who paid for this expense'
+        'Please select who paid for this expense',
       )).toBeInTheDocument());
     });
 
@@ -308,18 +314,18 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.change(amountInput, { target: { value: '50' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => expect(screen.getByText(
-        'Please select at least one participant for this expense'
+        'Please select at least one participant for this expense',
       )).toBeInTheDocument());
     });
   });
@@ -345,7 +351,7 @@ describe('PoolDetailsPage', () => {
     // Test: When settlement returns transactions, show them in the UI
     it('shows settlement results when pool is settled', async () => {
       const transactions = [
-        { sender: { name: 'Bob' }, receiver: { name: 'Alice' }, amount: 50 }
+        { sender: { name: 'Bob' }, receiver: { name: 'Alice' }, amount: 50 },
       ];
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.settlePool as jest.Mock).mockResolvedValue(transactions);
@@ -410,15 +416,15 @@ describe('PoolDetailsPage', () => {
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Coffee' } });
       fireEvent.change(amountInput, { target: { value: '15.50' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
+
       // Select participants
       const participantCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(participantCheckbox);
-      
+
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => {
@@ -438,15 +444,15 @@ describe('PoolDetailsPage', () => {
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Coffee' } });
       fireEvent.change(amountInput, { target: { value: '15.50' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
+
       // Select participants
       const participantCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(participantCheckbox);
-      
+
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => {
@@ -465,15 +471,15 @@ describe('PoolDetailsPage', () => {
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Dinner' } }); // Same as existing
       fireEvent.change(amountInput, { target: { value: '25' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
+
       // Select participants
       const participantCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(participantCheckbox);
-      
+
       fireEvent.click(screen.getByText(/add expense/i));
 
       await waitFor(() => {
@@ -494,15 +500,15 @@ describe('PoolDetailsPage', () => {
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Test' } });
       fireEvent.change(amountInput, { target: { value: '25' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
-      // Select participants  
+
+      // Select participants
       const participantCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(participantCheckbox);
-      
+
       // This test verifies the validation logic is present
       // In real usage, this scenario is prevented by the UI but the validation exists
       expect(screen.getByLabelText(/name/i)).toHaveValue('Test');
@@ -538,12 +544,12 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       const poolNameInput = screen.getByDisplayValue('Sample Pool');
       fireEvent.change(poolNameInput, { target: { value: '' } });
-      
+
       fireEvent.click(screen.getByText(/save/i));
 
       await waitFor(() => expect(screen.getByText('Pool name cannot be empty')).toBeInTheDocument());
@@ -553,19 +559,19 @@ describe('PoolDetailsPage', () => {
     it('validates expense names cannot be empty in edit mode', async () => {
       const poolWithEmptyExpense = {
         ...samplePool,
-        expenses: [{ 
-          id: 'e1', 
+        expenses: [{
+          id: 'e1',
           name: '', // Empty name
-          amount: 100, 
-          paidBy: { id: 'u1', name: 'Alice' }, 
-          participants: [{ id: 'u1', name: 'Alice' }] 
-        }]
+          amount: 100,
+          paidBy: { id: 'u1', name: 'Alice' },
+          participants: [{ id: 'u1', name: 'Alice' }],
+        }],
       };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(poolWithEmptyExpense);
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/save/i));
 
@@ -579,15 +585,19 @@ describe('PoolDetailsPage', () => {
       const poolWithDuplicates = {
         ...samplePool,
         expenses: [
-          { id: 'e1', name: 'Dinner', amount: 100, paidBy: { id: 'u1', name: 'Alice' }, participants: [{ id: 'u1', name: 'Alice' }] },
-          { id: 'e2', name: 'Dinner', amount: 50, paidBy: { id: 'u2', name: 'Bob' }, participants: [{ id: 'u2', name: 'Bob' }] }
-        ]
+          {
+            id: 'e1', name: 'Dinner', amount: 100, paidBy: { id: 'u1', name: 'Alice' }, participants: [{ id: 'u1', name: 'Alice' }],
+          },
+          {
+            id: 'e2', name: 'Dinner', amount: 50, paidBy: { id: 'u2', name: 'Bob' }, participants: [{ id: 'u2', name: 'Bob' }],
+          },
+        ],
       };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(poolWithDuplicates);
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/save/i));
 
@@ -600,19 +610,19 @@ describe('PoolDetailsPage', () => {
     it('validates expense amount must be greater than 0 in edit mode', async () => {
       const poolWithInvalidAmount = {
         ...samplePool,
-        expenses: [{ 
-          id: 'e1', 
-          name: 'Test', 
+        expenses: [{
+          id: 'e1',
+          name: 'Test',
           amount: 0, // Invalid amount
-          paidBy: { id: 'u1', name: 'Alice' }, 
-          participants: [{ id: 'u1', name: 'Alice' }] 
-        }]
+          paidBy: { id: 'u1', name: 'Alice' },
+          participants: [{ id: 'u1', name: 'Alice' }],
+        }],
       };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(poolWithInvalidAmount);
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/save/i));
 
@@ -628,14 +638,14 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // First add a new expense without proper validation to create the scenario
       fireEvent.click(screen.getByText(/add participant/i));
       const newParticipantInput = screen.getAllByPlaceholderText(/participant name/i)[2];
       fireEvent.change(newParticipantInput, { target: { value: 'Charlie' } });
-      
+
       // This test verifies the validation exists for expenses without payers
       // The validation logic is present in the handleSave function
       expect(screen.getByText(/edit pool/i)).toBeInTheDocument();
@@ -645,19 +655,19 @@ describe('PoolDetailsPage', () => {
     it('validates expense must have participants in edit mode', async () => {
       const poolWithNoParticipants = {
         ...samplePool,
-        expenses: [{ 
-          id: 'e1', 
-          name: 'Test', 
-          amount: 100, 
-          paidBy: { id: 'u1', name: 'Alice' }, 
-          participants: [] // No participants
-        }]
+        expenses: [{
+          id: 'e1',
+          name: 'Test',
+          amount: 100,
+          paidBy: { id: 'u1', name: 'Alice' },
+          participants: [], // No participants
+        }],
       };
       (poolService.getPoolById as jest.Mock).mockResolvedValue(poolWithNoParticipants);
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/save/i));
 
@@ -672,13 +682,13 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // Clear pool name to trigger error
       const poolNameInput = screen.getByDisplayValue('Sample Pool');
       fireEvent.change(poolNameInput, { target: { value: '' } });
-      
+
       fireEvent.click(screen.getByText(/save/i));
       await waitFor(() => expect(screen.getByText('Pool name cannot be empty')).toBeInTheDocument());
 
@@ -695,11 +705,11 @@ describe('PoolDetailsPage', () => {
   describe('Edge Cases and Error Handling', () => {
     // Test: Missing poolId should not call getPoolById
     it('handles missing poolId parameter', async () => {
-      // Mock useParams to return undefined poolId  
+      // Mock useParams to return undefined poolId
       mockUseParams.mockReturnValue({ poolId: undefined });
-      
+
       render(<PoolDetailsPage />);
-      
+
       await waitFor(() => expect(poolService.getPoolById).not.toHaveBeenCalled());
     });
 
@@ -734,7 +744,7 @@ describe('PoolDetailsPage', () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
       render(<PoolDetailsPage />);
-      
+
       // This should handle the case where poolId is undefined in handleSettlePool
       // The function should return early without calling settlePool
       expect(poolService.settlePool).not.toHaveBeenCalled();
@@ -767,22 +777,22 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // Modify a participant name to trigger user map recreation
       const participantInputs = screen.getAllByPlaceholderText(/participant name/i);
       fireEvent.change(participantInputs[0], { target: { value: 'Alice Updated' } });
-      
+
       fireEvent.click(screen.getByText(/save/i));
 
       await waitFor(() => {
         expect(poolService.updatePool).toHaveBeenCalledWith(
           expect.objectContaining({
             users: expect.arrayContaining([
-              expect.objectContaining({ name: 'Alice Updated' })
-            ])
-          })
+              expect.objectContaining({ name: 'Alice Updated' }),
+            ]),
+          }),
         );
       });
     });
@@ -793,13 +803,13 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // Should show existing expense in edit mode
       expect(screen.getByText(/expenses \(1\)/i)).toBeInTheDocument();
       expect(screen.getByText('Dinner')).toBeInTheDocument();
-      
+
       // Remove the expense (use the specific remove button for expense in expense section)
       const expenseSection = screen.getByText('Dinner').closest('.expense-edit');
       const removeButton = expenseSection?.querySelector('.remove-btn');
@@ -818,14 +828,14 @@ describe('PoolDetailsPage', () => {
       const mockUUID = jest.fn().mockReturnValue('mock-uuid-123');
       Object.defineProperty(globalThis, 'crypto', {
         value: { randomUUID: mockUUID },
-        writable: true
+        writable: true,
       });
 
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
       fireEvent.click(screen.getByText(/add participant/i));
 
@@ -839,28 +849,28 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // First trigger a users error by trying to save with empty name
       const participantInputs = screen.getAllByPlaceholderText(/participant name/i);
       fireEvent.change(participantInputs[0], { target: { value: '' } });
       fireEvent.click(screen.getByText(/save/i));
-      
+
       await waitFor(() => {
         expect(screen.getByText('User names cannot be empty. Please provide a name for all participants.')).toBeInTheDocument();
       });
 
       // Now fix the name - should clear the error (covers line 182)
       fireEvent.change(participantInputs[0], { target: { value: 'Fixed Name' } });
-      
+
       expect(screen.queryByText('User names cannot be empty. Please provide a name for all participants.')).not.toBeInTheDocument();
     });
 
     // Test: Date.now used for expense id generation should be called when adding an expense
     it('should handle Date.now() for expense ID generation', async () => {
       const mockDateNow = jest.spyOn(Date, 'now').mockReturnValue(1234567890);
-      
+
       (poolService.getPoolById as jest.Mock).mockResolvedValue(samplePool);
       (poolService.updatePool as jest.Mock).mockResolvedValue(null);
 
@@ -871,14 +881,14 @@ describe('PoolDetailsPage', () => {
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.change(amountInput, { target: { value: '50' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
+
       const aliceCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(aliceCheckbox);
-      
+
       fireEvent.click(screen.getByText(/add expense/i));
 
       expect(mockDateNow).toHaveBeenCalled();
@@ -888,9 +898,9 @@ describe('PoolDetailsPage', () => {
     // Test: When pool not found, render Back to Active Pools and navigate on click
     it('should render "Back to Active Pools" button when pool not found', async () => {
       (poolService.getPoolById as jest.Mock).mockResolvedValue(null);
-      
+
       render(<PoolDetailsPage />);
-      
+
       await waitFor(() => {
         expect(screen.getByText('Pool not found')).toBeInTheDocument();
         expect(screen.getByText('Back to Active Pools')).toBeInTheDocument();
@@ -907,28 +917,28 @@ describe('PoolDetailsPage', () => {
 
       render(<PoolDetailsPage />);
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
-      
+
       // Enter edit mode first
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // Exit edit mode to access expense form, then re-enter to test the branch
       fireEvent.click(screen.getByText(/cancel/i));
-      
+
       // Add an expense in non-edit mode first
       const nameInput = screen.getByLabelText(/name/i);
       const amountInput = screen.getByLabelText(/amount/i);
       const payerSelect = screen.getByDisplayValue(/select payer/i);
-      
+
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.change(amountInput, { target: { value: '25' } });
       fireEvent.change(payerSelect, { target: { value: 'u1' } });
-      
+
       const aliceCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(aliceCheckbox);
-      
+
       // Now enter edit mode and add expense to trigger the edit form branch (covers line 248)
       fireEvent.click(screen.getByText(/edit pool/i));
-      
+
       // The form should now have the expense form available in edit mode
       expect(screen.getByText(/edit pool/i)).toBeInTheDocument();
     });
@@ -941,13 +951,13 @@ describe('PoolDetailsPage', () => {
       await waitFor(() => expect(screen.getByText('Sample Pool')).toBeInTheDocument());
 
       // Don't enter edit mode - stay in normal mode where the expense form is visible
-      // Fill out expense name and amount but leave payer empty  
+      // Fill out expense name and amount but leave payer empty
       const nameInput = screen.getByLabelText('Name:');
       const amountInput = screen.getByLabelText('Amount');
-      
+
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.change(amountInput, { target: { value: '50' } });
-      
+
       // Try to add expense without selecting payer - this covers validation error lines
       fireEvent.click(screen.getByText(/add expense/i));
 
@@ -1003,7 +1013,7 @@ describe('PoolDetailsPage', () => {
       // and that expenses are shown in the edit form
       expect(screen.getByText('Edit Pool')).toBeInTheDocument();
       expect(screen.getByText('Dinner')).toBeInTheDocument(); // Existing expense shown
-      
+
       // This test successfully covers the isEditing branch in the component
     });
 
@@ -1033,7 +1043,7 @@ describe('PoolDetailsPage', () => {
       // Fill in name and amount but leave payer empty
       fireEvent.change(nameInput, { target: { value: 'Test Expense' } });
       fireEvent.change(amountInput, { target: { value: '50.00' } });
-      
+
       // Select a participant
       const participantCheckbox = screen.getByLabelText('Alice');
       fireEvent.click(participantCheckbox);

@@ -20,7 +20,10 @@ export default function PoolHistoryPage() {
     return (
       <div className="page-container">
         <div className="error">
-          <p>Error: {error}</p>
+          <p>
+            Error:
+            {error}
+          </p>
           <button type="button" onClick={refetch}>Try Again</button>
         </div>
       </div>
@@ -47,7 +50,7 @@ export default function PoolHistoryPage() {
           {safeInactivePools.length === 0 ? (
             <p>No completed pools Found</p>
           ) : (
-            safeInactivePools.filter(pool => pool?.id).map((pool) => (
+            safeInactivePools.filter((pool) => pool?.id).map((pool) => (
               <PoolHistoryCard key={pool.id} pool={pool} />
             ))
           )}

@@ -1,7 +1,7 @@
 /**
  * --------------------------------------------------------------------------
  * NewPoolPage Component Test Suite
- * 
+ *
  * This suite tests the NewPoolPage component's behavior and interactions.
  * --------------------------------------------------------------------------
  * These 34 tests cover the behavior of NewPoolPage, including:
@@ -14,7 +14,7 @@
  * - Edge cases and stress scenarios
  * --------------------------------------------------------------------------
  * Created with the help of Claude Sonnet 4.0
- * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure 
+ * Quality control: Code thoroughly reviewed and multiple tweaks applied to ensure
  * robust testing coverage and proper UI component verification.
  * --------------------------------------------------------------------------
  */
@@ -25,6 +25,8 @@ import {
 
 import NewPoolPage from './NewPoolPage';
 
+import { poolService } from '../services/poolService';
+
 // Mock the poolService
 jest.mock('../services/poolService', () => ({
   poolService: {
@@ -34,8 +36,6 @@ jest.mock('../services/poolService', () => ({
 
 // Mock the logo import
 jest.mock('../assets/logo.png', () => 'logo.png');
-
-import { poolService } from '../services/poolService';
 
 describe('NewPoolPage', () => {
   beforeEach(() => {
@@ -154,13 +154,18 @@ describe('NewPoolPage', () => {
 
       const participants = ['Alice', 'Bob', 'Charlie'];
 
-      for (const name of participants) {
-        await act(async () => {
-          fireEvent.change(participantInput, { target: { value: name } });
-          fireEvent.click(addButton);
-        });
-      }
-
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: participants[0] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: participants[1] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: participants[2] } });
+        fireEvent.click(addButton);
+      });
 
       participants.forEach((name) => {
         expect(screen.getByText(name)).toBeInTheDocument();
@@ -332,12 +337,19 @@ describe('NewPoolPage', () => {
       const participantInput = screen.getByLabelText(/add participant/i);
       const addButton = screen.getByRole('button', { name: /add/i });
 
-      for (const name of ['Alice', 'Bob', 'Charlie']) {
-        await act(async () => {
-          fireEvent.change(participantInput, { target: { value: name } });
-          fireEvent.click(addButton);
-        });
-      }
+      const names = ['Alice', 'Bob', 'Charlie'];
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[0] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[1] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[2] } });
+        fireEvent.click(addButton);
+      });
 
       const bobElement = screen.getByText('Bob').closest('li');
       if (bobElement) {
@@ -482,12 +494,19 @@ describe('NewPoolPage', () => {
         fireEvent.change(poolNameInput, { target: { value: 'Team Trip' } });
       });
 
-      for (const name of ['Alice', 'Bob', 'Charlie']) {
-        await act(async () => {
-          fireEvent.change(participantInput, { target: { value: name } });
-          fireEvent.click(addButton);
-        });
-      }
+      const names = ['Alice', 'Bob', 'Charlie'];
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[0] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[1] } });
+        fireEvent.click(addButton);
+      });
+      await act(async () => {
+        fireEvent.change(participantInput, { target: { value: names[2] } });
+        fireEvent.click(addButton);
+      });
 
       await act(async () => {
         fireEvent.click(createButton);
@@ -602,7 +621,7 @@ describe('NewPoolPage', () => {
       });
 
       await waitFor(() => {
-        expect(poolNameInput).toHaveValue("");
+        expect(poolNameInput).toHaveValue('');
       });
     });
   });
@@ -735,7 +754,7 @@ describe('NewPoolPage', () => {
       await waitFor(() => {
         expect(screen.getByText(/add at least one participant/i)).toBeInTheDocument();
       });
-      
+
       expect(mockCreatePool).not.toHaveBeenCalled();
     });
 
@@ -746,16 +765,27 @@ describe('NewPoolPage', () => {
       const participantInput = screen.getByLabelText(/add participant/i);
       const addButton = screen.getByRole('button', { name: /add/i });
 
-      for (let i = 1; i <= 10; i++) {
+      const addParticipant = async (index: number) => {
         await act(async () => {
-          fireEvent.change(participantInput, { target: { value: `Participant ${i}` } });
+          fireEvent.change(participantInput, { target: { value: `Participant ${index}` } });
           fireEvent.click(addButton);
         });
-      }
+      };
 
-      for (let i = 1; i <= 10; i++) {
+      await addParticipant(1);
+      await addParticipant(2);
+      await addParticipant(3);
+      await addParticipant(4);
+      await addParticipant(5);
+      await addParticipant(6);
+      await addParticipant(7);
+      await addParticipant(8);
+      await addParticipant(9);
+      await addParticipant(10);
+
+      Array.from({ length: 10 }, (_, i) => i + 1).forEach((i) => {
         expect(screen.getByText(`Participant ${i}`)).toBeInTheDocument();
-      }
+      });
     });
 
     // Test: Ensures fast clicks don't duplicate items
