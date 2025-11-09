@@ -130,4 +130,10 @@ mvn clean package
 java -jar target/payback-server-0.0.1-SNAPSHOT.jar
 ```
 
+### Running tests
+```bash
+cd payback
+mvn verify
+```
+Runs and generates the JaCoCo test coverage report in `payback\coverage\target\site\jacoco-aggregate`
 
