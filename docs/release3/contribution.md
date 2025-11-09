@@ -4,7 +4,7 @@ The contributions are sorted in alphabetical order.
 
 ## Are Nikolai Pedersen
 
-Are's contributions have been focused on the continuous development of the application and its quality and test coverage, through contributions in persistence, UI, react and documentation.
+Are's contributions have been focused on the continuous development of the application, its quality and test coverage through contributions in persistence, UI, react and documentation.
 
 In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped the application, both controller and fxml, and has further improved upon and finalized the UI layer with the help of other team members.
 
