@@ -27,7 +27,7 @@ Once the work on a branch is complete, a pull request is created, and the code u
 
 ## Team Collaboration
 
-Along the way of the project we help each other and ask for help if needed. We also solve problems and discuss during physical meetings to ensure that everybody in the group can get help and help each others.
+Along the way of the project we help each other and ask for help if needed. We also solve problems and discuss during physical meetings to ensure that everybody in the group can get help and help each other.
 
 ## Quality Assurance
 
