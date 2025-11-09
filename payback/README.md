@@ -73,8 +73,8 @@ graph TB
 - [User Stories](USER_STORIES.md) - Requirements and personas
 - [REST API](../docs/release3/rest-api.md) - Endpoint documentation
 - [Persistence](../docs/release2/persistence.md) - Data storage strategy
-- [Code Quality](../docs/release2/code-quality.md) - Testing standards
-- [Workflow](../docs/release2/workflow.md) - Git and branching
+- [Code Quality](../docs/release3/code-quality.md) - Testing standards
+- [Workflow](../docs/release3/workflow.md) - Git and branching
 - [Teamwork](../docs/release3/teamwork.md) - Team collaboration
 - [AI Tools](../docs/release3/ai-tools.md) - AI assistance usage
 
