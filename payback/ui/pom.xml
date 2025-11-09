@@ -148,6 +148,49 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <!-- Copy dependencies for jpackage -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/modules</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- jpackage - Create native application with embedded JRE -->
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.6.5</version>
+                <configuration>
+                    <name>Payback</name>
+                    <appVersion>0.0.1</appVersion>
+                    <vendor>IT1901 Group 2531</vendor>
+                    <destination>target/installer</destination>
+                    <module>payback.ui/ui.App</module>
+                    <modulePaths>
+                        <modulePath>${project.build.directory}/${project.build.finalName}.jar</modulePath>
+                        <modulePath>${project.build.directory}/modules</modulePath>
+                    </modulePaths>
+                    <javaOptions>
+                        <option>--add-opens</option>
+                        <option>javafx.graphics/com.sun.javafx.application=payback.ui</option>
+                    </javaOptions>
+                    <type>APP_IMAGE</type>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
