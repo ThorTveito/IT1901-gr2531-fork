@@ -1,0 +1,141 @@
+@startuml Payback Class Diagram
+' Layout direction
+top to bottom direction
+' Styling
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor<<core>> LightYellow
+    BackgroundColor<<persistence>> LightBlue
+    BackgroundColor<<server>> LightGreen
+}
+skinparam linetype ortho
+' ----------------------
+' Core Domain Model
+' ----------------------
+package "Core Domain Model" <<core>> {
+    class Pool {
+        - id: String
+        - name: String
+        - users: List<User>
+        - expenses: List<Expense>
+        - transactions: List<Transaction>
+        - isActive: boolean
+        --
+        + Pool(id: String, name: String, users: List<User])
+        + addUser(user: User): void
+        + addExpense(expense: Expense): void
+        + getId(): String
+        + getName(): String
+        + getUsers(): List<User>
+        + getExpenses(): List<Expense>
+        + getTransactions(): List<Transaction>
+        + setActive(isActive: boolean): void
+    }
+    class User {
+        - id: String
+        - name: String
+        --
+        + User(id: String, name: String)
+        + getId(): String
+        + getName(): String
+        + equals(o: Object): boolean
+        + hashCode(): int
+    }
+    class Expense {
+        - id: String
+        - name: String
+        - amount: double
+        - paidBy: User
+        - participants: List<User>
+        --
+        + Expense(id: String, name: String, amount: double, paidBy: User, participants: List<User])
+        + addParticipant(user: User): void
+        + removeParticipant(user: User): void
+        + getId(): String
+        + getAmount(): double
+        + getPaidBy(): User
+        + getParticipants(): List<User>
+    }
+    class Transaction {
+        - sender: User
+        - receiver: User
+        - amount: double
+        --
+        + Transaction(sender: User, receiver: User, amount: double)
+        + getSender(): User
+        + getReceiver(): User
+        + getAmount(): double
+    }
+    class Settler {
+        - poolToSettle: Pool
+        - creditors: HashMap<User, Double>
+        - debtors: HashMap<User, Double>
+        - transactions: List<Transaction>
+        --
+        + Settler(poolToSettle: Pool)
+        + settle(): ArrayList<Transaction>
+        - calculate(): void
+    }
+}
+' ----------------------
+' Persistence Layer
+' ----------------------
+package "Persistence Layer" <<persistence>> {
+    class FileHandler {
+        - {static} FILE_PATH: Path
+        - {static} objectMapper: ObjectMapper
+        --
+        + {static} savePool(pool: Pool): void
+        + {static} loadPools(): List<Pool>
+        + {static} updatePool(updatedPool: Pool): void
+        - {static} getDataPath(): Path
+    }
+}
+' ----------------------
+' Server Layer
+' ----------------------
+package "Server Layer" <<server>> {
+    class PoolsController {
+        - poolService: PoolService
+        --
+        + getAllPools(): List<Pool>
+        + getPoolById(id: String): Pool
+        + createPool(pool: Pool): Pool
+        + updatePool(id: String, pool: Pool): Pool
+        + deletePool(id: String): void
+        + settlePool(id: String): List<Transaction>
+    }
+    class PoolService {
+        --
+        + getAllPools(): List<Pool>
+        + getPoolById(id: String): Pool
+        + savePool(pool: Pool): Pool
+        + updatePool(pool: Pool): Pool
+        + deletePool(id: String): void
+        + settlePool(id: String): List<Transaction>
+    }
+}
+' ----------------------
+' Core Relationships
+' ----------------------
+Pool "1" *-- "0..*" User : contains
+Pool "1" *-- "0..*" Expense : contains
+Pool "1" *-- "0..*" Transaction : contains
+Expense --> User : paidBy
+Expense --> User : participants
+Transaction --> User : sender
+Transaction --> User : receiver
+Settler --> Pool : settles
+Settler ..> Transaction : creates
+' ----------------------
+' Persistence Relationships
+' ----------------------
+FileHandler ..> Pool : persists
+' ----------------------
+' Server Relationships
+' ----------------------
+PoolsController --> PoolService : uses
+PoolService ..> FileHandler : uses
+PoolService ..> Settler : uses
+PoolService ..> Pool : manages
+@enduml
