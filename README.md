@@ -42,7 +42,13 @@ Click the button below to open the project directly in NTNU's Eclipse Che instan
   <img src="https://www.eclipse.org/che/contribute.svg" alt="Open in Eclipse Che" width="220"/>
 </a>
 
-**Note:** The project uses `devfile.yaml` to automatically configure the environment. When running the web client in Eclipse Che, a `.env` file is required - see [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for setup instructions.
+
+>[!IMPORTANT]
+>When running the web client in Eclipse Che, see [web-client/README.md](payback/web-client/README.md#running-in-eclipse-che) for `.env` setup.
+
+>[!NOTE]
+>When running the JavaFX UI open the `desktop-ui-6080` endpoint and click `vnc.html`. This opens the VM desktop and you will be able to interact with the JavaFX UI.
+
 
 ### Build and Run the Application
 
@@ -50,7 +56,7 @@ PayBack offers two user interface options:
 
 ### Backend Server (Required for both UIs)
 
-Both user interfaces require the Spring Boot REST API server to be running:
+Start the REST API server (required for both UIs):
 
 ```bash
 cd payback
@@ -93,79 +99,9 @@ See [ui/README.md](payback/ui/README.md) for setup and run instructions
 ```
 ## Architecture
 
-The PayBack application implements a **three-tier client-server architecture** with clean separation between presentation, business logic, and data persistence.
+Three-tier client-server architecture with React/JavaFX clients, Spring Boot REST API, and JSON persistence.
 
-### System Architecture
-
-```mermaid
-graph TB
-    subgraph Presentation["Presentation Layer"]
-        WebClient["React Web Client<br/>(TypeScript)"]
-        JavaFXClient["JavaFX Desktop Client<br/>(Java)"]
-    end
-    
-    subgraph Application["Application Layer"]
-        API["Spring Boot REST API<br/>(Port 8080)"]
-        Controllers["REST Controllers"]
-        Services["Business Services"]
-    end
-    
-    subgraph Business["Business Logic Layer"]
-        Core["Core Module<br/>(Framework-free Java)"]
-        Pool["Pool"]
-        User["User"]
-        Expense["Expense"]
-        Transaction["Transaction"]
-        Settler["Settler"]
-    end
-    
-    subgraph Data["Data Access Layer"]
-        Persistence["Persistence Module"]
-        FileHandler["FileHandler<br/>(Jackson)"]
-        Storage[("JSON Storage<br/>Active_pools.json")]
-    end
-    
-    WebClient -->|HTTP/JSON| API
-    JavaFXClient -->|HTTP/JSON| API
-    API --> Controllers
-    Controllers --> Services
-    Services --> Core
-    Core --> Pool
-    Core --> User
-    Core --> Expense
-    Core --> Transaction
-    Core --> Settler
-    Services --> Persistence
-    Persistence --> FileHandler
-    FileHandler --> Storage
-    
-    style Presentation fill:#e1f5ff,color:#000000
-    style Application fill:#fff4e1,color:#000000
-    style Business fill:#e8f5e9,color:#000000
-    style Data fill:#f3e5f5,color:#000000
-```
-
-**Architecture Layers:**
-
-1. **Presentation Layer**: 
-   - React web client (browser-based, port 3000)
-   - JavaFX desktop client (native application)
-   - Both communicate via REST API
-
-2. **Application Layer**: 
-   - Spring Boot REST API server (port 8080)
-   - REST controllers handle HTTP requests
-   - Services orchestrate business logic
-
-3. **Business Logic Layer**: 
-   - Pure Java core module (no framework dependencies)
-   - Domain models: Pool, User, Expense, Transaction
-   - Settler algorithm for expense calculations
-
-4. **Data Access Layer**: 
-   - JSON-based persistence using Jackson
-   - FileHandler manages serialization/deserialization
-   - Data stored in `Active_pools.json`
+**See [payback/README.md](payback/README.md#architecture) for complete architecture diagram and detailed layer descriptions.**
 
 ## Documentation
 
@@ -218,20 +154,22 @@ graph TB
 ### Testing
 
 - **244+ test cases** across all modules
-- **Unit Tests**: Core business logic (JUnit 5)
-- **Integration Tests**: REST API endpoints (Spring Boot Test)
-- **UI Tests**: JavaFX (TestFX) and React (React Testing Library)
-- **Coverage Reports**: Generated via JaCoCo and available in `coverage/` module
-- **Quality Tools**: Checkstyle, SpotBugs, and JaCoCo run on `mvn verify`
+- **Unit Tests**: JUnit 5, Mockito
+- **Integration Tests**: Spring Boot Test
+- **UI Tests**: TestFX (JavaFX), React Testing Library (React)
+- **Coverage**: JaCoCo reports in `coverage/` module
+
+Run tests:
+```bash
+mvn test          # Run all tests
+mvn verify        # Tests + quality checks (Checkstyle, SpotBugs)
+```
 
 ## Quality Assurance
 
-### Automated Quality Tools
-
-- **Checkstyle**: Enforces Google Java Style Guide
-- **SpotBugs**: Static analysis for bug detection
+- **Checkstyle**: Google Java Style Guide
+- **SpotBugs**: Static bug detection
 - **JaCoCo**: Test coverage reporting
-- **GitHub Actions**: CI/CD pipeline running all quality checks
 
 ### Quality Metrics
 
@@ -240,36 +178,23 @@ graph TB
 - **Clean SpotBugs reports**
 - **Comprehensive documentation**
 
-Run quality checks locally:
+Run quality checks:
 ```bash
-mvn verify  # Runs tests, Checkstyle, SpotBugs, and JaCoCo
+mvn verify  # Runs tests + Checkstyle + SpotBugs + JaCoCo
 ```
 
 ## Dependencies
 
-#### Backend (Maven)
-- `org.springframework.boot:spring-boot-starter-web` - REST API framework
-- `org.springframework.boot:spring-boot-starter-test` - Testing framework
-- `com.fasterxml.jackson.core:jackson-databind` - JSON processing
-- `org.junit.jupiter:junit-jupiter:5.12.2` - Unit testing
+### Backend (Maven)
+- Spring Boot 3.3.4 - REST API framework
+- Jackson - JSON processing
+- JUnit 5 - Testing
 
-#### Frontend (npm)
-- `react` & `react-dom` - UI framework
-- `react-router-dom` - Client-side routing
-- `typescript` - Type-safe JavaScript
-- `lucide-react` - Icon library
-- `@testing-library/react` - Component testing
-- `dotenv` - Environment configuration  
+### Frontend (npm)
+- React 19 & TypeScript - UI framework
+- React Router - Navigation
+- Testing Library - Component testing
 
-### Maven Plugins
-The project uses Maven multi-module structure with:
-- **core**: Contains business logic without any framework dependencies
-- **persistence**: Handles JSON-based data storage
-- **server**: Spring Boot REST API server
-- **web-client**: React TypeScript frontend (uses npm for dependencies)
-
-Maven plugins used:
-- `org.springframework.boot:spring-boot-maven-plugin` - Spring Boot packaging
-- `com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0` - Static code analysis
-- `org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0` - Code style enforcement
-- `org.jacoco:jacoco-maven-plugin` - Code coverage reporting  
+### Build Tools
+- Maven plugins: Spring Boot, Checkstyle, SpotBugs, JaCoCo
+- Multi-module structure: core, persistence, server, ui, web-client  
