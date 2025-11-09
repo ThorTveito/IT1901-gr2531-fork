@@ -346,7 +346,7 @@ npm test -- --coverage # Generate coverage report
 | Metric | Release 2 | Release 3 | Change |
 |--------|-----------|-----------|--------|
 | Total Java Tests | 244 | 282 | +38 (+15.6%) |
-| Headless Support | ❌ |  98.8% | New Feature |
+| Headless Support | X |  98.8% | New Feature |
 | React Tests | 0 | 9 files | New Platform |
 | Checkstyle Violations | 0 | 0 | Maintained |
 | SpotBugs Issues | 0 | 0 | Maintained |
