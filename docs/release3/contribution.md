@@ -8,7 +8,7 @@ Are's contributions have been focused on the continuous development of the appli
 
 In terms of persistence, Are prototyped and revised FileHandler to create and improve upon a robust persistence layer, using the Jackson dependency as requested in the second submission. In terms of UI Are has prototyped the application, both controller and fxml, and has further improved upon and finalized the UI layer with the help of other team members.
 
-Spearheading progress of the persistence and UI layers, Are also worked on their testing, coordinating with team members for help. Furthermore, he developed the react test suite. All the project's test suites was created with the help of AI. As such, most of the test work amounted to moderating and quality checking the test suites, ensuring good coverage devoid of hallucinations and bad tests that wrongly improve coverage.
+Are contributed to the development and testing of the persistence and UI layers, coordinating with team members to maintain steady progress. Furthermore, he developed the React test suite. All of the project's test suites were created with the help of AI. As such, most of the testing work involved moderating and quality-checking the generated tests, ensuring high-quality coverage by validating and refining AI-generated tests.
 
 Finally, Are helped create and revise documentation like the user stories, team coordination and planning, and some parts of the root READMEs. He has improved the overall integrity of the documentation, adding key information and reflections.
 
@@ -18,7 +18,7 @@ Asgeir has contributed to both backend and frontend development, as well as test
 
 Asgeir implemented core functionality for settling pools and managing participants. He refactored central classes such as Pool, Transaction, and Expense to improve validation and internal consistency. As part of this work, he introduced clearer method responsibilities and added updated documentation comments. He also created the updatePool method for modifying existing data and integrated the Settler class so that settlement logic could run consistently across different pool states.
 
-On the React client, Asgeir developed several main pages. He also created reusable components such as MainCard, BackButton, and Header.  He configured ESLint with the Airbnb style guide to support consistent code formatting.
+On the React client, Asgeir developed several main pages. He also created reusable components such as MainCard, BackButton, and Header. He configured ESLint with the Airbnb style guide to support consistent code formatting.
 
 Asgeir contributed unit tests for backend logic and frontend components, and resolved numerous Checkstyle and SpotBugs warnings. He also wrote and revised documentation, including persistence notes, architecture explanations, and project challenges.
 
@@ -34,11 +34,11 @@ Overall, Philip strengthened the project’s clarity, consistency, and maintaina
 
 ## Thor Tveito
 
-Thor Tveito has been a major contributor throughout the project. He has worked on infrastructure setup, full-stack development, documentation and code quality improvements. His work demonstrates technical leadership and attention to detail across all project phases.
+Thor Tveito has contributed extensively to the project, supporting infrastructure setup, full-stack development, documentation, and code quality improvements. His work covered multiple phases, demonstrating careful attention to detail and a practical approach to technical challenges.
 
-He has worked on configuring the development environment with devfile.yaml, and setting up comprehensive testing infrastructure including JavaFX headless testing with VNC server support. He led the migration from Java templates to the renamed "Payback" structure while ensuring all references remained consistent.
+He was responsible for configuring the development environment using devfile.yaml and establishing a testing infrastructure that included JavaFX headless testing with VNC server support. He coordinated the migration from legacy Java templates to the renamed "Payback" structure, ensuring all references and dependencies remained consistent.
 
-He also worked on integration of the React frontend with Spring Boot REST API, implementing TypeScript interfaces, custom hooks (usePoolData), and comprehensive CORS configuration. He developed features including expense management UI with validation, pool retrieval endpoints (GET/PUT), and the complete PoolDetailsPage with participant management functionality.
+On the frontend, he integrated the React application with the Spring Boot REST API, defining TypeScript interfaces, implementing custom hooks such as usePoolData, and managing CORS configuration. He contributed features including the expense management UI with validation, pool retrieval endpoints (GET/PUT), and the full PoolDetailsPage with participant management capabilities. Throughout the project, his efforts focused on building robust and maintainable solutions while supporting team collaboration.
 
 
 ## Vilde Erdal Kørner
