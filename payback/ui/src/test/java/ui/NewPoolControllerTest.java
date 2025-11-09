@@ -39,7 +39,7 @@ import ui.services.api.PoolClient;
 /**
  * Tests the new pool creation UI components and interactions.
  */
-public class NewPoolControllerTest extends ApplicationTest {
+class NewPoolControllerTest extends ApplicationTest {
     
     private NewPoolController controller;
     private PoolClient mockPoolClient;

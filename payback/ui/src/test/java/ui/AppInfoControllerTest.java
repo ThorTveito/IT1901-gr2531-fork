@@ -22,7 +22,7 @@ import ui.services.NavigationService;
  * Test class for AppInfoController.
  * Tests UI components and navigation functionality.
  */
-public class AppInfoControllerTest extends ApplicationTest {
+class AppInfoControllerTest extends ApplicationTest {
     
     private AppInfoController controller;
     
