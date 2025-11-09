@@ -1,8 +1,8 @@
 schemaVersion: 2.1.0
 metadata:
-  name: javafx-template
+  name: payback-app
 components:
-  - name: javafx-template
+  - name: payback-app
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
