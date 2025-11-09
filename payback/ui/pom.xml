@@ -210,6 +210,21 @@
                             <excludeGroupIds>it1901</excludeGroupIds>
                         </configuration>
                     </execution>
+                    <!-- Copy our own modules for jpackage -->
+                    <execution>
+                        <id>copy-own-modules</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/modules</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <!-- Only copy reactor dependencies -->
+                            <includeGroupIds>it1901</includeGroupIds>
+                            <excludeArtifactIds>payback-ui</excludeArtifactIds>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 
