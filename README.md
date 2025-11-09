@@ -8,6 +8,7 @@ The project is developed as part of **IT1901 – Informatics Project Work I** at
 
 ## Table of Contents
 
+- [Requirements](#requirements)
 - [Quick Start](#quick-start)
   - [Open in Eclipse Che](#open-in-eclipse-che)
   - [Build and Run the Application](#build-and-run-the-application)
@@ -16,7 +17,20 @@ The project is developed as part of **IT1901 – Informatics Project Work I** at
 - [Documentation](#documentation)
 - [Development](#development)
 - [Quality Assurance](#quality-assurance)
-- [Requirements and Dependencies](#requirements-and-dependencies)
+- [Dependencies](#dependencies)
+
+## Requirements
+
+### Backend Requirements
+- **Java**: 21+  
+- **Maven**: 3.9+  
+- **Spring Boot**: 3.x
+
+### Frontend Requirements
+- **Node.js**: 16+
+- **npm**: 8+ (comes with Node.js)
+- **React**: 19.x
+- **TypeScript**: 4.9+
 
 ## Quick Start
 
@@ -231,21 +245,7 @@ Run quality checks locally:
 mvn verify  # Runs tests, Checkstyle, SpotBugs, and JaCoCo
 ```
 
-
-## Requirements and Dependencies
-
-### Backend Requirements
-- **Java**: 21+  
-- **Maven**: 3.9+  
-- **Spring Boot**: 3.x
-
-### Frontend Requirements
-- **Node.js**: 16+
-- **npm**: 8+ (comes with Node.js)
-- **React**: 19.x
-- **TypeScript**: 4.9+
-
-### Key Dependencies
+## Dependencies
 
 #### Backend (Maven)
 - `org.springframework.boot:spring-boot-starter-web` - REST API framework
