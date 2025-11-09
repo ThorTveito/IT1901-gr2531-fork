@@ -176,12 +176,9 @@ class PoolDetailsControllerTest extends ApplicationTest {
         clickOn(addParticipantButton);
         WaitForAsyncUtils.waitForFxEvents();
         
-        // The button interaction should trigger the handler
-        assertNotNull(addParticipantButton, "Add participant button should be functional");
-        
-        // Check that the field remains accessible after interaction
-        assertTrue(participantNameField.getText().equals("David") || participantNameField.getText().isEmpty(), 
-                  "Field should contain input or be cleared after processing");
+        // Check that participant was processed (field should be cleared)
+        assertTrue(participantNameField.getText().isEmpty(), 
+                  "Participant name field should be cleared after adding");
     }
     
     @Test
