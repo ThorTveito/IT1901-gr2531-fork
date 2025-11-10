@@ -174,7 +174,7 @@ mvn verify        # Tests + quality checks (Checkstyle, SpotBugs)
 ### Quality Metrics
 
 - **High test coverage** across all modules
-- **Zero Checkstyle violations** on main branch
+- **Minor Checkstyle violations** on main branch
 - **Clean SpotBugs reports**
 - **Comprehensive documentation**
 
