@@ -4,7 +4,7 @@
  *
  * This suite tests the PoolDetailsPage component's behavior and interactions.
  * --------------------------------------------------------------------------
- * These 47 tests exercise PoolDetailsPage behaviour including:
+ * These 52 tests exercise PoolDetailsPage behaviour including:
  * - Component initialization and data loading
  * - Edit mode toggling, validation and saving flows
  * - Participant add/remove and validation
