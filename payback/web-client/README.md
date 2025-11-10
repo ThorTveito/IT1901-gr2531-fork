@@ -93,9 +93,8 @@ When using Eclipse Che, you need to configure the backend API URL:
    ```
 
    **Important:** Use `https://` (not `http://`) and ensure the URL does **not** end with a trailing slash `/`
-3. **Restart the backend server** if it was already running (the server needs to pick up CORS configuration for the new endpoint)
-4. Run `npm install` and `npm start`
-5. Access via `react-dev-3000` endpoint
+3. Run `npm install` and `npm start` (restart frontend if already running)
+4. Access via `react-dev-3000` endpoint
 
 ### Available Scripts
 
