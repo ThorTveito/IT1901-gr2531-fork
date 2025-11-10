@@ -25,7 +25,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import core.Pool;
 import core.User;
-import ui.services.api.PoolClient;
 
 /**
  * Tests for RestPoolClient covering HTTP interactions, error handling, and data serialization.

@@ -54,6 +54,15 @@ class PoolHistoryControllerTest extends ApplicationTest {
         NavigationService navigationService = NavigationService.getInstance();
         navigationService.initialize(stage);
         controller.setNavigationService(navigationService);
+        
+        // Set up a default mock PoolClient to prevent "not injected" errors
+        PoolClient mockClient = mock(PoolClient.class);
+        try {
+            when(mockClient.getPools()).thenReturn(new ArrayList<>());
+        } catch (IOException e) {
+            // Default empty list on error
+        }
+        controller.setPoolClient(mockClient);
     }
 
     @BeforeEach

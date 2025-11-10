@@ -195,7 +195,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.6.1</version>
                 <executions>
                     <execution>
                         <id>copy-dependencies</id>
@@ -213,7 +212,7 @@
                     <!-- Copy our own modules for jpackage -->
                     <execution>
                         <id>copy-own-modules</id>
-                        <phase>prepare-package</phase>
+                        <phase>package</phase>
                         <goals>
                             <goal>copy-dependencies</goal>
                         </goals>
@@ -243,6 +242,7 @@
                         <modulePath>${project.build.directory}/${project.build.finalName}.jar</modulePath>
                         <modulePath>${project.build.directory}/modules</modulePath>
                     </modulePaths>
+                    <runtimeImage>${java.home}</runtimeImage>
                     <javaOptions>
                         <option>--add-opens</option>
                         <option>javafx.graphics/com.sun.javafx.application=payback.ui</option>
@@ -251,6 +251,37 @@
                 </configuration>
             </plugin>
         </plugins>
+        
+        <!-- Configure m2e lifecycle mapping for Eclipse -->
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <!-- Ignore copy-own-modules execution in Eclipse -->
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>org.apache.maven.plugins</groupId>
+                                        <artifactId>maven-dependency-plugin</artifactId>
+                                        <versionRange>[3.6.1]</versionRange>
+                                        <goals>
+                                            <goal>copy-dependencies</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore />
+                                    </action>
+                                </pluginExecution>
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 
 </project>
