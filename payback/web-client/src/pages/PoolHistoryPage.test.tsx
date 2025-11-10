@@ -104,7 +104,8 @@ describe('PoolHistoryPage', () => {
       });
       render(<PoolHistoryPage />);
 
-      expect(screen.getByText(/error: database connection failed/i)).toBeInTheDocument();
+      expect(screen.getByText(/error:/i)).toBeInTheDocument();
+      expect(screen.getByText(/database connection failed/i)).toBeInTheDocument();
       expect(screen.getByText(/try again/i)).toBeInTheDocument();
 
       const errorDiv = screen.getByText(/error:/i).closest('div');
@@ -166,7 +167,8 @@ describe('PoolHistoryPage', () => {
         });
 
         const { unmount } = render(<PoolHistoryPage />);
-        expect(screen.getByText(new RegExp(`error: ${errorMessage}`, 'i'))).toBeInTheDocument();
+        expect(screen.getByText(/error:/i)).toBeInTheDocument();
+        expect(screen.getByText(new RegExp(errorMessage, 'i'))).toBeInTheDocument();
         unmount();
       });
     });
@@ -511,7 +513,8 @@ describe('PoolHistoryPage', () => {
       });
       const { rerender } = render(<PoolHistoryPage />);
 
-      expect(screen.getByText(/error: history fetch failed/i)).toBeInTheDocument();
+      expect(screen.getByText(/error:/i)).toBeInTheDocument();
+      expect(screen.getByText(/history fetch failed/i)).toBeInTheDocument();
 
       // Transition to loaded state
       const pools = [{ id: '1', name: 'Recovered Pool', active: false }];
