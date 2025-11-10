@@ -61,19 +61,19 @@ web-client/
 
 ### Installing and running the Application
 
-Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server) in the root README.
+1: Ensure the backend REST API server is running. See [Backend Server Setup](../../README.md#backend-server) in the root README.
 
 ```bash
 cd payback/web-client
 ```
 
-2. Install dependencies (first time only):
+2: Install dependencies (first time only):
 
 ```bash
 npm install
 ```
 
-3. Start the development server:
+3: Start the development server:
 
 ```bash
 npm start
@@ -87,13 +87,14 @@ When using Eclipse Che, you need to configure the backend API URL:
 
 1. Find the `8080-tcp` endpoint URL in Eclipse Che's "Endpoints" panel
 2. Create a `.env` file in the `web-client` directory:
+
    ```env
    REACT_APP_API_BASE_URL=https://8080-tcp-your-workspace.che.stud.ntnu.no
    ```
+
    **Important:** Use `https://` (not `http://`) and ensure the URL does **not** end with a trailing slash `/`
-3. **Restart the backend server** if it was already running (the server needs to pick up CORS configuration for the new endpoint)
-4. Run `npm install` and `npm start`
-5. Access via `react-dev-3000` endpoint
+3. Run `npm install` and `npm start` (restart frontend if already running)
+4. Access via `react-dev-3000` endpoint
 
 ### Available Scripts
 

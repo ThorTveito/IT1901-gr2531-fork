@@ -83,6 +83,11 @@ class PoolDetailsControllerTest extends ApplicationTest {
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
+        
+        // Initialize NavigationService to prevent null errors
+        NavigationService navigationService = NavigationService.getInstance();
+        navigationService.initialize(stage);
+        controller.setNavigationService(navigationService);
     }
     
     @BeforeEach

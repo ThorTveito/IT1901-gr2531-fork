@@ -64,6 +64,7 @@ graph TB
 4. **Data Access Layer**: JSON-based persistence using Jackson
 
 ### Additional Architecture Documentation
+
 - [Package Diagram](../docs/release3/packageDiagram.md) - Module dependencies
 - [Class Diagram](../docs/release3/classDiagram.md) - Core domain models
 - [Sequence Diagram](../docs/release3/sequenceDiagram.md) - REST API flow
@@ -90,40 +91,49 @@ graph TB
 ## Running
 
 ### Backend Server (Required)
+
 ```bash
 cd payback
 mvn clean install -DskipTests
 cd server
 mvn spring-boot:run
 ```
+
 Server runs on `http://localhost:8080`
 
 ### JavaFX Desktop UI
+
 ```bash
 cd payback/ui
 mvn javafx:run
 ```
 
 ### React Web Client
+
 See [web-client/README.md](web-client/README.md)
 
 ## Building for Production
 
 ### Native Installer (JavaFX)
+
 ```bash
 cd payback/ui
 mvn clean package -DskipTests jpackage:jpackage
 ```
+
 Installer created in `ui/target/installer/Payback/`
 
 ### Web Client Build
+
 ```bash
 cd payback/web-client
 npm run build
 ```
+
 Build artifacts in `web-client/build/`
 
 ### Server JAR
+
 ```bash
 cd payback/server
 mvn clean package
@@ -131,9 +141,10 @@ java -jar target/payback-server-0.0.1-SNAPSHOT.jar
 ```
 
 ### Running tests
+
 ```bash
 cd payback
 mvn verify
 ```
-Runs and generates the JaCoCo test coverage report in `payback\coverage\target\site\jacoco-aggregate`
 
+Runs and generates the JaCoCo test coverage report in `payback\coverage\target\site\jacoco-aggregate`

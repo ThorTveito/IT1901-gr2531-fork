@@ -1,6 +1,7 @@
 import '../styles/home.css';
 import paybackLogo from '../assets/logo.png';
 import MainCard from '../components/MainCard';
+import InfoCard from '../components/InfoCard';
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
           route="pool-history"
         />
       </div>
+      <InfoCard />
     </div>
   );
 }

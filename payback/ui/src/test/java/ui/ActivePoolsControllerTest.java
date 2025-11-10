@@ -51,6 +51,15 @@ class ActivePoolsControllerTest extends ApplicationTest {
         // Set up navigation service immediately
         controller.setNavigationService(NavigationService.getInstance());
         
+        // Set up a default mock PoolClient to prevent "not injected" errors
+        PoolClient mockClient = mock(PoolClient.class);
+        try {
+            when(mockClient.getPools()).thenReturn(new ArrayList<>());
+        } catch (IOException e) {
+            // Default empty list on error
+        }
+        controller.setPoolClient(mockClient);
+        
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();

@@ -5,7 +5,7 @@
  * This file contains tests for the MainCard component, which serves as a
  * navigation card on the home page for routing to different sections.
  * --------------------------------------------------------------------------
- * Test Coverage: 15 tests covering:
+ * Test Coverage: 16 tests covering:
  * - Component rendering with title and subtitle
  * - Navigation functionality and routing
  * - Click event handling
